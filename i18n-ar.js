@@ -1957,7 +1957,9 @@
     '’s 16:00 red-carpet delivery is vehicle-ready but the': ' — التسليم المميز (السجادة الحمراء) في 16:00 جاهز من ناحية المركبة، لكن',
     'Bar height = volume · chip = stage-to-stage conversion': 'ارتفاع الشريط = الحجم · الشارة = التحويل بين المراحل',
     'Aged open leads with no meaningful action in 90+ days.': 'عملاء محتملون تجاوزوا 90 يومًا بلا إجراء فعلي.',
-    '800 Number · EXEED LX. Highest-priority in your queue. ·': 'رقم 800 · EXEED LX. الأهم في قائمتك. ·',
+    '800 Number · EXEED LX. Highest-priority in your queue. ·': 'الرقم المجاني · EXEED LX. الأعلى أهمية في قائمة مهامك. ·',
+    'Highest-priority in your queue.': 'الأعلى أهمية في قائمة مهامك.',
+    'EXEED LX. Highest-priority in your queue.': 'EXEED LX. الأعلى أهمية في قائمة مهامك.',
     'Accept — pick up the open enquiry and confirm next step.': 'اقبل — تولَّ الاستفسار القائم وأكّد الخطوة التالية.',
     '· SLA logic pending final alignment (Chaitanya / George).': '· آلية احتساب اتفاقية مستوى الخدمة بانتظار الاتفاق النهائي (تشايتانيا / جورج).',
     'Bar height = stage volume · % = stage-to-stage conversion': 'ارتفاع العمود = حجم المرحلة  ·  النسبة المئوية % = معدل التحويل بين المراحل',
@@ -2908,6 +2910,7 @@
 
   // Same English word, shorter Arabic where a compact command button would otherwise wrap.
   var C = [
+    ['[data-role="cc-agent"]', '800 Number · EXEED LX. Highest-priority in your queue. ·', 'الرقم المجاني · EXEED LX. الأعلى أهمية في قائمة مهامك. ·'],
     // HoS review — persisting mistranslations (27 Nov 2026)
     ['[data-role="hos"]', 'Walks', 'الزيارات'],
     ['[data-role="hos"]', 'Visits + Walk-ins', 'الزيارات بموعد + الزيارات بدون موعد'],
