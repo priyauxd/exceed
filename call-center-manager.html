@@ -808,7 +808,18 @@
     .frm-ctrl:focus{ outline:none; border-color:var(--blue); }
     textarea.frm-ctrl{ min-height:80px; resize:vertical; }
     .frm-date{ position:relative; } .fd-text{ cursor:pointer; }
-    .fd-pick{ position:absolute; inset-inline-start:0; bottom:0; width:1px; height:1px; opacity:0; border:0; padding:0; pointer-events:none; }
+    /* In-page calendar: the browser's native picker follows the OS language, so it can't switch to Arabic. */
+    .fd-cal{ position:static; margin-top:6px; width:100%; max-width:300px; box-sizing:border-box; background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,.14); padding:10px; font-size:12px; color:var(--ink); }
+    .fd-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+    .fd-head b{ font-size:13px; }
+    .fd-nav{ border:0; background:none; cursor:pointer; width:28px; height:28px; border-radius:6px; color:var(--ink); font-size:16px; line-height:1; }
+    .fd-nav:hover, .fd-day:hover{ background:#f1f3f6; }
+    .fd-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; }
+    .fd-wd{ font-weight:700; color:#6b7280; padding:4px 0; }
+    .fd-day{ border:0; background:none; cursor:pointer; height:28px; border-radius:6px; font:inherit; color:inherit; }
+    .fd-day.out{ color:#b0b6c0; } .fd-day.today{ outline:1px solid var(--blue,#2563eb); } .fd-day.sel{ background:var(--blue,#2563eb); color:#fff; }
+    .fd-foot{ display:flex; justify-content:space-between; margin-top:6px; }
+    .fd-foot button{ border:0; background:none; color:var(--blue,#2563eb); cursor:pointer; font:inherit; padding:4px 6px; }
     .frm-foot{ display:flex; justify-content:flex-end; gap:10px; margin-top:8px; padding-top:14px; border-top:1px solid var(--border); }
     .frm-cancel{ border:1px solid var(--border); background:#fff; color:var(--ink-secondary); border-radius:8px; padding:9px 18px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; }
     .frm-save{ border:none; background:#17293d; color:#fff; border-radius:8px; padding:9px 18px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; }
@@ -1756,8 +1767,42 @@
     window.ccToast=ccToast;
     function openMdr(){ document.getElementById('mdr').classList.add('open'); document.getElementById('mdrOverlay').classList.add('open'); document.getElementById('mdrContent').scrollTop=0; }
     var HD=function(t,sub){ return '<div class="mdr-hd mdr-hd-list"><div class="mdr-ttl">'+t+'</div>'+(sub?'<div class="mdr-sub">'+sub+'</div>':'')+'<button class="mdr-close" onclick="closeMetric()" aria-label="Close"><span class="material-symbols-outlined">close</span></button></div>'; };
-    window.fdOpen=function(t){ var d=t.nextElementSibling; try{ d.showPicker(); }catch(e){ d.focus(); } };
-    window.fdSet=function(d){ var v=d.value.split('-'); d.previousElementSibling.value=v.length===3?v[2]+'/'+v[1]+'/'+v[0]:''; };
+    // Follow-up date calendar, drawn in the page so month/day names follow the EN/AR switch.
+    (function(){
+      var L={ en:{m:['January','February','March','April','May','June','July','August','September','October','November','December'], d:['M','T','W','T','F','S','S'], clear:'Clear', today:'Today'},
+              ar:{m:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'], d:['ن','ث','ر','خ','ج','س','ح'], clear:'مسح', today:'اليوم'} };
+      var open=null;
+      function lang(){ return (window.I18N&&I18N.lang==='ar')?'ar':'en'; }
+      function pad(n){ return (n<10?'0':'')+n; }
+      function close(){ if(open){ open.cal.remove(); open=null; } }
+      function render(){
+        var o=open, t=L[lang()], rtl=lang()==='ar', y=o.view.getFullYear(), m=o.view.getMonth();
+        var first=new Date(y,m,1), start=new Date(y,m,1-((first.getDay()+6)%7)), now=new Date();
+        var h='<div class="fd-head"><button type="button" class="fd-nav" data-mv="-1">'+(rtl?'›':'‹')+'</button><b>'+t.m[m]+' '+y+'</b><button type="button" class="fd-nav" data-mv="1">'+(rtl?'‹':'›')+'</button></div><div class="fd-grid">';
+        t.d.forEach(function(w){ h+='<div class="fd-wd">'+w+'</div>'; });
+        for(var i=0;i<42;i++){ var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i), cls='fd-day';
+          if(d.getMonth()!==m) cls+=' out'; if(d.toDateString()===now.toDateString()) cls+=' today'; if(o.sel&&d.toDateString()===o.sel.toDateString()) cls+=' sel';
+          h+='<button type="button" class="'+cls+'" data-d="'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'">'+d.getDate()+'</button>'; }
+        h+='</div><div class="fd-foot"><button type="button" data-act="clear">'+t.clear+'</button><button type="button" data-act="today">'+t.today+'</button></div>';
+        o.cal.innerHTML=h;
+      }
+      function pick(d){ open.input.value=d?pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear():''; open.input.__fd=d; close(); }
+      window.fdOpen=function(inp){
+        if(open&&open.input===inp){ close(); return; } close();
+        var cal=document.createElement('div'); cal.className='fd-cal'; cal.setAttribute('data-i18n-skip','');
+        inp.parentNode.appendChild(cal);
+        open={input:inp, cal:cal, sel:inp.__fd||null, view:new Date((inp.__fd||new Date()).getFullYear(),(inp.__fd||new Date()).getMonth(),1)};
+        cal.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest('button'); if(!b) return;
+          if(b.dataset.mv){ open.view=new Date(open.view.getFullYear(),open.view.getMonth()+(+b.dataset.mv),1); render(); }
+          else if(b.dataset.d){ var p=b.dataset.d.split('-'); pick(new Date(+p[0],p[1]-1,+p[2])); }
+          else if(b.dataset.act==='clear') pick(null);
+          else if(b.dataset.act==='today') pick(new Date()); });
+        render();
+      };
+      document.addEventListener('click',function(e){ if(open&&!e.target.closest('.frm-date')) close(); });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+      document.addEventListener('i18n:change',function(){ if(open) render(); });
+    })();
     function frmField(label, inner){ return '<div class="frm-field"><label class="frm-lbl">'+label+'</label>'+inner+'</div>'; }
     function frmSelect(label, opts){ return frmField(label, '<select class="frm-ctrl">'+opts.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>'); }
     function frmTextarea(label, ph){ return frmField(label, '<textarea class="frm-ctrl" placeholder="'+(ph||'')+'"></textarea>'); }
@@ -2068,8 +2113,8 @@
           frmSelect('Related KPI',['SLA compliance','Qual completion','Return rate','AHT','Not actioned','Callback overdue'])+
           frmTextarea('Evidence / examples','Lead IDs, breach durations…')+
           frmTextarea('Coaching note','')+
-          // Text field + hidden native picker: the native date box always shows the browser's mm/dd/yyyy, which cannot be translated.
-          frmField('Follow-up date','<div class="frm-date"><input type="text" class="frm-ctrl fd-text" placeholder="dd/mm/yyyy" readonly onclick="fdOpen(this)"><input type="date" class="fd-pick" tabindex="-1" aria-hidden="true" onchange="fdSet(this)"></div>')+
+          // Text field + in-page calendar: the native date box and picker follow the OS language, so they can't be translated.
+          frmField('Follow-up date','<div class="frm-date"><input type="text" class="frm-ctrl fd-text" placeholder="dd/mm/yyyy" readonly onclick="fdOpen(this)"></div>')+
           '<div class="frm-foot"><button class="frm-cancel" onclick="closeMetric()">Cancel</button><button class="frm-save" onclick="ccToast(\'Coaching note saved\');closeMetric()">Save Coaching Note</button></div>'+
         '</div>';
       openMdr();
