@@ -2477,7 +2477,7 @@
           if(idx<0) return;
           Array.prototype.forEach.call(tb.querySelectorAll('tbody tr'),function(tr){
             var td=tr.children[idx]; if(!td||td.getAttribute('data-avt')) return;
-            var name=(td.textContent||'').trim(); if(!name) return;
+            var name=((window.I18N&&I18N.text)?I18N.text(td):(td.textContent||'')).trim(); if(!name) return;
             var none=(name==='\u2014'||/^unassigned$/i.test(name));
             td.setAttribute('data-avt','1');
             var wrap=document.createElement('div'); wrap.className='avt-text'; wrap.textContent=name;
@@ -2486,9 +2486,12 @@
             if(none) av.innerHTML='<span class="material-symbols-outlined">person_off</span>';
             else av.textContent=initials(name);
             td.classList.add('avt-td'); td.appendChild(av); td.appendChild(wrap);
+            if(!none) setTimeout(function(){ var v=wrap.textContent.trim(); if(v) av.textContent=initials(v); },0);
           });
         });
       }
+      // Avatar initials follow the language: recompute from the visible name after a switch.
+      document.addEventListener("i18n:change",function(){ setTimeout(function(){ Array.prototype.forEach.call(document.querySelectorAll(".avt-td"),function(td){ var av=td.querySelector(".avt"),tx=td.querySelector(".avt-text"); if(av&&tx&&!av.querySelector(".material-symbols-outlined")){ var nm=(tx.querySelector(".c-name,.ml-name,.dd-nm")||tx).textContent.trim(); if(nm) av.textContent=initials(nm); } }); },0); });
       function scan(root){ if(root&&root.querySelectorAll){ Array.prototype.forEach.call(root.querySelectorAll(SEL),decorate); decorateOwners(root); } }
       function run(){
         scan(document);
