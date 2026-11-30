@@ -1086,8 +1086,8 @@
     'Compliance vs targets': 'مقارنة بالهدف',
     'First Contact SLA': 'مهلة التواصل الأول',
     'Follow-up SLA': 'مهلة المتابعة',
-    'Open Lead > 90 Days': 'العملاء المحتملون الذين تجاوزوا 90 يومًا',
-    'Open Leads > 90 Days': 'العملاء المحتملون الذين تجاوزوا 90 يومًا',
+    'Open Lead > 90 Days': 'العملاء المحتملون المعلّقون لأكثر من 90 يومًا',
+    'Open Leads > 90 Days': 'العملاء المحتملون المعلّقون لأكثر من 90 يومًا',
     'Conversion Funnel': 'مسار التحويل',
     'Stage-to-stage conversion — my leads': 'معدل التحويل بين المراحل — العملاء المحتملون لدي',
     'Leads → Visits': 'العملاء المحتملون ← الزيارات',
@@ -1352,7 +1352,7 @@
     'No records in this stage for your showroom yet.': 'لا توجد سجلات في هذه المرحلة لصالة العرض الخاصة بك بعد.',
     'CSI — surveyed customers': 'مؤشر رضا العملاء — العملاء المشاركون في الاستبيان',
     'NPS — surveyed customers': 'صافي نقاط الترويج — العملاء المشاركون في الاستبيان',
-    'Open leads > 90 days': 'العملاء المحتملون الذين تجاوزوا 90 يومًا',
+    'Open leads > 90 days': 'العملاء المحتملون المعلّقون لأكثر من 90 يومًا',
     'New Leads shows total volume only. Lead-level drill-down is not enabled for this full pool.': 'يتم عرض العملاء المحتملين الجدد بعددهم فقط، ولا يتوفر عرض التفاصيل لكل عميل في هذه المجموعة.',
     'Total': 'الإجمالي',
     'unassigned new leads across the network': 'عملاء محتملون جدد غير مسندون عبر شبكة الفروع',
@@ -2708,7 +2708,7 @@
     [/^oldest (\d+)d$/, 'أقدم عرض: $1 يوم'],
     [/^(\d+) records?$/, 'السجلات: $1'],
     [/^Add columns \($/, 'إضافة أعمدة ('],
-    [/^Open leads > 90 days \((\d+)\)$/, 'عملاء محتملون معلقون لأكثر من 90 يومًا ($1)'],
+    [/^Open leads > 90 days \((\d+)\)$/, 'العملاء المحتملون المعلّقون لأكثر من 90 يومًا ($1)'],
     [/^(Overall|Accessories|Maintenance|Insurance|Warranty) penetration (\d+%)$/, function (m, k, v) {
       return { Overall: 'نسبة البيع الإجمالية', Accessories: 'نسبة بيع الإكسسوارات', Maintenance: 'نسبة بيع الصيانة', Insurance: 'نسبة بيع التأمين', Warranty: 'نسبة بيع الضمان' }[k] + ' ' + v;
     }],
