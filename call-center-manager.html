@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=17" rel="stylesheet" />
-  <script src="i18n-ar.js?v=56"></script>
+  <script src="i18n-ar.js?v=57"></script>
   <script src="i18n.js?v=16"></script>
   <style>
     :root {
@@ -807,6 +807,8 @@
     .frm-ctrl{ width:100%; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-family:inherit; font-size:13px; color:var(--ink); background:#fff; box-sizing:border-box; }
     .frm-ctrl:focus{ outline:none; border-color:var(--blue); }
     textarea.frm-ctrl{ min-height:80px; resize:vertical; }
+    .frm-date{ position:relative; } .fd-text{ cursor:pointer; }
+    .fd-pick{ position:absolute; inset-inline-start:0; bottom:0; width:1px; height:1px; opacity:0; border:0; padding:0; pointer-events:none; }
     .frm-foot{ display:flex; justify-content:flex-end; gap:10px; margin-top:8px; padding-top:14px; border-top:1px solid var(--border); }
     .frm-cancel{ border:1px solid var(--border); background:#fff; color:var(--ink-secondary); border-radius:8px; padding:9px 18px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; }
     .frm-save{ border:none; background:#17293d; color:#fff; border-radius:8px; padding:9px 18px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; }
@@ -1754,6 +1756,8 @@
     window.ccToast=ccToast;
     function openMdr(){ document.getElementById('mdr').classList.add('open'); document.getElementById('mdrOverlay').classList.add('open'); document.getElementById('mdrContent').scrollTop=0; }
     var HD=function(t,sub){ return '<div class="mdr-hd mdr-hd-list"><div class="mdr-ttl">'+t+'</div>'+(sub?'<div class="mdr-sub">'+sub+'</div>':'')+'<button class="mdr-close" onclick="closeMetric()" aria-label="Close"><span class="material-symbols-outlined">close</span></button></div>'; };
+    window.fdOpen=function(t){ var d=t.nextElementSibling; try{ d.showPicker(); }catch(e){ d.focus(); } };
+    window.fdSet=function(d){ var v=d.value.split('-'); d.previousElementSibling.value=v.length===3?v[2]+'/'+v[1]+'/'+v[0]:''; };
     function frmField(label, inner){ return '<div class="frm-field"><label class="frm-lbl">'+label+'</label>'+inner+'</div>'; }
     function frmSelect(label, opts){ return frmField(label, '<select class="frm-ctrl">'+opts.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>'); }
     function frmTextarea(label, ph){ return frmField(label, '<textarea class="frm-ctrl" placeholder="'+(ph||'')+'"></textarea>'); }
@@ -2064,7 +2068,8 @@
           frmSelect('Related KPI',['SLA compliance','Qual completion','Return rate','AHT','Not actioned','Callback overdue'])+
           frmTextarea('Evidence / examples','Lead IDs, breach durations…')+
           frmTextarea('Coaching note','')+
-          frmField('Follow-up date','<input type="date" class="frm-ctrl" lang="en-GB">')+
+          // Text field + hidden native picker: the native date box always shows the browser's mm/dd/yyyy, which cannot be translated.
+          frmField('Follow-up date','<div class="frm-date"><input type="text" class="frm-ctrl fd-text" placeholder="dd/mm/yyyy" readonly onclick="fdOpen(this)"><input type="date" class="fd-pick" tabindex="-1" aria-hidden="true" onchange="fdSet(this)"></div>')+
           '<div class="frm-foot"><button class="frm-cancel" onclick="closeMetric()">Cancel</button><button class="frm-save" onclick="ccToast(\'Coaching note saved\');closeMetric()">Save Coaching Note</button></div>'+
         '</div>';
       openMdr();
