@@ -2730,6 +2730,7 @@
     [/^Yes · NPS (\d+)$/, 'نعم · صافي نقاط الترويج: $1'],
     [/^NPS \/ survey$/, 'صافي نقاط الترويج / الاستبيان'],
     [/^Guideline to cover at (.+)$/, function (m, s, tr) { return 'إرشادات مرحلة ' + or(tr, s); }],
+    [/^(.+)\. First-contact SLA breached\.$/, '$1. تجاوز مهلة التواصل الأول.'],
     [/^(Hot|Warm|Cold) · (.+)\. First-contact SLA breached\. ·$/, function (m, r, x) { return x.split(' · ').pop() + '. تجاوز مهلة التواصل الأول. ·'; }],
     [/^(\d+) leads? (assigned to you)$/, 'تم تعيين $1 لك'],
     [/^Showing (\d+)–(\d+) of (\d+)$/, 'يتم عرض $1–$2 من $3'],
