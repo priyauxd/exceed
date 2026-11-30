@@ -37,6 +37,16 @@
     Object.keys(src.strings).forEach(function (k) { dict[norm(k)] = src.strings[k]; });
     patterns = src.patterns || [];
   }
+  // "SZR — Sheikh Zayed Road" inside "Walks — SZR — Sheikh Zayed Road": a dictionary pair split by
+  // the same separator stays one segment, so the branch code is not translated on its own.
+  function joinKnown(parts, sep) {
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (i + 1 < parts.length && dict[parts[i] + sep + parts[i + 1]] != null) { out.push(parts[i] + sep + parts[i + 1]); i++; }
+      else out.push(parts[i]);
+    }
+    return out;
+  }
   function norm(s) { return s.replace(/[\s\u00a0]+/g, ' ').trim(); }
 
   function lookup(key) {
@@ -68,7 +78,9 @@
     var seps = [' · ', ' — ', ' – ', ' | '];
     for (var s = 0; s < seps.length; s++) {
       if (key.indexOf(seps[s]) < 0) continue;
-      var any = false, parts = key.split(seps[s]).map(function (p) {
+      var segs = joinKnown(key.split(seps[s]), seps[s]);
+      if (segs.length < 2) continue;
+      var any = false, parts = segs.map(function (p) {
         var t = tr(p); if (t != null) { any = true; return t; } return p;
       });
       if (any) return parts.join(seps[s]);
@@ -126,7 +138,9 @@
     var seps = [' · ', ' — ', ' | '];
     for (var s = 0; s < seps.length; s++) {
       if (key.indexOf(seps[s]) < 0) continue;
-      var any = false, parts = key.split(seps[s]).map(function (q) {
+      var segs = joinKnown(key.split(seps[s]), seps[s]);
+      if (segs.length < 2) continue;
+      var any = false, parts = segs.map(function (q) {
         var c = ctxTr(q, p); if (c != null) { any = true; return c; }
         var g = tr(q); return g != null ? g : q;
       });

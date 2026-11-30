@@ -2255,7 +2255,7 @@
     'Proposal status': 'حالة عرض السعر',
     'Active campaign': 'الحملة النشطة',
     'Mandatory fields': 'الحقول الإلزامية',
-    'Manager override': 'تجاوز المدير',
+    'Manager override': 'تجاوز الإعدادات بقرار من المدير',
     'Notify executive': 'نبّه المستشار',
     'Continue to sign': 'تابع للتوقيع',
     'Sent to WhatsApp': 'تم الإرسال إلى WhatsApp',
@@ -2730,7 +2730,7 @@
     [/^Yes · NPS (\d+)$/, 'نعم · صافي نقاط الترويج: $1'],
     [/^NPS \/ survey$/, 'صافي نقاط الترويج / الاستبيان'],
     [/^Guideline to cover at (.+)$/, function (m, s, tr) { return 'إرشادات مرحلة ' + or(tr, s); }],
-    [/^(.+)\. First-contact SLA breached\.$/, '$1. تجاوز مهلة التواصل الأول.'],
+    [/^(.+)\. First-contact SLA breached(\.?)$/, '$1. تجاوز مهلة التواصل الأول$2'],
     [/^(Hot|Warm|Cold) · (.+)\. First-contact SLA breached\. ·$/, function (m, r, x) { return x.split(' · ').pop() + '. تجاوز مهلة التواصل الأول. ·'; }],
     [/^(\d+) leads? (assigned to you)$/, 'تم تعيين $1 لك'],
     [/^Showing (\d+)–(\d+) of (\d+)$/, 'يتم عرض $1–$2 من $3'],
@@ -2859,7 +2859,7 @@
     [/^(\d+) assigned vs (\d+) capacity, (\d+) not actioned — cannot clear queue within SLA\.$/, 'المعيّنون $1 مقابل سعة $2، ولم يُتخذ إجراء: $3 — لا يمكن إنهاء القائمة ضمن المهلة.'],
     [/^Returned by sales exec (.+)$/, 'أعاده مسؤول المبيعات $1'],
     [/^Scope set to (.+)$/, 'تم تعيين النطاق إلى $1'],
-    [/^Assigning next to (.+)$/, 'جارٍ تعيين العميل المحتمل التالي إلى $1'],
+    [/^Assigning next to (.+)$/, 'جارٍ إسناد العميل المحتمل التالي إلى $1'],
     [/^Reassigning (\d+) leads$/, 'جارٍ إعادة تعيين العملاء المحتملين: $1'],
     [/^Reassigning (.+)$/, 'جارٍ إعادة تعيين $1'],
     [/^Reminder set for (.+)$/, 'تم تعيين تذكير لـ $1'],
@@ -2911,6 +2911,9 @@
 
   // Same English word, shorter Arabic where a compact command button would otherwise wrap.
   var C = [
+    // BH / SM / CCM — changes not applied (30 Nov 2026)
+    ['[data-role="sm"] .se-rec, [data-role="brand-host"] .se-rec', 'At capacity', 'بلغ الطاقة الاستيعابية القصوى'],
+    ['.card-stats li', '18 callbacks due', 'مكالمات متابعة مستحقة: 18'],
     ['[data-role="cc-agent"]', '800 Number · EXEED LX. Highest-priority in your queue. ·', 'الرقم المجاني · EXEED LX. الأعلى أهمية في قائمة مهامك. ·'],
     // HoS review — persisting mistranslations (27 Nov 2026)
     ['[data-role="hos"]', 'Walks', 'الزيارات'],
@@ -3171,7 +3174,7 @@
     ['[data-role="sm"]', 'Selected Executive', 'مسؤول المبيعات المحدد'],
     ['[data-role="sm"]', 'Assignment reason', 'سبب الإسناد'],
     ['[data-role="sm"]', 'Best available executive', 'أفضل مسؤول مبيعات متاح'],
-    ['[data-role="sm"]', 'Manager override', 'تجاوز قرار الإسناد بواسطة المدير'],
+    ['[data-role="sm"]', 'Manager override', 'تجاوز الإعدادات بقرار من المدير'],
     ['[data-role="sm"]', 'SLA behavior', 'آلية احتساب المهلة'],
     ['[data-role="sm"]', 'Notify executive', 'إشعار مسؤول المبيعات'],
     ['[data-role="sm"]', 'Send customer handover WhatsApp', 'إرسال رسالة واتساب لتسليم بيانات العميل'],
@@ -3511,7 +3514,7 @@
     ['[data-role="brand-host"]', "Selected Executive", "مسؤول المبيعات المحدد"],
     ['[data-role="brand-host"]', "Assignment reason", "سبب الإسناد"],
     ['[data-role="brand-host"]', "Best available executive", "أفضل مسؤول مبيعات متاح"],
-    ['[data-role="brand-host"]', "Manager override", "تجاوز قرار الإسناد بواسطة المدير"],
+    ['[data-role="brand-host"]', "Manager override", "تجاوز الإعدادات بقرار من المدير"],
     ['[data-role="brand-host"]', "SLA behavior", "آلية احتساب المهلة"],
     ['[data-role="brand-host"]', "Notify executive", "إشعار مسؤول المبيعات"],
     ['[data-role="brand-host"]', "Send customer handover WhatsApp", "إرسال رسالة واتساب لتسليم بيانات العميل"],
