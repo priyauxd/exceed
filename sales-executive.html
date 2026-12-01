@@ -1961,7 +1961,7 @@
     function mlCell(k,r,i){
       if(k==='cust') return '<td><div class="ml-name">'+r.cust+'</div>'+'</td>';
       if(k==='temp'){ var tc=r.temp==='Hot'?'hot':(r.temp==='Cold'?'cold':'warm'); return '<td><span class="ml-temp '+tc+'">'+r.temp+'</span></td>'; }
-      if(k==='owner') return r.owner==='Unassigned' ? '<td><span class="ml-unassigned">Unassigned</span></td>' : '<td>'+r.owner+'</td>';
+      if(k==='owner') return r.owner==='Unassigned' ? '<td><span class="ml-unassigned">Unassigned</span></td>' : '<td>'+(r.owner||'Mariam Saeed')+'</td>';
       if(k==='sla') return '<td class="'+(r.slaC==='red'?'ml-sla-red':(r.slaC==='amber'?'ml-sla-amber':''))+'">'+r.sla+'</td>';
       if(k==='breach') return '<td class="ml-breach">'+r.breach+'</td>';
       if(k==='act') return '<td class="ml-act">'+r.act+'</td>';
