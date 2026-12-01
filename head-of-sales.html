@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=17" rel="stylesheet" />
-  <script src="i18n-ar.js?v=61"></script>
+  <script src="i18n-ar.js?v=62"></script>
   <script src="i18n.js?v=16"></script>
   <style>
     :root {
@@ -2036,6 +2036,13 @@
     function cxBreakdown(sel){ if(_cxM) openCxMetric(_cxM, sel.value); }
     function openCxMetric(m, dim){
       _cxM=m; dim=dim||'Branch';
+      // "Sales Executive" breakdown: derive per-executive rows from the branch rows so the dropdown works
+      if(!m.execs && m.branches && m.branches.length){
+        m.execs=['Mariam Saeed','Ahmad Nasr','Rania Khoury','Omar Al Khoury','Layla Habib','Karim Mostafa'].map(function(n,i){
+          var br=m.branches[i%m.branches.length], v=br.v?Math.round((br.v+(i-2.5)*0.9)*10)/10:br.v;
+          return {n:n,v:v,vt:br.v&&m.target!=null?Math.round((v-m.target)*10)/10:br.vt,vol:Math.round(br.vol/2)||1};
+        });
+      }
       var byExec=(dim==='Sales Executive' && m.execs && m.execs.length);
       var data=byExec ? m.execs : m.branches;
       var colLbl=byExec ? 'Executive' : 'Branch';
@@ -2069,7 +2076,7 @@
         '</div>' +
         '<div class="mdr-tools">' +
           '<span class="bd"><span class="material-symbols-outlined">filter_list</span> Break down by</span>' +
-          '<select class="mdr-sel" onchange="cxBreakdown(this)"><option'+(dim==='Branch'?' selected':'')+'>Branch</option><option'+(byExec?' selected':'')+'>Sales Executive</option></select>' +
+          '<select class="mdr-sel" onchange="cxBreakdown(this)"><option value="Branch"'+(dim==='Branch'?' selected':'')+'>Branch</option><option value="Sales Executive"'+(byExec?' selected':'')+'>Sales Executive</option></select>' +
           '<a href="#" class="mdr-report" onclick="return false">View Full Report <span class="material-symbols-outlined">open_in_new</span></a>' +
         '</div>' +
         '<div class="mdr-body">' +

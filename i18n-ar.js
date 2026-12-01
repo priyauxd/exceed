@@ -2851,7 +2851,7 @@
     [/^start (.+)'s handover$/, 'بدء تسليم $1'],
     [/^No leads dated in (\w+) (\d{4})\.$/, function (m, mo, y) { return 'لا يوجد عملاء محتملون بتاريخ ' + (month(mo) || mo) + ' ' + y + '.'; }],
     [/^Customer accepted (P-[\w-]+)\. Complete the booking and paperwork below\.$/, 'قبل العميل $1. أكمل الحجز والمستندات أدناه.'],
-    [/^Coaching session with (.+)\. Review last 7 days of activity, focus on SLA & follow-ups, agree on 2-week improvement plan\.$/, 'جلسة توجيه مع $1. مراجعة أنشطة آخر 7 أيام، مع التركيز على اتفاقية مستوى الخدمة ومتابعة العملاء، والاتفاق على خطة لتحسين الأداء خلال أسبوعين.'],
+    [/^Coaching session with (.+)\. Review last 7 days of activity, focus on SLA & follow-ups, agree on 2-week improvement plan\.$/, 'جلسة توجيه مع $1. مراجعة أنشطة آخر 7 أيام، مع التركيز على اتفاقية مستوى الخدمة ومتابعة العملاء، والاتفاق على خطة لتحسين الأداء خلال أسبوعين'],
     [/^Assigned (\d+)$/, 'المسندون: $1'],
     [/^Not act (\d+)$/, 'لم يُتخذ إجراء $1'],
     [/^Quality score (\d+)$/, 'درجة الجودة $1'],
@@ -2963,6 +2963,7 @@
     ['[data-role="hos"]', 'SZR Manager', 'مدير فرع شارع الشيخ زايد'],
     ['[data-role="hos"]', 'Experience Score', 'مؤشر تجربة العميل'],
     ['[data-role="hos"]', 'Open Leads > 90 Days', 'عملاء محتملون معلقون لأكثر من 90 يوم'],
+    ['[data-role="hos"]', 'By Executive', 'حسب مسؤول المبيعات'],
     ['[data-role="hos"]', 'Open leads > 90 days', 'عملاء محتملون معلقون لأكثر من 90 يوم'],
     ['[data-role="hos"]', /^Open leads > 90 days \((\d+)\)$/, 'عملاء محتملون معلقون لأكثر من 90 يوم ($1)'],
     ['[data-role="hos"]', 'Aged open leads with no meaningful action in 90+ days', 'العملاء المحتملون المعلقون بالتقادم دون أيّ إجراء فعال لأكثر من 90 يومًا'],
@@ -3370,6 +3371,9 @@
     ['[data-role="se"]', 'New Leads is count-only', 'يتم عرض العملاء المحتملين الجدد بعددهم فقط'],
     ['[data-role="se"]', 'New Leads shows total volume only. Lead-level drill-down is not enabled for this full pool.', 'يتم عرض العملاء المحتملين الجدد بعددهم فقط، ولا يتوفر عرض التفاصيل لكل عميل في هذه المجموعة.'],
     ['[data-role="se"]', 'Walk-ins', 'الزيارات بدون موعد'],
+    ['[data-role="se"]', 'Visits + Walk-ins', 'الزيارات بموعد + الزيارات بدون موعد'],
+    ['[data-role="se"]', '(Visits + Walk-ins) → Test Drives', '(الزيارات بموعد + الزيارات بدون موعد) ← تجارب القيادة'],
+    ['[data-role="se"]', '(Visits + Walk-ins) → Booking', '(الزيارات بموعد + الزيارات بدون موعد) ← الحجز'],
     ['[data-role="se"]', 'unassigned new leads across the network', 'عملاء محتملون جدد غير مسندون عبر شبكة الفروع'],
     ['[data-role="se"] .ap-actions', 'Contact', 'تواصَل مع العميل'],
     // co-pilot colour summary: short joining words, only inside the summary card
@@ -3783,6 +3787,7 @@
     return t.replace(/(^|[^\d.,:\/])(\d+)\s(دقيقة|دقائق|دقيقتان|دقيقتين|ساعة|ساعات|ساعتان|ساعتين|ثانية|ثوانٍ|ثوان|يومًا|يومان|يومين|يوم|أيام|أسبوعًا|أسبوع|أسابيع|شهرًا|شهر|أشهر|مرات|مرة|نقاط|نقطة|د|س|ث|ي)(?![\u0600-\u06ff])/g,
       function (m, pre, n, u, off, all) {
         if (n.length > 1 && n.charAt(0) === '0') return m;
+        if (u === 'يوم' && /لأكثر من\s*$/.test(all.slice(0, off) + pre)) return m;
         for (var i = 0; i < UNITS.length; i++) if (UNITS[i][0].test(u)) return pre + counted(n, UNITS[i][1], all.slice(0, off) + pre);
         return m;
       }).replace(/و(\d+)/g, 'و$1');
