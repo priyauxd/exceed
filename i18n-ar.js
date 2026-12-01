@@ -2924,6 +2924,10 @@
     // HoS review — persisting mistranslations (27 Nov 2026)
     ['[data-role="hos"]', 'Walks', 'الزيارات'],
     ['[data-role="hos"]', 'Visits + Walk-ins', 'الزيارات بموعد + الزيارات بدون موعد'],
+    ['[data-role="hos"]', '(Visits + Walk-ins) → Test Drives', '(الزيارات بموعد + الزيارات بدون موعد) ← تجربة القيادة'],
+    ['[data-role="hos"]', '(Visits + Walk-ins) → Booking', '(الزيارات بموعد + الزيارات بدون موعد) ← الحجز'],
+    ['[data-role="hos"]', 'Follow-ups On Time', 'المتابعات المنجزة في موعدها'],
+    ['[data-role="hos"]', 'Walk-ins', 'الزيارات بدون موعد'],
     ['[data-role="hos"]', 'Follow-ups on time', 'المتابعات المنجزة في موعدها'],
     ['[data-role="hos"]', 'Compliance vs targets', 'الأداء الفعلي مقارنة بالهدف'],
     ['[data-role="hos"]', 'By executive', 'حسب مسؤول المبيعات'],
