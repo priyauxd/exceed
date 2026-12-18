@@ -660,6 +660,7 @@
     'Offer Price': 'سعر العرض',
     'Input by buyer only': 'يُدخله مسؤول الشراء فقط',
     'Submit for Appraisal': 'إرسال للتقييم السعري',
+    'Select a brand first': 'اختر العلامة التجارية أولاً',
     'Search brand (e.g. Toyota)': 'البحث عن علامة تجارية (مثال: Toyota)',
     'Search model (e.g. Camry)': 'البحث عن طراز (مثال: Camry)',
     'e.g. 2021': 'مثال: 2021',

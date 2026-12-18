@@ -10,7 +10,7 @@
 <link href="rtl.css?v=19" rel="stylesheet">
 <script src="region.js?v=4"></script>
 <script src="brand-models.js?v=1"></script>
-<script src="i18n-ar.js?v=74"></script>
+<script src="i18n-ar.js?v=75"></script>
 <script src="i18n.js?v=18"></script>
 <style>
   :root{
@@ -1025,7 +1025,11 @@
   function setDownpayment(v){ state.downAmt = Math.max(0, parseInt(v,10)||0); renderSummary(); }
   function setDpSupport(v){ state.dpSupportAmt = Math.max(0, parseInt(v,10)||0); renderSummary(); }
   // KSA companies (lead opens the builder with cur=SAR) offer Cash and Financing only.
-  if (/[?&]cur=SAR\b/.test(location.search)) document.querySelector('.pay-btn[data-pay="dpassist"]').remove();
+  // Their trade-in has no valuation, so the amount row is hidden.
+  if (/[?&]cur=SAR\b/.test(location.search)){
+    document.querySelector('.pay-btn[data-pay="dpassist"]').remove();
+    document.getElementById('finTrade').parentNode.style.display = 'none';
+  }
   function setPayType(t){
     state.payType = t;
     var tg = document.getElementById('payToggle');

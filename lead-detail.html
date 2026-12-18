@@ -13,7 +13,8 @@
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
   <script src="companies.js?v=1"></script>
-  <script src="i18n-ar.js?v=74"></script>
+<script src="trade-in-cars.js?v=1"></script>
+  <script src="i18n-ar.js?v=75"></script>
   <script src="i18n.js?v=18"></script>
   <script src="duplicates.js?v=9"></script>
   <script src="clone-lead.js?v=1"></script>
@@ -824,7 +825,7 @@
     .wv-up-remove:hover { background: rgba(0,0,0,.06); color: var(--ink); }
     .wv-up-remove .material-symbols-outlined { font-size: 18px; }
     .org-lk .dp-if-input, .org-lk .cp-input { width: 100%; box-sizing: border-box; padding-inline-end: 32px; text-overflow: ellipsis; }
-    [dir="rtl"] .org-lk input[dir="ltr"] { text-align: right; padding-left: 32px; padding-right: 12px; }
+    [dir="rtl"] .org-lk input[dir] { text-align: right; padding-left: 32px; padding-right: 12px; }
     .org-lk input:disabled { opacity: .6; cursor: not-allowed; }
     .org-lk .flow-lk-panel { z-index: 20; max-height: 260px; }
     .cp-btn.locked { opacity: .45; pointer-events: none; }
@@ -2314,19 +2315,23 @@
     }
     // Type-ahead lookup. key: 'd' lead details, 'c' create / edit form. kind: 'co' company, 'sr' showroom.
     var orgForm = { co:'', sr:'' }, orgHl = -1;
-    function orgState(key){ if (key === 'c') return orgForm; var l = leads[selectedIdx] || {}; return { co:orgOf(l).code, sr:l.showroom || '' }; }
-    function orgShown(key, kind){ var st = orgState(key); return kind === 'co' ? orgLabel(orgByCode(st.co)) : (st.sr ? I18N.t(st.sr) : ''); }
+    // key 't', kinds 'tb' / 'tm': trade-in brand and model (KSA), kept on the lead as l.ti.
+    var ORG_UI = { co:['Company','Search company'], sr:['Showroom','Search showroom','Select a company first'], tb:['Brand','Search brand (e.g. Toyota)'], tm:['Model','Search model (e.g. Camry)','Select a brand first'] };
+    function orgState(key){ if (key === 'c') return orgForm; var l = leads[selectedIdx] || {}; if (key === 't') return l.ti = l.ti || {}; return { co:orgOf(l).code, sr:l.showroom || '' }; }
+    function orgShown(key, kind){ var st = orgState(key); if (key === 't') return st[kind] === 'Other' ? I18N.t('Other') : st[kind] || ''; return kind === 'co' ? orgLabel(orgByCode(st.co)) : (st.sr ? I18N.t(st.sr) : ''); }
     function orgLkHtml(key, kind, cls){
-      var off = kind === 'sr' && !orgState(key).co, id = 'org-' + key + '-' + kind;
+      var off = (kind === 'sr' && !orgState(key).co) || (kind === 'tm' && !orgState(key).tb), ui = ORG_UI[kind], id = 'org-' + key + '-' + kind;
       return '<div class="flow-lk org-lk" id="' + id + '" data-key="' + key + '" data-kind="' + kind + '"><div class="dp-if-lookup">' +
-        '<input class="' + cls + '" id="' + id + '-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="' + id + '-list" aria-label="' + (kind === 'co' ? 'Company' : 'Showroom') + '"' +
-          (off ? ' disabled' : '') + (kind === 'co' ? ' dir="ltr"' : '') + ' value="' + dpEsc(orgShown(key, kind)) + '" placeholder="' + (kind === 'co' ? 'Search company' : off ? 'Select a company first' : 'Search showroom') + '"' +
+        '<input class="' + cls + '" id="' + id + '-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="' + id + '-list" aria-label="' + ui[0] + '"' +
+          (off ? ' disabled' : '') + (kind !== 'sr' ? ' dir="' + (kind === 'co' ? 'ltr' : 'auto') + '"' : '') + ' value="' + dpEsc(orgShown(key, kind)) + '" placeholder="' + (off ? ui[2] : ui[1]) + '"' +
           ' onfocus="this.select();orgLkOpen(this,true)" onclick="orgLkOpen(this,true)" oninput="orgHl=-1;orgLkOpen(this)" onkeydown="orgLkKey(event,this)">' +
         '<span class="material-symbols-outlined dp-if-lk">search</span></div>' +
         '<div class="flow-lk-panel" id="' + id + '-list" role="listbox"></div></div>';
     }
     function orgRows(box, q){
-      var rows = box.dataset.kind === 'co'
+      var kind = box.dataset.kind, rows = box.dataset.key === 't'
+        ? (kind === 'tb' ? Object.keys(TRADE_IN_CARS) : TRADE_IN_CARS[orgState('t').tb] || []).concat('Other').map(function(x){ return { v:x, n:x, s:'' }; })
+        : kind === 'co'
         ? COMPANIES.map(function(c){ return { v:c.code, n:orgLabel(c), s:c.country === 'KSA' ? 'Saudi Arabia' : 'United Arab Emirates' }; })
         : (orgByCode(orgState(box.dataset.key).co) || { showrooms:[] }).showrooms.map(function(x){ return { v:x, n:x, s:'' }; });
       q = (q || '').trim().toLowerCase();
@@ -2356,6 +2361,13 @@
       if (key === 'c') {
         if (kind === 'co' && orgForm.co !== o.v) orgForm = { co:o.v, sr:'' }; else if (kind === 'sr') orgForm.sr = o.v;
         orgFormRender();
+        return;
+      }
+      if (key === 't') {                              // updated in place, so the rest of the form keeps what was typed
+        var ti = orgState('t'), newBrand = kind === 'tb' && ti.tb !== o.v;
+        ti[kind] = o.v; if (newBrand) ti.tm = '';
+        orgLkClose();
+        if (newBrand) document.getElementById('org-t-tm').outerHTML = orgLkHtml('t', 'tm', 'dp-if-input');
         return;
       }
       var l = leads[selectedIdx];
@@ -3800,24 +3812,28 @@
       var opt = o.opt ? '<span class="dp-if-opt">'+o.opt+'</span>' : '';
       var ph = o.ph || '';
       var ctrl;
-      if (o.type === 'select') {
+      if (o.lk) {
+        ctrl = orgLkHtml('t', o.lk, 'dp-if-input');
+      } else if (o.type === 'select') {
         ctrl = '<select class="dp-if-input">'+(o.options||['—']).map(function(x){return '<option>'+dpEsc(x)+'</option>';}).join('')+'</select>';
       } else if (o.type === 'textarea') {
         ctrl = '<textarea class="dp-if-input dp-if-area" placeholder="'+(ph||'Manual input…')+'"></textarea>';
       } else if (o.type === 'lookup') {
         ctrl = '<div class="dp-if-lookup"><input class="dp-if-input" type="text" value="" placeholder="'+(ph||'---')+'"><span class="material-symbols-outlined dp-if-lk">search</span></div>';
       } else {
-        ctrl = '<input class="dp-if-input'+(o.lock?' dp-if-ro':'')+'" type="text" value=""'+(o.lock?' readonly':'')+' placeholder="'+(ph||'---')+'">';
+        ctrl = '<input class="dp-if-input'+(o.lock?' dp-if-ro':'')+'" type="text" value="'+(o.keep ? dpEsc(orgState('t')[o.keep] || '') : '')+'"'+(o.keep ? ' oninput="orgState(\'t\').'+o.keep+'=this.value"' : '')+(o.lock?' readonly':'')+' placeholder="'+(ph||'---')+'">';
       }
       return '<div class="dp-if'+(o.wide?' dp-if-wide':'')+'"><label class="dp-if-label">'+label+star+lock+opt+'</label>'+ctrl+'</div>';
     }
     // KSA business units capture only Brand, Model, Year and Current Mileage for a trade-in.
-    var TI_SHORT = REGION.is('ksa');
     function tradeInDetailsHtml(show) {
-      var vehicle = [
+      var ksa = isKsa(leads[selectedIdx]);
+      var vehicle = (ksa ? [
+        tiField('Brand', {lk:'tb'}), tiField('Model', {lk:'tm'}),
+        tiField('Year', {ph:'e.g. 2021', keep:'year'}), tiField('Current Mileage', {ph:'e.g. 45,000 km', keep:'km'})
+      ] : [
         tiField('Brand', {type:'lookup', ph:'Search brand (e.g. Toyota)'}), tiField('Model', {type:'lookup', ph:'Search model (e.g. Camry)'}),
-        tiField('Year', {ph:'e.g. 2021'}), tiField('Current Mileage', {ph:'e.g. 45,000 km'})
-      ].concat(TI_SHORT ? [] : [
+        tiField('Year', {ph:'e.g. 2021'}), tiField('Current Mileage', {ph:'e.g. 45,000 km'}),
         tiField('Exterior Color', {ph:'e.g. Pearl White'}), tiField('Transmission', {type:'select', options:['---','Automatic','Manual']}),
         tiField('Registration Number', {ph:'e.g. Dubai · A 12345'}), tiField('VIN Number', {ph:'17-character VIN'}),
         tiField('Tire Condition', {type:'select', options:['---','Good','Bad']}),
@@ -3842,7 +3858,7 @@
     }
     function submitForAppraisal(){ showToast('Trade-in submitted for appraisal'); }
     function tradeInPanel(l) {
-      var interested = 'Yes';
+      var interested = 'Yes', ksa = isKsa(l);
       var toggle = '<div class="dp-if"><label class="dp-if-label">Trade-in Interested?</label>' +
         '<div class="dp-if-chips" id="intakeTradeIn">' +
           ['Yes','No'].map(function(x){ var on = (x === interested); return '<label class="dp-chip-radio'+(on?' on':'')+'"><input type="radio" name="tradeInInterested" value="'+x+'"'+(on?' checked':'')+' onchange="onTradeInChange(this.value)"><span>'+x+'</span></label>'; }).join('') +
@@ -3857,10 +3873,10 @@
       '</div>';
       return '<div class="dp-essential" style="margin-bottom:14px">' +
         '<div class="dp-essential-title">Trade-in</div>' +
-        '<div class="dp-essential-sub">'+(TI_SHORT ? 'Capture the customer&rsquo;s trade-in interest and vehicle.' : 'Capture the customer&rsquo;s trade-in interest, photos and appraisal.')+'</div>' +
+        '<div class="dp-essential-sub">'+(ksa ? 'Capture the customer&rsquo;s trade-in interest and vehicle.' : 'Capture the customer&rsquo;s trade-in interest, photos and appraisal.')+'</div>' +
         '<div class="dp-if-fields" style="margin-bottom:6px">' + toggle + '</div>' +
         tradeInDetailsHtml(interested === 'Yes') +
-        (TI_SHORT ? '' : '<div id="tiDamageWrap" style="'+(interested==='Yes'?'':'display:none')+'">' + damageMarkerHtml(l) + photos + '</div>' +
+        (ksa ? '' : '<div id="tiDamageWrap" style="'+(interested==='Yes'?'':'display:none')+'">' + damageMarkerHtml(l) + photos + '</div>' +
         tradeInAppraisalHtml(interested === 'Yes')) +
       '</div>';
     }
