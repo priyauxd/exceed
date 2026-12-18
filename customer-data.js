@@ -348,8 +348,11 @@
 
   // What did the user type? Drives which fields are searched and the "Looks like…" hint.
   function intent(q) {
-    var t = String(q || '').trim(), d = digits(t);
+    var t = String(q || '').trim(), ksa = window.REGION && REGION.is('ksa');
     if (!t) return null;
+    if (ksa && /^[12]\d{7,9}$/.test(t)) return { key: 'eid', label: 'Emirates ID', icon: 'badge' };   // National ID 1…, Iqama 2…
+    if (ksa) t = REGION.base(t);
+    var d = digits(t);
     if (/^784[\s-]?\d/.test(t) || (d.length === 15 && d.indexOf('784') === 0)) return { key: 'eid', label: 'Emirates ID', icon: 'badge' };
     if (/^(\+?971|0)?\s?5\d/.test(t.replace(/\s/g, '')) && d.length >= 5 && /^[\d\s+()-]+$/.test(t)) return { key: 'phone', label: 'Phone number', icon: 'call' };
     if (/^lvx|^[a-hj-npr-z0-9]{17}$/i.test(t.replace(/[\s-]/g, ''))) return { key: 'vin', label: 'VIN / chassis', icon: 'directions_car' };
@@ -395,6 +398,7 @@
 
   function search(q) {
     var t = String(q || '').trim(), it = intent(t);
+    if (window.REGION) t = REGION.base(t);
     if (!it) return { intent: null, results: [] };
     if (it.key === 'nl') {
       var nl = parseNL(t);
@@ -424,7 +428,7 @@
 
   // Bold the matched part of a value.
   function mark(text, q) {
-    var s = String(text), t = String(q || '').trim();
+    var s = window.REGION ? REGION.text(text) : String(text), t = String(q || '').trim();
     var esc = function (x) { return x.replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
     if (!t) return esc(s);
     var i = s.toLowerCase().indexOf(t.toLowerCase());

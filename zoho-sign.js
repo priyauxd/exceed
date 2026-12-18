@@ -677,7 +677,7 @@
   /* ── signed PDF (simple, text-based) ── */
   function pdf(lines) {
     var y = 790, ops = [];
-    var enc = function (t) { return String(t).replace(/[^\x20-\x7e]/g, function (c) { return c === '·' ? '-' : c === '—' || c === '–' ? '-' : c === '’' ? "'" : '?'; }).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); };
+    var enc = function (t) { return (window.REGION ? REGION.text(String(t)) : String(t)).replace(/[^\x20-\x7e]/g, function (c) { return c === '·' ? '-' : c === '—' || c === '–' ? '-' : c === '’' ? "'" : '?'; }).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); };
     lines.forEach(function (l) { var f = l.f || 'F1', sz = l.s || 11; ops.push('BT /' + f + ' ' + sz + ' Tf 56 ' + y + ' Td (' + enc(l.t) + ') Tj ET'); y -= (l.gap || sz + 7); });
     var stream = ops.join('\n');
     var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',

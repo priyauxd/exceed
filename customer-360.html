@@ -8,10 +8,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
-  <link href="rtl.css?v=17" rel="stylesheet" />
-  <script src="i18n-ar.js?v=64"></script>
-  <script src="i18n.js?v=16"></script>
-  <script src="customer-data.js?v=9"></script>
+  <link href="rtl.css?v=18" rel="stylesheet" />
+  <script src="region.js?v=2"></script>
+  <script src="i18n-ar.js?v=68"></script>
+  <script src="i18n.js?v=17"></script>
+  <script src="customer-data.js?v=10"></script>
   <style>
     /* Shell — identical to the Leads page (lead-detail.html) */
     :root { --exeed-navy: #00203f; --exeed-cyan: #00b7bb; --exeed-azure: #2a6797; --sidebar-w: 228px; --topbar-h: 42px; }
@@ -1618,8 +1619,8 @@
           field('Contact Type', D.type, { select: ['Individual', 'Company contact', 'Driver', 'Fleet manager'] }) + field('EID', D.eid) +
           field('Preferred Method of Contact', D.method, { select: ['Any', 'Email', 'Phone', 'Fax', 'Mail'] }) +
           field('Address 1: Street 1', a.street1) + field('Address 1: Street 2', a.street2) + field('Address 1: Street 3', a.street3) + field('Address 1: City', a.city) +
-          field('Address 1: State/Province', a.state) + field('Address 1: ZIP/Postal Code', a.zip) + field('Address 1: Country/Region', a.country === 'United Arab Emirates' ? 'ARE' : a.country)) +
-        '<div class="card map" id="secMap"><div class="map-top"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent([a.street1, a.street2, a.city, a.country].filter(function (z) { return z && z !== '—'; }).join(', ') || 'United Arab Emirates') + '"><span class="material-symbols-outlined">directions</span>Get Directions</a></div>' +
+          field('Address 1: State/Province', a.state) + field('Address 1: ZIP/Postal Code', a.zip) + field('Address 1: Country/Region', a.country === 'United Arab Emirates' ? REGION.cfg.iso3 : a.country)) +
+        '<div class="card map" id="secMap"><div class="map-top"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent(REGION.text([a.street1, a.street2, a.city, a.country].filter(function (z) { return z && z !== '—'; }).join(', ') || 'United Arab Emirates')) + '"><span class="material-symbols-outlined">directions</span>Get Directions</a></div>' +
         '<div class="map-canvas"><span class="map-road r1"></span><span class="map-road r2"></span><span class="map-road r3"></span><span class="map-pin"><span class="material-symbols-outlined">location_on</span></span><span class="map-lbl">' + esc(a.city && a.city !== '—' ? a.city : 'UAE') + '</span></div></div>' +
         subgrid('secPB', 'Preferred Business', null, [['Business line', function (r) { return '<b>' + T(r.line) + '</b>'; }], ['Showroom / centre', function (r) { return T(r.showroom); }], ['Since', function (r) { return T(r.since); }]], x.preferredBusiness) +
         subgrid('secCI', 'Customer Identifiers', null, [['Type', function (r) { return '<b>' + T(r.type) + '</b>'; }], ['Number', function (r) { return '<span class="mono">' + T(r.number) + '</span>'; }], ['Expiry', function (r) { return T(r.expiry); }]], D.identity) +
@@ -1643,6 +1644,7 @@
     /* Contact · Billing tab — summary, billing, shipping, contact preferences, marketing, personal notes, save bar */
     var BF = { key: null, v: null, saved: null, state: 'idle', ctx: null };
     var BF_CUR = [['AED', 'UAE Dirham'], ['SAR', 'Saudi Riyal'], ['USD', 'US Dollar'], ['EUR', 'Euro']];
+    if (REGION.is('ksa')) BF_CUR.splice(1, 1);   // the first entry already reads SAR there
     var BF_TERMS = ['Due on receipt', 'Net 15', 'Net 30', 'Net 60'];
     var BF_FREIGHT = ['Included in price', 'Customer pays', 'No charge', 'FOB'];
     var BF_SHIP = [['pickup', 'Showroom pickup', 'Collect at the showroom', 'storefront'], ['home', 'Home delivery', 'Delivered by advisor', 'home'], ['flatbed', 'Flatbed transport', 'Outside Dubai', 'local_shipping']];
@@ -2434,7 +2436,7 @@
     render();
     if (state.id && /^(sales|service|lead)$/.test(firstTab)) setTab(firstTab);
   </script>
-  <script src="global-search.js?v=1" defer></script>
+  <script src="global-search.js?v=2" defer></script>
   <script src="copilot-widget.js?v=14" defer></script>
 </body>
 </html>

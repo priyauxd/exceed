@@ -49,9 +49,12 @@
   function canView(r) { return !r.showroom || MY_SHOWROOMS.indexOf(r.showroom) > -1; }
 
   var CLOSED = /^(Closed|Won|Lost|Disqualified)$/i;
-  function normPhone(p) { var d = String(p || '').replace(/\D/g, ''); if (!d) return ''; if (d.indexOf('00') === 0) d = d.slice(2); if (d.charAt(0) === '0') d = '971' + d.slice(1); return d; }
-  function normEmail(e) { return String(e || '').trim().toLowerCase(); }
-  function normEid(e) { return String(e || '').replace(/\D/g, ''); }
+  // Compared in the region's own format: typed values already are, stored ones are converted.
+  function rg(v) { return window.REGION ? REGION.text(v || '') : String(v || ''); }
+  var DIAL = window.REGION ? REGION.cfg.dial : '971';
+  function normPhone(p) { var d = rg(p).replace(/\D/g, ''); if (!d) return ''; if (d.indexOf('00') === 0) d = d.slice(2); if (d.charAt(0) === '0') d = DIAL + d.slice(1); return d; }
+  function normEmail(e) { return rg(e).trim().toLowerCase(); }
+  function normEid(e) { return rg(e).replace(/\D/g, ''); }
   // Latest contact details / stage saved from the lead page (edits made in another tab count too).
   var LIVE = 'exeedDupLive1';
   function live() { try { return JSON.parse(localStorage.getItem(LIVE) || '{}'); } catch (e) { return {}; } }

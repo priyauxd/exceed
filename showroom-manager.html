@@ -10,9 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
-  <link href="rtl.css?v=17" rel="stylesheet" />
-  <script src="i18n-ar.js?v=64"></script>
-  <script src="i18n.js?v=16"></script>
+  <link href="rtl.css?v=18" rel="stylesheet" />
+  <script src="region.js?v=2"></script>
+  <script src="i18n-ar.js?v=68"></script>
+  <script src="i18n.js?v=17"></script>
   <style>
     :root {
       --bg: #fafafa;
@@ -926,58 +927,18 @@
         <div class="kpi-section">
           <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Actions</span><span class="kpi-sec-sub">&middot; What to move now</span></div>
           <div class="kpi-grid g4 kpi-group">
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('newAssign')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('newAssign');}"><div class="mc-lbl">New to Assign</div><div class="mc-val">5</div><div class="mc-sub">Direct-to-showroom</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('waiting')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('waiting');}"><div class="mc-lbl">Customers Waiting <span class="mc-tag live inl"><span class="lv-dot"></span> LIVE</span></div><div class="mc-val txt-amber">3</div><div class="mc-sub">Longest 18m</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('overdue')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('overdue');}"><div class="mc-lbl">Overdue Commitments</div><div class="mc-val txt-red">2</div><div class="mc-sub">By executive</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('newAssign')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('newAssign');}"><div class="mc-lbl">New to Assign</div><div class="mc-val">5</div><div class="mc-sub">Direct to showroom</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('waiting')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('waiting');}"><div class="mc-lbl">Customer Waiting</div><div class="mc-val">3</div><div class="mc-sub">Longest 18m</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('overdue')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('overdue');}"><div class="mc-lbl">Overdue Commitments</div><div class="mc-val">2</div><div class="mc-sub">By executive</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('newLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('newLeads');}"><div class="mc-lbl">New Leads Today</div><div class="mc-val">30</div><div class="mc-sub">Received today</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('pending1c')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('pending1c');}"><div class="mc-lbl">Pending 1st Contact</div><div class="mc-val txt-amber">30</div><div class="mc-sub">Awaiting first contact</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('followUp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('followUp');}"><div class="mc-lbl">Follow-up Due</div><div class="mc-val">1</div><div class="mc-sub">Due today</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('testDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('testDrives');}"><div class="mc-lbl">Test Drives</div><div class="mc-val">2</div><div class="mc-sub">Confirm &middot; reschedule</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('openQuotes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('openQuotes');}"><div class="mc-lbl">Open Quotes</div><div class="mc-val txt-red">5</div><div class="mc-sub">AED 1,049k at risk</div></div>
-          </div>
-        </div>
-
-        <!-- SECTION — Customers Waiting -->
-        <div class="kpi-section">
-          <div class="q-panel">
-            <div class="q-head">
-              <div class="q-head-left"><h3>Customers waiting</h3><span class="q-cnt">3 in queue &middot; longest 18m</span></div>
-              <div style="display:flex;align-items:center;gap:8px">
-                <div class="x-addwrap"><button class="sec-ctrl" onclick="xMenu(event,'cwMenu')"><span class="material-symbols-outlined" style="font-size:15px;vertical-align:-2px">view_column</span> Add column</button><div class="x-addmenu" id="cwMenu"><div class="x-addhead">Additional columns</div><label class="x-addopt"><input type="checkbox" onchange="xToggle(this,'cwTable','cw','Waiting ID')"> Waiting ID</label><label class="x-addopt"><input type="checkbox" onchange="xToggle(this,'cwTable','cw','SLA impact')"> SLA impact</label></div></div>
-                <span class="mc-tag live" style="position:static"><span class="lv-dot"></span> LIVE</span>
-              </div>
-            </div>
-            <div class="q-scroll">
-            <table class="qt-table" id="cwTable">
-<thead><tr><th>Customer</th><th>Arrived</th><th>Wait</th><th>Purpose</th><th>Executive</th><th>Bottleneck</th><th>Action</th></tr></thead>
-              <tbody>
-                <tr class="urg">
-                  <td><div class="c-name">Maya Hassan</div></td>
-                  <td class="num">10:45</td>
-                  <td><span class="sla-tag brch">18m</span></td>
-                  <td>Test drive</td><td>Ahmad Nasr</td>
-                  <td><a href="#" class="row-link">Vehicle prep &mdash; VIN pending</a></td>
-                  <td class="act"><div class="act-cell"><button class="tbl-btn red" onclick="showToast('Notifying Ahmad Nasr')">Notify exec</button> <button class="tbl-btn ghost" onclick="showToast('Reassigning Maya Hassan')">Reassign</button></div></td>
-                </tr>
-                <tr>
-                  <td><div class="c-name">Bilal Qureshi</div></td>
-                  <td class="num">10:52</td>
-                  <td><span class="sla-tag wrn">11m</span></td>
-                  <td>Delivery</td><td>Rania Khoury</td>
-                  <td><a href="#" class="row-link">Insurance doc missing</a></td>
-                  <td class="act"><div class="act-cell"><button class="tbl-btn" onclick="showToast('Notifying Rania Khoury')">Notify exec</button> <button class="tbl-btn ghost" onclick="showToast('Reassigning Bilal Qureshi')">Reassign</button></div></td>
-                </tr>
-                <tr>
-                  <td><div class="c-name">Elena Costa</div></td>
-                  <td class="num">11:05</td>
-                  <td><span class="sla-tag ok">6m</span></td>
-                  <td>Enquiry</td><td><span class="none-txt">&mdash;</span></td>
-                  <td><a href="#" class="row-link">Awaiting assignment</a></td>
-                  <td class="act"><div class="act-cell"><button class="tbl-btn" onclick="assign(event,'Elena Costa')">Notify exec</button> <button class="tbl-btn ghost" onclick="showToast('Reassigning Elena Costa')">Reassign</button></div></td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('followUp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('followUp');}"><div class="mc-lbl">Follow-up Due</div><div class="mc-val txt-red">1</div><div class="mc-sub">Due today</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('testDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('testDrives');}"><div class="mc-lbl">Today's Test Drives</div><div class="mc-val">2</div><div class="mc-sub">Confirm &middot; reschedule</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('openQuotes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('openQuotes');}"><div class="mc-lbl">Open Quotes</div><div class="mc-val">5</div><div class="mc-sub">AED 1,050k</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('proposalApproval')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('proposalApproval');}"><div class="mc-lbl">Proposal Submitted for Approval</div><div class="mc-val">2</div><div class="mc-sub">Awaiting manager approval</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('openPipeline')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('openPipeline');}"><div class="mc-lbl">Open Leads &amp; Opportunities</div><div class="mc-val">30</div><div class="mc-sub">Active pipeline</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('openTestDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('openTestDrives');}"><div class="mc-lbl">Open Test Drives</div><div class="mc-val">4</div><div class="mc-sub">Confirmed &middot; in progress</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('readyDeliver')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('readyDeliver');}"><div class="mc-lbl">Ready to Deliver</div><div class="mc-val">1</div><div class="mc-sub">Ready for delivery &middot; close</div></div>
           </div>
         </div>
 
@@ -1035,6 +996,390 @@
                   <td><span class="tag-chip warm">Warm</span></td><td>English</td><td>SZR</td><td>Ahmad Nasr</td>
                   <td><span class="sla-tag ok">45m left</span></td>
                   <td class="nl-act"><button class="tbl-btn" onclick="openAssignLead('Maya Hassan')">Assign</button><a href="#" class="why" onclick="showToast('Merging duplicate');return false">Merge</a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION — SLA Performance -->
+        <div class="kpi-section warm">
+          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">SLA Performance</span><span class="kpi-sec-sub">&middot; Compliance vs targets</span></div>
+          <div class="kpi-grid g5 kpi-group">
+            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaLeadAssign')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaLeadAssign');}">
+              <div class="dial-inner">Lead Assignment &rarr; SE</div>
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 120 66">
+                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
+                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaAssign)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="9.42"/>
+                  <defs><linearGradient id="gradSlaAssign" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
+                </svg>
+                <div class="dial-center">
+                  <div class="dial-value" style="color:#b5642a">94%</div>
+                  <div class="dial-sub">Target 95%</div>
+                </div>
+              </div>
+            </div>
+            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaFirstContact')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaFirstContact');}">
+              <div class="dial-inner">Customer 1st Contact</div>
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 120 66">
+                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
+                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaContact)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="18.84"/>
+                  <defs><linearGradient id="gradSlaContact" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
+                </svg>
+                <div class="dial-center">
+                  <div class="dial-value" style="color:var(--red)">88%</div>
+                  <div class="dial-sub">Target 95%</div>
+                </div>
+              </div>
+            </div>
+            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaAssignShow')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaAssignShow');}">
+              <div class="dial-inner">Assigned to Showroom</div>
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 120 66">
+                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
+                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaShow)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="14.13"/>
+                  <defs><linearGradient id="gradSlaShow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
+                </svg>
+                <div class="dial-center">
+                  <div class="dial-value" style="color:#b5642a">91%</div>
+                  <div class="dial-sub">Target 95%</div>
+                </div>
+              </div>
+            </div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaOpenLeads');}">
+              
+              <div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">3</div><div class="mc-sub">Target &lt; 3</div>
+            </div>
+            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('addonPen')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('addonPen');}">
+              <div class="dial-inner">Add-on Penetration</div>
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 120 66">
+                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
+                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaAddon)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="50.24"/>
+                  <defs><linearGradient id="gradSlaAddon" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5cb97f" /><stop offset="100%" stop-color="#4fb8a8" /></linearGradient></defs>
+                </svg>
+                <div class="dial-center">
+                  <div class="dial-value" style="color:#3d8a5b">68%</div>
+                  <div class="dial-sub">Target 55%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION — Customer Experience -->
+        <div class="kpi-section">
+          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--teal)"></span><span class="kpi-sec-title">Customer Experience &amp; Lead Management</span><span class="kpi-sec-sub">&middot; Quality, aging &amp; waiting customers</span></div>
+          <div class="kpi-grid g3 kpi-group">
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxCSI')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxCSI');}"><div class="mc-lbl">CSI</div><div class="mc-val txt-green">91</div><div class="mc-sub">Target 90</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxNPS')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxNPS');}"><div class="mc-lbl">NPS</div><div class="mc-val txt-green">62</div><div class="mc-sub">Target 60</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxOpenLeads');}"><div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">7</div><div class="mc-sub">Target 0</div></div>
+          </div>
+        </div>
+
+        <div class="side2">
+        <!-- SECTION — Conversion Funnel -->
+        <div class="kpi-section">
+          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--purple)"></span><span class="kpi-sec-title">Conversion Funnel</span><span class="kpi-sec-sub">&middot; Stage-to-stage conversion — network</span></div>
+          <style>
+            .mfunnel { background:#ffffff; border:none; border-radius:12px; padding:12px 14px 12px; }
+            .mfunnel-head { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+            .mfunnel-big { font-size:23px; font-weight:800; color:#6d5fe0; letter-spacing:-.02em; line-height:1; }
+            .mfunnel-cap { font-size:11.5px; font-weight:600; color:var(--ink-muted); }
+            .mfunnel-cap strong { color:var(--ink-secondary); font-weight:700; }
+            .mf-funnelsvg { display:flex; align-items:center; justify-content:center; }
+            .mf-funnelsvg svg { width:100%; height:auto; display:block; }
+            .mf-fn-cnt { fill:#2b2b2b; font-weight:800; font-size:17px; font-family:inherit; }
+            .mf-fn-sub { fill:#6d6d6d; font-weight:600; font-size:11.5px; font-family:inherit; }
+            .mf-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft); }
+            .mf-chip { flex:1; min-width:0; background:#ffffff; border:1px solid var(--border-soft); border-radius:8px; padding:7px 10px; }
+            .mf-chip-lbl { font-size:9px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .mf-chip-val { font-size:15px; font-weight:800; color:var(--ink); margin-top:2px; line-height:1; }
+            .mf-chip-val.below { color:#cf7f6a; }
+            .mf-chip-tgt { font-size:9.5px; font-weight:600; color:var(--ink-muted); margin-top:2px; }
+            .side2 { display:grid; grid-template-columns:1fr; gap:16px; align-items:stretch; background:#fafafa; border-radius:14px; padding:14px; margin-bottom:18px; }
+            .side2 > .kpi-section { margin-bottom:0; display:flex; flex-direction:column; background:transparent; padding:0; border-radius:0; }
+            .cfun-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+            .cfun-card { background:#fff; border:none; border-radius:10px; padding:12px 14px; }
+            .cfun-lbl { font-size:9.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .cfun-val { font-size:20px; font-weight:800; color:var(--ink); margin:4px 0 2px; letter-spacing:-.02em; }
+            .cfun-tgt { font-size:11px; color:#9a9a9a; font-weight:500; }
+            .cfun-card.warn .cfun-val { color:#e8952c; }
+            .cfun-card.cfun-bad .cfun-val { color:#d1544f; }
+            .cfun-card.cfun-good .cfun-val { color:#2e9e5b; }
+            .side2 .cfun-card { border:none; padding:15px 16px; text-align:center; min-height:94px; display:flex; flex-direction:column; justify-content:center; }
+            .kpi-grid.g3 .metric-card { min-height:94px; display:flex; flex-direction:column; justify-content:center; }
+          </style>
+          <div class="cfun-grid">
+            <div class="cfun-card cfun-good mdr-open" role="button" tabindex="0" onclick="openMetric('fLeadsVisits')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fLeadsVisits');}"><div class="cfun-lbl">Leads &rarr; Visits</div><div class="cfun-val">100%</div><div class="cfun-tgt">Target 25%</div></div>
+            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('fVisitsTestDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fVisitsTestDrives');}"><div class="cfun-lbl">(Visits + Walk-ins) &rarr; Test Drives</div><div class="cfun-val">0%</div><div class="cfun-tgt">Target 25%</div></div>
+            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('fVisitsBooking')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fVisitsBooking');}"><div class="cfun-lbl">(Visits + Walk-ins) &rarr; Booking</div><div class="cfun-val">0%</div><div class="cfun-tgt">Target 25%</div></div>
+            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('fLeadBooking')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fLeadBooking');}"><div class="cfun-lbl">Lead &rarr; Booking</div><div class="cfun-val">0%</div><div class="cfun-tgt">Target 25%</div></div>
+            <div class="cfun-card warn mdr-open" role="button" tabindex="0" onclick="openMetric('fBookingInvoice')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fBookingInvoice');}"><div class="cfun-lbl">Booking &rarr; Invoice</div><div class="cfun-val">82%</div><div class="cfun-tgt">Target 25%</div></div>
+            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('fInvoiceDelivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fInvoiceDelivery');}"><div class="cfun-lbl">Invoice &rarr; Delivery</div><div class="cfun-val">88%</div><div class="cfun-tgt">Target 25%</div></div>
+            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('fCancellationBooking')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fCancellationBooking');}"><div class="cfun-lbl">Cancellation &rarr; Booking</div><div class="cfun-val">17%</div><div class="cfun-tgt">Target 25%</div></div>
+          </div>
+        </div>
+        </div>
+
+        <!-- SECTION — Network Pipeline (separate) -->
+        <div class="kpi-section">
+          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Network pipeline — <span id="npScope">All</span></span><span class="kpi-sec-sub">&middot; Stage volume &amp; conversion</span><label class="np-filter">Sales consultant <select id="npFilter" onchange="npRender()"><option value="all">All</option><option>Rania Khoury</option><option>Mariam Saeed</option><option>Ahmad Nasr</option><option>Layla Habib</option><option>Karim Mostafa</option><option>Omar Al Khoury</option></select></label></div>
+          <style>
+            .np-wrap { background:#fafafa; border-radius:14px; padding:18px 20px 14px; }
+            .np-chart { display:flex; align-items:flex-end; gap:12px; height:250px; padding:0 4px; }
+            .np-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0; }
+            .np-val { font-size:13px; font-weight:800; color:var(--ink); margin-bottom:6px; white-space:nowrap; }
+            .np-val .conv { font-size:10px; font-weight:600; color:var(--ink-muted); }
+            .np-bar { width:100%; max-width:66px; border-radius:8px 8px 0 0; min-height:6px; transition:height .8s cubic-bezier(.4,0,.2,1); }
+            .np-axis { display:flex; gap:12px; padding:9px 4px 0; border-top:1px solid var(--border); margin-top:8px; }
+            .np-axis-lbl { flex:1; min-width:0; text-align:center; font-size:11px; font-weight:600; color:var(--ink-secondary); }
+            .np-foot { display:flex; justify-content:space-between; padding-top:12px; gap:10px; flex-wrap:wrap; }
+            .np-foot-l { font-size:11px; color:var(--ink-muted); font-style:italic; }
+            .np-foot-r { font-size:11px; color:var(--ink-secondary); font-weight:600; }
+            .np-filter { margin-inline-start:auto; display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--ink-secondary); }
+            .np-filter select { border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink); background:var(--surface); cursor:pointer; min-width:140px; }
+          </style>
+          <div class="np-wrap">
+            <div class="np-chart" id="npChart"></div>
+            <div class="np-axis" id="npAxis"></div>
+            <div class="np-foot">
+              <span class="np-foot-l">Bar height = stage volume &middot; % = stage-to-stage conversion</span>
+              
+            </div>
+          </div>
+        </div>
+
+        <script>
+          // Network pipeline — stage volumes for the showroom; the filter narrows to one consultant.
+          // conv: stage-to-stage % against the stage(s) it comes from (Walk-in enters directly, no chip).
+          var NP_STAGES = [
+            {k:'pipeNew',          l:'New Leads (CC)',       c:'#b4aef0'},
+            {k:'pipeAssign',       l:'Lead Assignment', c:'#f0b6a3', from:['pipeNew']},
+            {k:'pipeContact',      l:'Contact',         c:'#a6ddd2', from:['pipeAssign']},
+            {k:'pipeVisit',        l:'Visit',           c:'#9cc3e6', from:['pipeContact']},
+            {k:'pipeWalkin',       l:'Walk-in',         c:'#f2dca3'},
+            {k:'pipeTestDrive',    l:'Test Drive',      c:'#cfa7b5', from:['pipeVisit','pipeWalkin']},
+            {k:'pipeOffer',        l:'Offer',           c:'#bcd6f4', from:['pipeTestDrive']},
+            {k:'pipeBooking',      l:'Booking',         c:'#aad9bd', from:['pipeOffer']},
+            {k:'pipeCancellation', l:'Cancellation',    c:'#eec6db', from:['pipeBooking']},
+            {k:'pipeInvoicing',    l:'Invoicing',       c:'#f3cd95', from:['pipeBooking']},
+            {k:'pipeDelivery',     l:'Delivery',        c:'#e6b3c8', from:['pipeInvoicing']}
+          ];
+          var NP_DATA = {
+            'all':            [0,0,0,1,0,0,7,0,0,0,0],
+            'Rania Khoury':   [0,0,0,1,0,0,2,0,0,0,0],
+            'Mariam Saeed':   [0,0,0,0,0,0,1,0,0,0,0],
+            'Ahmad Nasr':     [0,0,0,0,0,0,2,0,0,0,0],
+            'Layla Habib':    [0,0,0,0,0,0,1,0,0,0,0],
+            'Karim Mostafa':  [0,0,0,0,0,0,0,0,0,0,0],
+            'Omar Al Khoury': [0,0,0,0,0,0,1,0,0,0,0]
+          };
+          function npRender(){
+            var sel = document.getElementById('npFilter'), who = sel ? sel.value : 'all';
+            var v = NP_DATA[who] || NP_DATA.all, by = {}, mx = Math.max.apply(null, v);
+            NP_STAGES.forEach(function(st, i){ by[st.k] = v[i]; });
+            document.getElementById('npChart').innerHTML = NP_STAGES.map(function(st, i){
+              var chip = '';
+              if (st.from){ var base = st.from.reduce(function(a, k){ return a + by[k]; }, 0);
+                if (base) chip = ' <span class="conv">' + Math.round(v[i] / base * 100) + '%</span>'; }
+              var h = v[i] ? Math.max(3, Math.round(v[i] / mx * 1000) / 10) : 3;
+              return '<div class="np-col" style="cursor:pointer" role="button" tabindex="0" onclick="openMetric(\'' + st.k + '\')"' +
+                ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openMetric(\'' + st.k + '\');}">' +
+                '<div class="np-val">' + v[i] + chip + '</div><div class="np-bar" style="height:' + h + '%;background:' + st.c + '"></div></div>';
+            }).join('');
+            document.getElementById('npAxis').innerHTML = NP_STAGES.map(function(st){ return '<span class="np-axis-lbl">' + st.l + '</span>'; }).join('');
+            document.getElementById('npScope').textContent = who === 'all' ? 'All' : who;
+          }
+          npRender();
+        </script>
+
+        <!-- SECTION — Volumetrics -->
+        <div class="kpi-section" style="margin-top:22px">
+          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Volumetrics</span><span class="kpi-sec-sub">&middot; Operational counts · MTD</span></div>
+          <div class="kpi-grid g7 kpi-group">
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vWalks')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vWalks');}"><div class="mc-lbl">Walks</div><div class="mc-val">176</div><div class="mc-sub">Target 200</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vBookings')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vBookings');}"><div class="mc-lbl">Bookings</div><div class="mc-val">39</div><div class="mc-sub">Target 45</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vSalesOrders')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vSalesOrders');}"><div class="mc-lbl">Sales Orders</div><div class="mc-val">34</div><div class="mc-sub">Target 40</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vInvoices')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vInvoices');}"><div class="mc-lbl">Invoices</div><div class="mc-val">30</div><div class="mc-sub">Target 35</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vDeliveries')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vDeliveries');}"><div class="mc-lbl">Deliveries</div><div class="mc-val txt-green">27</div><div class="mc-sub">Target 30</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vVisitsWalkins')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vVisitsWalkins');}"><div class="mc-lbl">Visits + Walk-ins</div><div class="mc-val">176</div><div class="mc-sub">Target 200</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vFollowups')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vFollowups');}"><div class="mc-lbl">Follow-ups On Time</div><div class="mc-val">214</div><div class="mc-sub">Target 250</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vCancellations')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vCancellations');}"><div class="mc-lbl">Cancellations</div><div class="mc-val txt-red">12</div><div class="mc-sub">Target &lt; 10</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vTradeins')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vTradeins');}"><div class="mc-lbl">Trade-ins</div><div class="mc-val txt-amber">18</div><div class="mc-sub">Target 25</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vAddonsSold')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vAddonsSold');}"><div class="mc-lbl">Add-ons Sold</div><div class="mc-val">71</div><div class="mc-sub">Target 80</div></div>
+          </div>
+        </div>
+
+        <!-- SECTION — Add-on Penetration -->
+        <div class="kpi-section">
+          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--green)"></span><span class="kpi-sec-title">Add-on penetration</span><span class="kpi-sec-sub">&middot; Attach rate by category — last 30 days</span></div>
+          <div class="ao-block">
+          <div class="cfun-grid" style="margin-bottom:0">
+            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('apOverall')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apOverall');}"><div class="cfun-lbl">Overall</div><div class="cfun-val" style="color:#3d8a5b">68%</div><div class="cfun-tgt">Target 55%</div></div>
+            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('apAccessories')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apAccessories');}"><div class="cfun-lbl">Accessories</div><div class="cfun-val">71%</div><div class="cfun-tgt">Target 60%</div></div>
+            <div class="cfun-card warn mdr-open" role="button" tabindex="0" onclick="openMetric('apMaintenance')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apMaintenance');}"><div class="cfun-lbl">Maintenance</div><div class="cfun-val">62%</div><div class="cfun-tgt">Target 65%</div></div>
+            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('apInsurance')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apInsurance');}"><div class="cfun-lbl">Insurance</div><div class="cfun-val" style="color:#3d8a5b">78%</div><div class="cfun-tgt">Target 60%</div></div>
+            <div class="cfun-card warn mdr-open" role="button" tabindex="0" onclick="openMetric('apWarranty')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apWarranty');}"><div class="cfun-lbl">Warranty</div><div class="cfun-val">55%</div><div class="cfun-tgt">Target 60%</div></div>
+            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('apZero')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apZero');}"><div class="cfun-lbl">Zero Add-on Deals</div><div class="cfun-val">4</div><div class="cfun-tgt">Target 0</div></div>
+          </div>
+          <div class="nba" style="margin-top:12px;background:#fff;border:1px solid var(--border)">
+            <div class="nba-ico"><span class="material-symbols-outlined">school</span></div>
+            <div class="nba-body">
+              <div class="nba-eyebrow">Coaching Alert</div>
+              <div class="nba-head">Coach Omar Al Khoury on maintenance contracts</div>
+              <div class="nba-sub">33% penetration vs 83% for the top performer. A short 1:1 could close the gap this month.</div>
+            </div>
+            <div class="nba-right">
+              <button class="nba-btn" onclick="showToast('Coaching session scheduled for Omar Al Khoury')">Schedule coaching &rsaquo;</button>
+            </div>
+          </div>
+          </div>
+        </div>
+        <!-- SECTION — Team Diary -->
+        <div class="kpi-section">
+          <div class="cal-block">
+          <div class="kpi-sec-head" style="margin-bottom:12px"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">Team calendar</span><span class="kpi-sec-sub">&middot; Sales consultant diaries — SZR — Sheikh Zayed Road</span></div>
+          <div class="diary-legend">
+            <span class="dl-item"><span class="dl-dot" style="background:var(--blue)"></span> Appointment</span>
+            <span class="dl-item"><span class="dl-dot" style="background:var(--amber)"></span> Follow-up</span>
+            <span class="dl-item"><span class="dl-dot" style="background:var(--green)"></span> Test Drive</span>
+            <span class="dl-item"><span class="dl-dot" style="background:var(--purple)"></span> Customer Call</span>
+            <span class="dl-item"><span class="dl-dot" style="background:var(--teal)"></span> Delivery</span>
+          </div>
+          <div class="stream-bar">
+            <div class="stream-seg" id="diaryBranch">
+              <button class="seg-tab on" onclick="setDiaryBranch(this)">SZR</button>
+              <button class="seg-tab" onclick="setDiaryBranch(this)">Deira</button>
+              <button class="seg-tab" onclick="setDiaryBranch(this)">Abu Dhabi</button>
+              <button class="seg-tab" onclick="setDiaryBranch(this)">Sharjah</button>
+              <button class="seg-tab" onclick="setDiaryBranch(this)">Al Ain</button>
+            </div>
+            <div class="stream-seg" id="diaryRange">
+              <button class="seg-tab on" onclick="setDiaryRange(this)">Today</button>
+              <button class="seg-tab" onclick="setDiaryRange(this)">Week</button>
+            </div>
+            <label class="diary-consult" style="margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-secondary);">Sales consultant
+              <select id="diaryConsultant" onchange="filterDiaryConsultant(this)" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--surface);cursor:pointer;">
+                <option value="all">All consultants</option>
+                <option>Rania Khoury</option>
+                <option>Mariam Saeed</option>
+                <option>Ahmad Nasr</option>
+                <option>Layla Habib</option>
+                <option>Karim Mostafa</option>
+              </select>
+            </label>
+          </div>
+          <style>
+            .cal-wrap { border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; }
+            .cal-header, .cal-body { display:grid; grid-template-columns:56px repeat(5,1fr); }
+            .cal-header { border-bottom:1px solid var(--border); background:#fafafa; }
+            .cal-hname { padding:9px 6px; font-size:11.5px; font-weight:700; color:var(--ink-secondary); text-align:center; border-inline-start:1px solid var(--border-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .cal-timecol { }
+            .cal-hr { height:56px; font-size:10px; color:var(--ink-muted); text-align:end; padding-block:2px 0; padding-inline:0 8px; box-sizing:border-box; }
+            .cal-col { position:relative; border-inline-start:1px solid var(--border-soft); background-image:repeating-linear-gradient(to bottom, var(--border-soft), var(--border-soft) 1px, transparent 1px, transparent 56px); }
+            .cal-event { position:absolute; inset-inline-start:3px; inset-inline-end:3px; border-radius:6px; padding:3px 7px; color:#fff; overflow:hidden; box-shadow:0 1px 2px rgba(20,24,34,.16); cursor:pointer; }
+            .cal-event .ce-n { display:block; font-size:10.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .cal-event .ce-t { display:block; font-size:9.5px; font-weight:600; opacity:.92; }
+            .cal-event.over { outline:2px solid #d1544f; outline-offset:-2px; }
+            .wk-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+            .wk-day { border:1px solid var(--border-soft); border-radius:8px; padding:8px; min-height:180px; background:#fff; }
+            .wk-dhead { font-size:11px; font-weight:700; color:var(--ink-secondary); margin-bottom:8px; display:flex; justify-content:space-between; align-items:baseline; }
+            .wk-dhead span { font-size:13px; font-weight:800; color:var(--ink); }
+            .wk-dhead.today, .wk-dhead.today span { color:var(--blue); }
+            .wk-chip { font-size:10px; font-weight:600; color:#fff; border-radius:5px; padding:3px 6px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .wk-empty { font-size:10.5px; color:var(--ink-muted); text-align:center; padding-top:24px; }
+            @media (max-width:900px){ .wk-grid { grid-template-columns:repeat(4,1fr); } }
+          </style>
+          <div class="cal-wrap" id="calDay">
+            <div class="cal-header">
+              <div></div>
+              <div class="cal-hname">Rania Khoury</div>
+              <div class="cal-hname">Mariam Saeed</div>
+              <div class="cal-hname">Ahmad Nasr</div>
+              <div class="cal-hname">Layla Habib</div>
+              <div class="cal-hname">Karim Mostafa</div>
+            </div>
+            <div class="cal-body">
+              <div class="cal-timecol">
+                <div class="cal-hr">09:00</div><div class="cal-hr">10:00</div><div class="cal-hr">11:00</div><div class="cal-hr">12:00</div><div class="cal-hr">13:00</div><div class="cal-hr">14:00</div><div class="cal-hr">15:00</div><div class="cal-hr">16:00</div><div class="cal-hr">17:00</div>
+              </div>
+              <div class="cal-col">
+                <div class="cal-event" style="top:28px;height:42px;background:#5cb97f"><span class="ce-n">Hiren Patel</span><span class="ce-t">09:30 · Test Drive</span></div>
+                <div class="cal-event" style="top:280px;height:84px;background:#4fb8a8"><span class="ce-n">Linda George</span><span class="ce-t">14:00 · Delivery</span></div>
+              </div>
+              <div class="cal-col">
+                <div class="cal-event over" style="top:84px;height:18px;background:#8b7bdf"><span class="ce-n">Sara Khalid · Call</span></div>
+                <div class="cal-event" style="top:434px;height:28px;background:#4a7fb5"><span class="ce-n">Maya Hassan</span><span class="ce-t">16:45 · Appt</span></div>
+              </div>
+              <div class="cal-col">
+                <div class="cal-event" style="top:112px;height:56px;background:#4a7fb5"><span class="ce-n">Fatima Al Ali</span><span class="ce-t">11:00 · Appointment</span></div>
+                <div class="cal-event" style="top:378px;height:42px;background:#5cb97f"><span class="ce-n">Ahmed Mansoor</span><span class="ce-t">15:45 · Test Drive</span></div>
+              </div>
+              <div class="cal-col">
+                <div class="cal-event" style="top:182px;height:42px;background:#d99a3c"><span class="ce-n">Karim Saleh</span><span class="ce-t">12:15 · Follow-up</span></div>
+                <div class="cal-event" style="top:476px;height:28px;background:#d99a3c"><span class="ce-n">Rita Sami</span><span class="ce-t">17:30 · Follow-up</span></div>
+              </div>
+              <div class="cal-col">
+                <div class="cal-event" style="top:56px;height:56px;background:#4a7fb5"><span class="ce-n">Tariq Ahmad</span><span class="ce-t">10:00 · Appointment</span></div>
+                <div class="cal-event" style="top:252px;height:42px;background:#5cb97f"><span class="ce-n">Salma Idris</span><span class="ce-t">13:30 · Test Drive</span></div>
+              </div>
+            </div>
+          </div>
+          <div id="calWeek" style="display:none">
+            <div class="wk-grid">
+              <div class="wk-day"><div class="wk-dhead">Mon <span>29</span></div><div class="wk-chip" style="background:#4a7fb5">10:00 Tariq Ahmad</div><div class="wk-chip" style="background:#5cb97f">14:30 Salma Idris</div></div>
+              <div class="wk-day"><div class="wk-dhead today">Tue <span>30</span></div><div class="wk-chip" style="background:#5cb97f">09:30 Hiren Patel</div><div class="wk-chip" style="background:#4a7fb5">11:00 Fatima Al Ali</div><div class="wk-chip" style="background:#4fb8a8">14:00 Linda George</div><div class="wk-chip" style="background:#4a7fb5">16:45 Maya Hassan</div></div>
+              <div class="wk-day"><div class="wk-dhead">Wed <span>01</span></div><div class="wk-chip" style="background:#8b7bdf">10:30 Sara Khalid</div><div class="wk-chip" style="background:#5cb97f">15:45 Ahmed Mansoor</div></div>
+              <div class="wk-day"><div class="wk-dhead">Thu <span>02</span></div><div class="wk-chip" style="background:#d99a3c">12:15 Karim Saleh</div><div class="wk-chip" style="background:#d99a3c">17:30 Rita Sami</div></div>
+              <div class="wk-day"><div class="wk-dhead">Fri <span>03</span></div><div class="wk-chip" style="background:#4fb8a8">09:00 Grace Onu</div><div class="wk-chip" style="background:#4a7fb5">13:00 Amir Zaki</div></div>
+              <div class="wk-day"><div class="wk-dhead">Sat <span>04</span></div><div class="wk-chip" style="background:#5cb97f">11:00 Nour Jaber</div></div>
+              <div class="wk-day"><div class="wk-dhead">Sun <span>05</span></div><div class="wk-empty">No events</div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- SECTION — Customers Waiting -->
+        <div class="kpi-section">
+          <div class="q-panel">
+            <div class="q-head">
+              <div class="q-head-left"><h3>Customers waiting</h3><span class="q-cnt">3 in queue &middot; longest 18m</span></div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="x-addwrap"><button class="sec-ctrl" onclick="xMenu(event,'cwMenu')"><span class="material-symbols-outlined" style="font-size:15px;vertical-align:-2px">view_column</span> Add column</button><div class="x-addmenu" id="cwMenu"><div class="x-addhead">Additional columns</div><label class="x-addopt"><input type="checkbox" onchange="xToggle(this,'cwTable','cw','Waiting ID')"> Waiting ID</label><label class="x-addopt"><input type="checkbox" onchange="xToggle(this,'cwTable','cw','SLA impact')"> SLA impact</label></div></div>
+                <span class="mc-tag live" style="position:static"><span class="lv-dot"></span> LIVE</span>
+              </div>
+            </div>
+            <div class="q-scroll">
+            <table class="qt-table" id="cwTable">
+<thead><tr><th>Customer</th><th>Arrived</th><th>Wait</th><th>Purpose</th><th>Executive</th><th>Bottleneck</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr class="urg">
+                  <td><div class="c-name">Maya Hassan</div></td>
+                  <td class="num">10:45</td>
+                  <td><span class="sla-tag brch">18m</span></td>
+                  <td>Test drive</td><td>Ahmad Nasr</td>
+                  <td><a href="#" class="row-link">Vehicle prep &mdash; VIN pending</a></td>
+                  <td class="act"><div class="act-cell"><button class="tbl-btn red" onclick="showToast('Notifying Ahmad Nasr')">Notify exec</button> <button class="tbl-btn ghost" onclick="showToast('Reassigning Maya Hassan')">Reassign</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="c-name">Bilal Qureshi</div></td>
+                  <td class="num">10:52</td>
+                  <td><span class="sla-tag wrn">11m</span></td>
+                  <td>Delivery</td><td>Rania Khoury</td>
+                  <td><a href="#" class="row-link">Insurance doc missing</a></td>
+                  <td class="act"><div class="act-cell"><button class="tbl-btn" onclick="showToast('Notifying Rania Khoury')">Notify exec</button> <button class="tbl-btn ghost" onclick="showToast('Reassigning Bilal Qureshi')">Reassign</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="c-name">Elena Costa</div></td>
+                  <td class="num">11:05</td>
+                  <td><span class="sla-tag ok">6m</span></td>
+                  <td>Enquiry</td><td><span class="none-txt">&mdash;</span></td>
+                  <td><a href="#" class="row-link">Awaiting assignment</a></td>
+                  <td class="act"><div class="act-cell"><button class="tbl-btn" onclick="assign(event,'Elena Costa')">Notify exec</button> <button class="tbl-btn ghost" onclick="showToast('Reassigning Elena Costa')">Reassign</button></div></td>
                 </tr>
               </tbody>
             </table>
@@ -1212,345 +1557,6 @@
             </div>
           </div>
         </div>
-
-        <!-- SECTION — SLA Performance -->
-        <div class="kpi-section warm">
-          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">SLA Performance</span><span class="kpi-sec-sub">&middot; Compliance vs targets</span></div>
-          <div class="kpi-grid g5 kpi-group">
-            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaLeadAssign')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaLeadAssign');}">
-              <div class="dial-inner">Lead Assignment &rarr; SE</div>
-              <div class="dial-wrap">
-                <svg class="dial-svg" viewBox="0 0 120 66">
-                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
-                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaAssign)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="9.42"/>
-                  <defs><linearGradient id="gradSlaAssign" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
-                </svg>
-                <div class="dial-center">
-                  <div class="dial-value" style="color:#b5642a">94%</div>
-                  <div class="dial-sub">Target 95%</div>
-                </div>
-              </div>
-            </div>
-            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaFirstContact')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaFirstContact');}">
-              <div class="dial-inner">Customer 1st Contact</div>
-              <div class="dial-wrap">
-                <svg class="dial-svg" viewBox="0 0 120 66">
-                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
-                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaContact)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="18.84"/>
-                  <defs><linearGradient id="gradSlaContact" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
-                </svg>
-                <div class="dial-center">
-                  <div class="dial-value" style="color:var(--red)">88%</div>
-                  <div class="dial-sub">Target 95%</div>
-                </div>
-              </div>
-            </div>
-            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaAssignShow')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaAssignShow');}">
-              <div class="dial-inner">Assigned to Showroom</div>
-              <div class="dial-wrap">
-                <svg class="dial-svg" viewBox="0 0 120 66">
-                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
-                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaShow)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="14.13"/>
-                  <defs><linearGradient id="gradSlaShow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
-                </svg>
-                <div class="dial-center">
-                  <div class="dial-value" style="color:#b5642a">91%</div>
-                  <div class="dial-sub">Target 95%</div>
-                </div>
-              </div>
-            </div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('slaOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('slaOpenLeads');}">
-              
-              <div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">3</div><div class="mc-sub">Target &lt; 3</div>
-            </div>
-            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('addonPen')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('addonPen');}">
-              <div class="dial-inner">Add-on Penetration</div>
-              <div class="dial-wrap">
-                <svg class="dial-svg" viewBox="0 0 120 66">
-                  <path class="dial-track" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#e9ecf1" stroke-width="10" stroke-linecap="round"/>
-                  <path class="dial-fill" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="url(#gradSlaAddon)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="50.24"/>
-                  <defs><linearGradient id="gradSlaAddon" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5cb97f" /><stop offset="100%" stop-color="#4fb8a8" /></linearGradient></defs>
-                </svg>
-                <div class="dial-center">
-                  <div class="dial-value" style="color:#3d8a5b">68%</div>
-                  <div class="dial-sub">Target 55%</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SECTION — Customer Experience -->
-        <div class="kpi-section">
-          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--teal)"></span><span class="kpi-sec-title">Customer Experience &amp; Lead Management</span><span class="kpi-sec-sub">&middot; Quality, aging &amp; waiting customers</span></div>
-          <div class="kpi-grid g3 kpi-group">
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxCSI')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxCSI');}"><div class="mc-lbl">CSI</div><div class="mc-val txt-green">91</div><div class="mc-sub">Target 90</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxNPS')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxNPS');}"><div class="mc-lbl">NPS</div><div class="mc-val txt-green">62</div><div class="mc-sub">Target 60</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxOpenLeads');}"><div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">7</div><div class="mc-sub">Target 0</div></div>
-          </div>
-        </div>
-
-        <div class="side2">
-        <!-- SECTION — Conversion Funnel -->
-        <div class="kpi-section">
-          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--purple)"></span><span class="kpi-sec-title">Conversion Funnel</span><span class="kpi-sec-sub">&middot; Stage-to-stage conversion — network</span></div>
-          <style>
-            .mfunnel { background:#ffffff; border:none; border-radius:12px; padding:12px 14px 12px; }
-            .mfunnel-head { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
-            .mfunnel-big { font-size:23px; font-weight:800; color:#6d5fe0; letter-spacing:-.02em; line-height:1; }
-            .mfunnel-cap { font-size:11.5px; font-weight:600; color:var(--ink-muted); }
-            .mfunnel-cap strong { color:var(--ink-secondary); font-weight:700; }
-            .mf-funnelsvg { display:flex; align-items:center; justify-content:center; }
-            .mf-funnelsvg svg { width:100%; height:auto; display:block; }
-            .mf-fn-cnt { fill:#2b2b2b; font-weight:800; font-size:17px; font-family:inherit; }
-            .mf-fn-sub { fill:#6d6d6d; font-weight:600; font-size:11.5px; font-family:inherit; }
-            .mf-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft); }
-            .mf-chip { flex:1; min-width:0; background:#ffffff; border:1px solid var(--border-soft); border-radius:8px; padding:7px 10px; }
-            .mf-chip-lbl { font-size:9px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .mf-chip-val { font-size:15px; font-weight:800; color:var(--ink); margin-top:2px; line-height:1; }
-            .mf-chip-val.below { color:#cf7f6a; }
-            .mf-chip-tgt { font-size:9.5px; font-weight:600; color:var(--ink-muted); margin-top:2px; }
-            .side2 { display:grid; grid-template-columns:1fr; gap:16px; align-items:stretch; background:#fafafa; border-radius:14px; padding:14px; margin-bottom:18px; }
-            .side2 > .kpi-section { margin-bottom:0; display:flex; flex-direction:column; background:transparent; padding:0; border-radius:0; }
-            .cfun-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
-            .cfun-card { background:#fff; border:none; border-radius:10px; padding:12px 14px; }
-            .cfun-lbl { font-size:9.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .cfun-val { font-size:20px; font-weight:800; color:var(--ink); margin:4px 0 2px; letter-spacing:-.02em; }
-            .cfun-tgt { font-size:11px; color:#9a9a9a; font-weight:500; }
-            .cfun-card.warn .cfun-val { color:#e8952c; }
-            .cfun-card.cfun-bad .cfun-val { color:#d1544f; }
-            .cfun-card.cfun-good .cfun-val { color:#2e9e5b; }
-            .side2 .cfun-card { border:none; padding:15px 16px; text-align:center; min-height:94px; display:flex; flex-direction:column; justify-content:center; }
-            .kpi-grid.g3 .metric-card { min-height:94px; display:flex; flex-direction:column; justify-content:center; }
-          </style>
-          <div class="cfun-grid">
-            <div class="cfun-card cfun-good mdr-open" role="button" tabindex="0" onclick="openMetric('fLeadsVisits')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fLeadsVisits');}"><div class="cfun-lbl">Leads &rarr; Visits</div><div class="cfun-val">100%</div><div class="cfun-tgt">Target 25%</div></div>
-            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('fVisitsTestDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fVisitsTestDrives');}"><div class="cfun-lbl">(Visits + Walk-ins) &rarr; Test Drives</div><div class="cfun-val">0%</div><div class="cfun-tgt">Target 25%</div></div>
-            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('fVisitsBooking')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fVisitsBooking');}"><div class="cfun-lbl">(Visits + Walk-ins) &rarr; Booking</div><div class="cfun-val">0%</div><div class="cfun-tgt">Target 25%</div></div>
-            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('fLeadBooking')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fLeadBooking');}"><div class="cfun-lbl">Lead &rarr; Booking</div><div class="cfun-val">0%</div><div class="cfun-tgt">Target 25%</div></div>
-            <div class="cfun-card warn mdr-open" role="button" tabindex="0" onclick="openMetric('fBookingInvoice')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fBookingInvoice');}"><div class="cfun-lbl">Booking &rarr; Invoice</div><div class="cfun-val">82%</div><div class="cfun-tgt">Target 25%</div></div>
-            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('fInvoiceDelivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fInvoiceDelivery');}"><div class="cfun-lbl">Invoice &rarr; Delivery</div><div class="cfun-val">88%</div><div class="cfun-tgt">Target 25%</div></div>
-            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('fCancellationBooking')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('fCancellationBooking');}"><div class="cfun-lbl">Cancellation &rarr; Booking</div><div class="cfun-val">17%</div><div class="cfun-tgt">Target 25%</div></div>
-          </div>
-        </div>
-        </div>
-
-        <!-- SECTION — Network Pipeline (separate) -->
-        <div class="kpi-section">
-          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Network pipeline — <span id="npScope">All</span></span><span class="kpi-sec-sub">&middot; Stage volume &amp; conversion</span><label class="np-filter">Sales consultant <select id="npFilter" onchange="npRender()"><option value="all">All</option><option>Rania Khoury</option><option>Mariam Saeed</option><option>Ahmad Nasr</option><option>Layla Habib</option><option>Karim Mostafa</option><option>Omar Al Khoury</option></select></label></div>
-          <style>
-            .np-wrap { background:#fafafa; border-radius:14px; padding:18px 20px 14px; }
-            .np-chart { display:flex; align-items:flex-end; gap:12px; height:250px; padding:0 4px; }
-            .np-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0; }
-            .np-val { font-size:13px; font-weight:800; color:var(--ink); margin-bottom:6px; white-space:nowrap; }
-            .np-val .conv { font-size:10px; font-weight:600; color:var(--ink-muted); }
-            .np-bar { width:100%; max-width:66px; border-radius:8px 8px 0 0; min-height:6px; transition:height .8s cubic-bezier(.4,0,.2,1); }
-            .np-axis { display:flex; gap:12px; padding:9px 4px 0; border-top:1px solid var(--border); margin-top:8px; }
-            .np-axis-lbl { flex:1; min-width:0; text-align:center; font-size:11px; font-weight:600; color:var(--ink-secondary); }
-            .np-foot { display:flex; justify-content:space-between; padding-top:12px; gap:10px; flex-wrap:wrap; }
-            .np-foot-l { font-size:11px; color:var(--ink-muted); font-style:italic; }
-            .np-foot-r { font-size:11px; color:var(--ink-secondary); font-weight:600; }
-            .np-filter { margin-inline-start:auto; display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--ink-secondary); }
-            .np-filter select { border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink); background:var(--surface); cursor:pointer; min-width:140px; }
-          </style>
-          <div class="np-wrap">
-            <div class="np-chart" id="npChart"></div>
-            <div class="np-axis" id="npAxis"></div>
-            <div class="np-foot">
-              <span class="np-foot-l">Bar height = stage volume &middot; % = stage-to-stage conversion</span>
-              
-            </div>
-          </div>
-        </div>
-
-        <script>
-          // Network pipeline — stage volumes for the showroom; the filter narrows to one consultant.
-          // conv: stage-to-stage % against the stage(s) it comes from (Walk-in enters directly, no chip).
-          var NP_STAGES = [
-            {k:'pipeNew',          l:'New Leads',       c:'#b4aef0'},
-            {k:'pipeAssign',       l:'Lead Assignment', c:'#f0b6a3', from:['pipeNew']},
-            {k:'pipeContact',      l:'Contact',         c:'#a6ddd2', from:['pipeAssign']},
-            {k:'pipeVisit',        l:'Visit',           c:'#9cc3e6', from:['pipeContact']},
-            {k:'pipeWalkin',       l:'Walk-in',         c:'#f2dca3'},
-            {k:'pipeTestDrive',    l:'Test Drive',      c:'#cfa7b5', from:['pipeVisit','pipeWalkin']},
-            {k:'pipeOffer',        l:'Offer',           c:'#bcd6f4', from:['pipeTestDrive']},
-            {k:'pipeBooking',      l:'Booking',         c:'#aad9bd', from:['pipeOffer']},
-            {k:'pipeCancellation', l:'Cancellation',    c:'#eec6db', from:['pipeBooking']}
-          ];
-          var NP_DATA = {
-            'all':            [0,0,0,1,0,0,7,0,0],
-            'Rania Khoury':   [0,0,0,1,0,0,2,0,0],
-            'Mariam Saeed':   [0,0,0,0,0,0,1,0,0],
-            'Ahmad Nasr':     [0,0,0,0,0,0,2,0,0],
-            'Layla Habib':    [0,0,0,0,0,0,1,0,0],
-            'Karim Mostafa':  [0,0,0,0,0,0,0,0,0],
-            'Omar Al Khoury': [0,0,0,0,0,0,1,0,0]
-          };
-          function npRender(){
-            var sel = document.getElementById('npFilter'), who = sel ? sel.value : 'all';
-            var v = NP_DATA[who] || NP_DATA.all, by = {}, mx = Math.max.apply(null, v);
-            NP_STAGES.forEach(function(st, i){ by[st.k] = v[i]; });
-            document.getElementById('npChart').innerHTML = NP_STAGES.map(function(st, i){
-              var chip = '';
-              if (st.from){ var base = st.from.reduce(function(a, k){ return a + by[k]; }, 0);
-                if (base) chip = ' <span class="conv">' + Math.round(v[i] / base * 100) + '%</span>'; }
-              var h = v[i] ? Math.max(3, Math.round(v[i] / mx * 1000) / 10) : 3;
-              return '<div class="np-col" style="cursor:pointer" role="button" tabindex="0" onclick="openMetric(\'' + st.k + '\')"' +
-                ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openMetric(\'' + st.k + '\');}">' +
-                '<div class="np-val">' + v[i] + chip + '</div><div class="np-bar" style="height:' + h + '%;background:' + st.c + '"></div></div>';
-            }).join('');
-            document.getElementById('npAxis').innerHTML = NP_STAGES.map(function(st){ return '<span class="np-axis-lbl">' + st.l + '</span>'; }).join('');
-            document.getElementById('npScope').textContent = who === 'all' ? 'All' : who;
-          }
-          npRender();
-        </script>
-
-        <!-- SECTION — Volumetrics -->
-        <div class="kpi-section" style="margin-top:22px">
-          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Volumetrics</span><span class="kpi-sec-sub">&middot; Operational counts · MTD</span></div>
-          <div class="kpi-grid g7 kpi-group">
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vWalks')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vWalks');}"><div class="mc-lbl">Walks</div><div class="mc-val">176</div><div class="mc-sub">Target 200</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vBookings')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vBookings');}"><div class="mc-lbl">Bookings</div><div class="mc-val">39</div><div class="mc-sub">Target 45</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vSalesOrders')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vSalesOrders');}"><div class="mc-lbl">Sales Orders</div><div class="mc-val">34</div><div class="mc-sub">Target 40</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vInvoices')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vInvoices');}"><div class="mc-lbl">Invoices</div><div class="mc-val">30</div><div class="mc-sub">Target 35</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vDeliveries')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vDeliveries');}"><div class="mc-lbl">Deliveries</div><div class="mc-val txt-green">27</div><div class="mc-sub">Target 30</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vVisitsWalkins')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vVisitsWalkins');}"><div class="mc-lbl">Visits + Walk-ins</div><div class="mc-val">176</div><div class="mc-sub">Target 200</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vFollowups')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vFollowups');}"><div class="mc-lbl">Follow-ups On Time</div><div class="mc-val">214</div><div class="mc-sub">Target 250</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vCancellations')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vCancellations');}"><div class="mc-lbl">Cancellations</div><div class="mc-val txt-red">12</div><div class="mc-sub">Target &lt; 10</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vTradeins')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vTradeins');}"><div class="mc-lbl">Trade-ins</div><div class="mc-val txt-amber">18</div><div class="mc-sub">Target 25</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vAddonsSold')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vAddonsSold');}"><div class="mc-lbl">Add-ons Sold</div><div class="mc-val">71</div><div class="mc-sub">Target 80</div></div>
-          </div>
-        </div>
-
-        <!-- SECTION — Add-on Penetration -->
-        <div class="kpi-section">
-          <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--green)"></span><span class="kpi-sec-title">Add-on penetration</span><span class="kpi-sec-sub">&middot; Attach rate by category — last 30 days</span></div>
-          <div class="ao-block">
-          <div class="cfun-grid" style="margin-bottom:0">
-            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('apOverall')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apOverall');}"><div class="cfun-lbl">Overall</div><div class="cfun-val" style="color:#3d8a5b">68%</div><div class="cfun-tgt">Target 55%</div></div>
-            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('apAccessories')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apAccessories');}"><div class="cfun-lbl">Accessories</div><div class="cfun-val">71%</div><div class="cfun-tgt">Target 60%</div></div>
-            <div class="cfun-card warn mdr-open" role="button" tabindex="0" onclick="openMetric('apMaintenance')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apMaintenance');}"><div class="cfun-lbl">Maintenance</div><div class="cfun-val">62%</div><div class="cfun-tgt">Target 65%</div></div>
-            <div class="cfun-card mdr-open" role="button" tabindex="0" onclick="openMetric('apInsurance')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apInsurance');}"><div class="cfun-lbl">Insurance</div><div class="cfun-val" style="color:#3d8a5b">78%</div><div class="cfun-tgt">Target 60%</div></div>
-            <div class="cfun-card warn mdr-open" role="button" tabindex="0" onclick="openMetric('apWarranty')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apWarranty');}"><div class="cfun-lbl">Warranty</div><div class="cfun-val">55%</div><div class="cfun-tgt">Target 60%</div></div>
-            <div class="cfun-card cfun-bad mdr-open" role="button" tabindex="0" onclick="openMetric('apZero')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('apZero');}"><div class="cfun-lbl">Zero Add-on Deals</div><div class="cfun-val">4</div><div class="cfun-tgt">Target 0</div></div>
-          </div>
-          <div class="nba" style="margin-top:12px;background:#fff;border:1px solid var(--border)">
-            <div class="nba-ico"><span class="material-symbols-outlined">school</span></div>
-            <div class="nba-body">
-              <div class="nba-eyebrow">Coaching Alert</div>
-              <div class="nba-head">Coach Omar Al Khoury on maintenance contracts</div>
-              <div class="nba-sub">33% penetration vs 83% for the top performer. A short 1:1 could close the gap this month.</div>
-            </div>
-            <div class="nba-right">
-              <button class="nba-btn" onclick="showToast('Coaching session scheduled for Omar Al Khoury')">Schedule coaching &rsaquo;</button>
-            </div>
-          </div>
-          </div>
-        </div>
-        <!-- SECTION — Team Diary -->
-        <div class="kpi-section">
-          <div class="cal-block">
-          <div class="kpi-sec-head" style="margin-bottom:12px"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">Team calendar</span><span class="kpi-sec-sub">&middot; Sales consultant diaries — SZR — Sheikh Zayed Road</span></div>
-          <div class="diary-legend">
-            <span class="dl-item"><span class="dl-dot" style="background:var(--blue)"></span> Appointment</span>
-            <span class="dl-item"><span class="dl-dot" style="background:var(--amber)"></span> Follow-up</span>
-            <span class="dl-item"><span class="dl-dot" style="background:var(--green)"></span> Test Drive</span>
-            <span class="dl-item"><span class="dl-dot" style="background:var(--purple)"></span> Customer Call</span>
-            <span class="dl-item"><span class="dl-dot" style="background:var(--teal)"></span> Delivery</span>
-          </div>
-          <div class="stream-bar">
-            <div class="stream-seg" id="diaryBranch">
-              <button class="seg-tab on" onclick="setDiaryBranch(this)">SZR</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Deira</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Abu Dhabi</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Sharjah</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Al Ain</button>
-            </div>
-            <div class="stream-seg" id="diaryRange">
-              <button class="seg-tab on" onclick="setDiaryRange(this)">Today</button>
-              <button class="seg-tab" onclick="setDiaryRange(this)">Week</button>
-            </div>
-            <label class="diary-consult" style="margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-secondary);">Sales consultant
-              <select id="diaryConsultant" onchange="filterDiaryConsultant(this)" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--surface);cursor:pointer;">
-                <option value="all">All consultants</option>
-                <option>Rania Khoury</option>
-                <option>Mariam Saeed</option>
-                <option>Ahmad Nasr</option>
-                <option>Layla Habib</option>
-                <option>Karim Mostafa</option>
-              </select>
-            </label>
-          </div>
-          <style>
-            .cal-wrap { border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; }
-            .cal-header, .cal-body { display:grid; grid-template-columns:56px repeat(5,1fr); }
-            .cal-header { border-bottom:1px solid var(--border); background:#fafafa; }
-            .cal-hname { padding:9px 6px; font-size:11.5px; font-weight:700; color:var(--ink-secondary); text-align:center; border-inline-start:1px solid var(--border-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .cal-timecol { }
-            .cal-hr { height:56px; font-size:10px; color:var(--ink-muted); text-align:end; padding-block:2px 0; padding-inline:0 8px; box-sizing:border-box; }
-            .cal-col { position:relative; border-inline-start:1px solid var(--border-soft); background-image:repeating-linear-gradient(to bottom, var(--border-soft), var(--border-soft) 1px, transparent 1px, transparent 56px); }
-            .cal-event { position:absolute; inset-inline-start:3px; inset-inline-end:3px; border-radius:6px; padding:3px 7px; color:#fff; overflow:hidden; box-shadow:0 1px 2px rgba(20,24,34,.16); cursor:pointer; }
-            .cal-event .ce-n { display:block; font-size:10.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .cal-event .ce-t { display:block; font-size:9.5px; font-weight:600; opacity:.92; }
-            .cal-event.over { outline:2px solid #d1544f; outline-offset:-2px; }
-            .wk-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
-            .wk-day { border:1px solid var(--border-soft); border-radius:8px; padding:8px; min-height:180px; background:#fff; }
-            .wk-dhead { font-size:11px; font-weight:700; color:var(--ink-secondary); margin-bottom:8px; display:flex; justify-content:space-between; align-items:baseline; }
-            .wk-dhead span { font-size:13px; font-weight:800; color:var(--ink); }
-            .wk-dhead.today, .wk-dhead.today span { color:var(--blue); }
-            .wk-chip { font-size:10px; font-weight:600; color:#fff; border-radius:5px; padding:3px 6px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .wk-empty { font-size:10.5px; color:var(--ink-muted); text-align:center; padding-top:24px; }
-            @media (max-width:900px){ .wk-grid { grid-template-columns:repeat(4,1fr); } }
-          </style>
-          <div class="cal-wrap" id="calDay">
-            <div class="cal-header">
-              <div></div>
-              <div class="cal-hname">Rania Khoury</div>
-              <div class="cal-hname">Mariam Saeed</div>
-              <div class="cal-hname">Ahmad Nasr</div>
-              <div class="cal-hname">Layla Habib</div>
-              <div class="cal-hname">Karim Mostafa</div>
-            </div>
-            <div class="cal-body">
-              <div class="cal-timecol">
-                <div class="cal-hr">09:00</div><div class="cal-hr">10:00</div><div class="cal-hr">11:00</div><div class="cal-hr">12:00</div><div class="cal-hr">13:00</div><div class="cal-hr">14:00</div><div class="cal-hr">15:00</div><div class="cal-hr">16:00</div><div class="cal-hr">17:00</div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:28px;height:42px;background:#5cb97f"><span class="ce-n">Hiren Patel</span><span class="ce-t">09:30 · Test Drive</span></div>
-                <div class="cal-event" style="top:280px;height:84px;background:#4fb8a8"><span class="ce-n">Linda George</span><span class="ce-t">14:00 · Delivery</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event over" style="top:84px;height:18px;background:#8b7bdf"><span class="ce-n">Sara Khalid · Call</span></div>
-                <div class="cal-event" style="top:434px;height:28px;background:#4a7fb5"><span class="ce-n">Maya Hassan</span><span class="ce-t">16:45 · Appt</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:112px;height:56px;background:#4a7fb5"><span class="ce-n">Fatima Al Ali</span><span class="ce-t">11:00 · Appointment</span></div>
-                <div class="cal-event" style="top:378px;height:42px;background:#5cb97f"><span class="ce-n">Ahmed Mansoor</span><span class="ce-t">15:45 · Test Drive</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:182px;height:42px;background:#d99a3c"><span class="ce-n">Karim Saleh</span><span class="ce-t">12:15 · Follow-up</span></div>
-                <div class="cal-event" style="top:476px;height:28px;background:#d99a3c"><span class="ce-n">Rita Sami</span><span class="ce-t">17:30 · Follow-up</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:56px;height:56px;background:#4a7fb5"><span class="ce-n">Tariq Ahmad</span><span class="ce-t">10:00 · Appointment</span></div>
-                <div class="cal-event" style="top:252px;height:42px;background:#5cb97f"><span class="ce-n">Salma Idris</span><span class="ce-t">13:30 · Test Drive</span></div>
-              </div>
-            </div>
-          </div>
-          <div id="calWeek" style="display:none">
-            <div class="wk-grid">
-              <div class="wk-day"><div class="wk-dhead">Mon <span>29</span></div><div class="wk-chip" style="background:#4a7fb5">10:00 Tariq Ahmad</div><div class="wk-chip" style="background:#5cb97f">14:30 Salma Idris</div></div>
-              <div class="wk-day"><div class="wk-dhead today">Tue <span>30</span></div><div class="wk-chip" style="background:#5cb97f">09:30 Hiren Patel</div><div class="wk-chip" style="background:#4a7fb5">11:00 Fatima Al Ali</div><div class="wk-chip" style="background:#4fb8a8">14:00 Linda George</div><div class="wk-chip" style="background:#4a7fb5">16:45 Maya Hassan</div></div>
-              <div class="wk-day"><div class="wk-dhead">Wed <span>01</span></div><div class="wk-chip" style="background:#8b7bdf">10:30 Sara Khalid</div><div class="wk-chip" style="background:#5cb97f">15:45 Ahmed Mansoor</div></div>
-              <div class="wk-day"><div class="wk-dhead">Thu <span>02</span></div><div class="wk-chip" style="background:#d99a3c">12:15 Karim Saleh</div><div class="wk-chip" style="background:#d99a3c">17:30 Rita Sami</div></div>
-              <div class="wk-day"><div class="wk-dhead">Fri <span>03</span></div><div class="wk-chip" style="background:#4fb8a8">09:00 Grace Onu</div><div class="wk-chip" style="background:#4a7fb5">13:00 Amir Zaki</div></div>
-              <div class="wk-day"><div class="wk-dhead">Sat <span>04</span></div><div class="wk-chip" style="background:#5cb97f">11:00 Nour Jaber</div></div>
-              <div class="wk-day"><div class="wk-dhead">Sun <span>05</span></div><div class="wk-empty">No events</div></div>
-            </div>
-          </div>
-          </div>
-        </div>
-
 
       </div>
     </div>
@@ -1949,11 +1955,30 @@
         rows:[
           {cust:'Yara Zein', id:'L-2026-05028', temp:'Warm', owner:'Sara Ali', stage:'Visit', channel:'WhatsApp · English', act:'Prep test drive'}
         ] },
-      testDrives: { list:true, title:'Test drives to confirm', value:2, records:2, action:'Confirm',
+      testDrives: { list:true, title:"Today's test drives", value:2, records:2, action:'Confirm',
         cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
         rows:[
           {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   model:'EXEED LX', stage:'Visit', act:'Confirm test drive today'},
+          {cust:'Maya Hassan',  id:'L-2026-05003', temp:'Warm', owner:'Ahmad Nasr',    model:'EXEED TXL', stage:'Visit', act:'Vehicle prep — VIN pending'}
+        ] },
+      openTestDrives: { list:true, title:'Open test drives', sub:'Confirmed · in progress', value:4, records:4, action:'Open',
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+        rows:[
+          {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   model:'EXEED LX', stage:'Visit', act:'Confirm test drive today'},
+          {cust:'Maya Hassan',  id:'L-2026-05003', temp:'Warm', owner:'Ahmad Nasr',    model:'EXEED TXL', stage:'Visit', act:'Vehicle prep — VIN pending'},
+          {cust:'Yara Zein',    id:'L-2026-05028', temp:'Warm', owner:'Sara Ali',      model:'EXEED LX', stage:'Visit', act:'Prep test drive'},
           {cust:'Fatima Al Ali', id:'L-2026-05007', temp:'Warm', owner:'Karim Mostafa', model:'EXEED VX', stage:'Visit', act:'Confirm test drive Sat 11:00'}
+        ] },
+      proposalApproval: { list:true, title:'Proposals submitted for approval', sub:'Awaiting manager approval', value:2, records:2, action:'Review',
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'quote',l:'Quote'},{k:'act',l:'Next Action'}],
+        rows:[
+          {cust:'Peter John',  id:'L-2026-05019', temp:'Hot',  owner:'Omar Al Khoury', model:'EXEED VX', quote:'AED 260k · 2d', act:'Approve Proposal'},
+          {cust:'Hamza Iqbal', id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr',     model:'EXEED LX', quote:'AED 175k · 5d', act:'Approve Proposal'}
+        ] },
+      readyDeliver: { list:true, title:'Ready to deliver', sub:'Ready for delivery · close', value:1, records:1, action:'Open',
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+        rows:[
+          {cust:'Rasha Kamal', id:'L-2026-05016', temp:'Warm', owner:'Zahra Iqbal', model:'EXEED RX', stage:'Delivery', act:'Schedule delivery'}
         ] },
       openQuotes: { list:true, title:'Quotes awaiting follow-up', value:5, records:5, action:'Remind exec',
         cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'quote',l:'Quote'},{k:'idle',l:'Days Idle'},{k:'act',l:'Next Action'}],
@@ -2742,9 +2767,14 @@
           {cust:'Sana Rehman', id:'L-2026-05027', temp:'Hot', owner:'Rania Khoury', model:'EXEED LX', stage:'Accepted', quote:'—',        act:'Collect booking deposit', source:'Walk-in', channel:'Phone · English', days:'0d', status:'Active'}
         ] }
     });
+    // "Open Leads & Opportunities" card: every record still in an open stage.
+    METRICS.openPipeline = S('Open Leads & Opportunities', ['pipeNew','pipeAssign','pipeContact','pipeWalkin','pipeVisit','pipeTestDrive','pipeOffer','pipeBooking']
+      .reduce(function(all, k){ return all.concat(METRICS[k].rows); }, []));
+    METRICS.openPipeline.title = 'Open leads & opportunities';
+    METRICS.openPipeline.sub = 'Active pipeline';
   })();
   </script>
-  <script src="global-search.js?v=1" defer></script>
+  <script src="global-search.js?v=2" defer></script>
   <script src="copilot-widget.js?v=14" defer></script>
   <script>
     (function(){

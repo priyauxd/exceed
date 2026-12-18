@@ -10,10 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
-  <link href="rtl.css?v=17" rel="stylesheet" />
-  <script src="i18n-ar.js?v=64"></script>
-  <script src="i18n.js?v=16"></script>
-  <script src="duplicates.js?v=8"></script>
+  <link href="rtl.css?v=18" rel="stylesheet" />
+  <script src="region.js?v=2"></script>
+  <script src="i18n-ar.js?v=68"></script>
+  <script src="i18n.js?v=17"></script>
+  <script src="duplicates.js?v=9"></script>
   <script src="clone-lead.js?v=1"></script>
   <style>
     /* Theme tokens now inherit from fluent-tokens.css (Fluent v9 web light, EXEED brand ramp).
@@ -786,17 +787,7 @@
     .td-loc .material-symbols-outlined { font-size: 15px; color: var(--ink-muted); }
     .td-badge { font-size: 10.5px; font-weight: 700; padding: 3px 11px; white-space: nowrap; border-radius: var(--borderRadiusCircular); background: var(--green-soft); color: #2f7a4f; }
     .td-badge.booked { background: var(--blue-soft); color: var(--blue); }
-    .td-badge.progress { background: var(--amber-soft); color: #8a6420; }
     .td-badge.complete { background: var(--green-soft); color: #2f7a4f; }
-    .waiver-fs { position: fixed; inset: 0; background: var(--bg); z-index: 60; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .2s; }
-    .waiver-fs.open { opacity: 1; visibility: visible; }
-    .wv-fs-header { display: flex; align-items: center; gap: 12px; padding: 13px 24px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .wv-fs-titles { flex: 1; }
-    .wv-fs-close { border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--ink-secondary); width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all .12s; }
-    .wv-fs-close:hover { background: var(--bg); color: var(--ink); }
-    .wv-fs-body { flex: 1; overflow-y: auto; padding: 28px 24px; }
-    .wv-sheet { max-width: 720px; margin: 0 auto; }
-    .wv-fs-footer { display: flex; align-items: center; gap: 10px; padding: 13px 24px; background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0; }
     .wv-doc { border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 20px 24px; background: var(--surface); box-shadow: var(--shadow2); }
     .wv-title { font-size: 14px; font-weight: 800; text-align: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
     .wv-grid { display: flex; flex-direction: column; gap: 1px; }
@@ -804,16 +795,13 @@
     .wv-cell { display: flex; flex-direction: column; gap: 1px; padding: 6px 0; }
     .wv-k { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-muted); }
     .wv-v { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-    .wv-legal { font-size: 10.5px; line-height: 1.55; color: var(--ink-secondary); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
     .wv-sign { margin-top: 14px; }
     .wv-sign-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
     .wv-sign-label { font-size: 11px; font-weight: 700; color: var(--ink); }
     .wv-sign-hint { font-size: 10.5px; color: var(--ink-muted); }
-    .wv-canvas { width: 100%; height: 120px; border: 1.5px dashed var(--border); border-radius: var(--radius-sm); background: var(--bg); touch-action: none; cursor: crosshair; display: block; }
     .wv-upblock { margin-top: 14px; }
     .wv-docgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .wv-docslot-lbl { font-size: 11.5px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 6px; }
-    .wv-sig-clear { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--blue); background: none; border: none; cursor: pointer; font-family: inherit; padding: 2px 0; }
     .wv-upload { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; height: 130px; border: 1.5px dashed var(--border); border-radius: var(--radius-md); background: var(--bg); cursor: pointer; transition: border-color .12s, background .12s; }
     .wv-upload:hover { border-color: var(--blue); background: var(--blue-soft); }
     .wv-upload.has { border-style: solid; border-color: #46a56b; background: var(--green-soft); }
@@ -835,7 +823,6 @@
     .wv-up-remove:hover { background: rgba(0,0,0,.06); color: var(--ink); }
     .wv-up-remove .material-symbols-outlined { font-size: 18px; }
     .cp-btn.locked { opacity: .45; pointer-events: none; }
-    #waiverDownload { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; margin-inline-end: auto; }
     .td-table th.td-act, .td-table td.td-act { text-align: end; }
     .td-resched { display: inline-flex; align-items: center; gap: 5px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-secondary); background: none; border: none; cursor: pointer; padding: 4px 6px; border-radius: var(--borderRadiusMedium); }
     .td-resched:hover { color: var(--blue); background: var(--blue-soft); }
@@ -885,6 +872,18 @@
     .sw-cal-dow { font-size: 9px; font-weight: 700; color: var(--ink-muted); text-align: center; padding-bottom: 8px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .03em; border-bottom: 1px solid var(--border-soft); }
     .sw-cal-day { border: 1px solid transparent; background: none; font-family: inherit; font-size: 12.5px; color: var(--ink); height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; transition: background .12s, border-color .12s; }
     .sw-cal-day:hover { background: var(--blue-soft); }
+    .sw-cal-day.range { background: var(--blue-soft); }
+    .sw-cal-day:disabled { color: var(--ink-muted); opacity: .5; cursor: not-allowed; background: none; }
+    .sw-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
+    @media (max-width: 480px){ .sw-range { grid-template-columns: 1fr; } }
+    .sw-range-f { display: flex; flex-direction: column; gap: 5px; text-align: start; font-family: inherit; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+    .sw-range-f:hover { border-color: var(--blue); }
+    .sw-range-f.on { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+    .sw-range-l { font-size: 11px; font-weight: 600; color: var(--ink-secondary); }
+    .sw-range-v { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .sw-range-v .material-symbols-outlined { font-size: 15px; color: var(--ink-muted); }
+    .sw-slot.off { color: var(--ink-muted); cursor: not-allowed; background: var(--bg); opacity: .6; }
+    .td-noact { color: var(--ink-muted); }
     .sw-cal-day.sel { background: var(--blue); color: #fff; font-weight: 700; border-color: var(--blue); }
     .sw-legend { display: flex; gap: 14px; margin-top: 10px; font-size: 10px; color: var(--ink-muted); }
     .sw-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 4px; vertical-align: middle; }
@@ -2231,17 +2230,6 @@
     </div>
   </div>
 
-  <div class="waiver-fs" id="waiverPanel" role="dialog" aria-label="Test drive waiver">
-    <div class="wv-fs-header">
-      <div class="wv-fs-titles">
-        <div class="cp-title">Test Drive Authorization</div>
-        <div class="cp-sub">Sign online on this device, or download to sign on paper</div>
-      </div>
-      <button class="wv-fs-close" title="Close" onclick="closeWaiver()"><span class="material-symbols-outlined">close</span></button>
-    </div>
-    <div class="wv-fs-body" id="waiverBody"></div>
-    <div class="wv-fs-footer" id="waiverFooter"></div>
-  </div>
 
   <div class="create-overlay" id="confirmOverlay" onclick="closeConfirm()"></div>
   <div class="confirm-overlay" id="cloneOverlay" onclick="closeCloneLead()"></div>
@@ -2289,7 +2277,7 @@
     /* ── B2B lead process (Change 7) ── Business Type switches the lead form. */
     var BIZ_TYPES = [['B2C','Individual (B2C)'], ['B2B','Business (B2B)']];
     var B2B_INDUSTRY = ['Rent A Car','Limousine','SME','Government','Corporate','Export'];   // F&O: Classification group
-    var UAE_EMIRATES = ['Abu Dhabi','Dubai','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
+    var UAE_EMIRATES = REGION.cfg.provinces;   // emirates, or provinces in KSA
     var B2B_LOCATIONS = ['Exeed Fleet','Lepas Fleet'];
     var B2B_ACCOUNTS = ['شركة النور للتجارة','Emirates Flight Catering','Fast Rent A Car LLC','Dubai Taxi Corporation','Al Ghurair Investment'];
     leads.forEach(function(l){
@@ -2370,20 +2358,82 @@
     // ── Test-drive booking flow ──
     var tdBookView = 'empty'; // 'empty' | 'wizard' | 'list'
     var tdEditIdx = -1;
-    var TD_TODAY = '2026-07-09', TD_NOW = '10:00';
-    var tdSched = { model:null, date:null, time:null };
+    var TD_TODAY = tdFromStamp(Date.now()).date;
+    function tdSlotTaken(i){ return (i * 3) % 7 === 0; }   // demo availability; i counts half hours from 8:00
+    // A new booking starts today at the current time, i.e. the next free half-hour slot (next morning once the day's slots are over).
+    function tdSchedNow(model){
+      var now = new Date(), i = Math.max(0, Math.ceil((now.getHours() * 60 + now.getMinutes() - 480) / 30));
+      TD_TODAY = tdFromStamp(now.getTime()).date;
+      while (i < 24 && tdSlotTaken(i)) i++;
+      var late = i > 23; if (late) for (i = 0; tdSlotTaken(i);) i++;
+      var s = tdFromStamp(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (late ? 1 : 0), 0, 480 + i * 30).getTime());
+      return tdNewSched(model, s.date, s.time);
+    }
+    function tdDaysAgo(n){ var d = new Date(); return tdFromStamp(new Date(d.getFullYear(), d.getMonth(), d.getDate() - n).getTime()).date; }
+    var tdSched = tdNewSched(null, null, null);
+    // A booking runs from date/time to endDate/endTime; the calendar and slots edit whichever of the two tdPick names.
+    var tdPick = 'start';
+    function tdMins(t){ var p = (t || '0:00').split(':'); return +p[0] * 60 + (+p[1] || 0); }
+    function tdStamp(date, time){ var p = date.split('-'); return new Date(+p[0], +p[1]-1, +p[2], 0, tdMins(time)).getTime(); }
+    function tdFromStamp(ms){
+      var d = new Date(ms);
+      return { date: d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'),
+               time: d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0') };
+    }
+    function tdNewSched(model, date, time, endDate, endTime){
+      return { model:model, date:date, time:time, endDate:endDate || date, endTime:endTime || tdEndTime(time) };
+    }
+    function tdSchedOk(){
+      return !!(tdSched.date && tdSched.time && tdSched.endDate && tdSched.endTime) &&
+        tdStamp(tdSched.endDate, tdSched.endTime) > tdStamp(tdSched.date, tdSched.time);
+    }
+    // Moving the start keeps the length of the drive; an end outside opening hours falls back to one hour.
+    function tdMoveStart(date, time){
+      var len = tdSchedOk() ? tdStamp(tdSched.endDate, tdSched.endTime) - tdStamp(tdSched.date, tdSched.time) : 0;
+      tdSched.date = date; tdSched.time = time;
+      if (!date || !time){ tdSched.endDate = date; tdSched.endTime = null; return; }
+      var e = tdFromStamp(tdStamp(date, time) + (len || 3600000));
+      if (tdMins(e.time) < 480 || tdMins(e.time) > 1230) e = tdFromStamp(tdStamp(date, time) + 3600000);
+      tdSched.endDate = e.date; tdSched.endTime = e.time;
+    }
+    function tdPickDay(iso){
+      if (tdPick !== 'end'){ tdMoveStart(iso, tdSched.time); return; }
+      tdSched.endDate = iso;
+      if (!tdSchedOk()) tdSched.endTime = iso === tdSched.date ? tdEndTime(tdSched.time) : null;
+    }
+    function tdPickSlot(t){
+      if (tdPick === 'end'){ tdSched.endTime = t; return; }
+      tdMoveStart(tdSched.date, t); tdSetPick('end');
+    }
+    function tdSetPick(w){
+      tdPick = w;
+      var iso = w === 'end' ? tdSched.endDate : tdSched.date;
+      if (iso){ var p = iso.split('-'); tdCalY = +p[0]; tdCalM = +p[1] - 1; }
+    }
+    function tdPickTab(w, rerender){ tdSetPick(w); window[rerender](); }
+    function schedRangeHtml(rerender){
+      return '<div class="sw-range">' + [['start','Start date & time',tdSched.date,tdSched.time],['end','End date & time',tdSched.endDate,tdSched.endTime]].map(function(f){
+        return '<button type="button" class="sw-range-f'+(tdPick===f[0]?' on':'')+'" aria-pressed="'+(tdPick===f[0])+'" onclick="tdPickTab(\''+f[0]+'\',\''+rerender+'\')">' +
+          '<span class="sw-range-l">'+f[1].replace('&','&amp;')+'</span>' +
+          '<span class="sw-range-v"><span class="material-symbols-outlined">calendar_today</span><span>'+(f[2] ? tdFmtDate(f[2]) : 'Select a date')+'</span>' +
+          '<span class="material-symbols-outlined">schedule</span><span>'+(f[3] || 'Select a time')+'</span></span></button>';
+      }).join('') + '</div>';
+    }
+    // "July 9, 2026 10:00 – 11:00", or both dates when the drive ends on another day.
+    function tdWhen(b){
+      return tdFmtDate(b.date) + ' ' + b.time + ' – ' + (b.endDate !== b.date ? tdFmtDate(b.endDate) + ' ' : '') + b.endTime;
+    }
     var tdBookings = [];
     var tdDemoSeeded = false;
     var tdCalY = 2026, tdCalM = 6; // July 2026 (today)
     function schedRerender(){ renderDetail(selectedIdx, currentStep); }
-    function tdShowToday(){ var p = TD_TODAY.split('-'); tdCalY = +p[0]; tdCalM = +p[1] - 1; }
-    function bookStart(){ tdEditIdx = -1; tdSched = { model:null, date:TD_TODAY, time:TD_NOW }; tdShowToday(); tdBookView = 'wizard'; schedRerender(); }
+    function tdShowToday(){ tdSetPick('start'); }
+    function bookStart(){ tdEditIdx = -1; tdSched = tdSchedNow(null); tdShowToday(); tdBookView = 'wizard'; schedRerender(); }
     function bookCancel(){ tdBookView = tdBookings.length ? 'list' : 'empty'; schedRerender(); }
     function calNav(d){ tdCalM += d; if (tdCalM < 0){ tdCalM = 11; tdCalY--; } if (tdCalM > 11){ tdCalM = 0; tdCalY++; } schedRerender(); }
-    function selectCalDay(iso){ tdSched.date = iso; schedRerender(); }
-    function selectTimeSlot(t){ tdSched.time = t; schedRerender(); }
-    function reschedule(i){ tdEditIdx = i; var b = tdBookings[i]; tdSched = { model:b.model, date:b.date, time:b.time }; tdBookView = 'wizard'; schedRerender(); }
-    function tdSetStatus(i, s){ if (!tdBookings[i]) return; tdBookings[i].status = s; showToast(s === 'Complete' ? 'Test drive completed' : 'Waiver signed — drive in progress'); schedRerender(); }
+    function selectCalDay(iso){ tdPickDay(iso); schedRerender(); }
+    function selectTimeSlot(t){ tdPickSlot(t); schedRerender(); }
+    function reschedule(i){ tdEditIdx = i; var b = tdBookings[i]; tdSched = tdNewSched(b.model, b.date, b.time, b.endDate, b.endTime); tdSetPick('start'); tdBookView = 'wizard'; schedRerender(); }
     function completeTestDrive(i){
       if (!tdBookings[i]) return;
       // Text inputs rather than number ones so the reading can carry thousands
@@ -2430,166 +2480,38 @@
       document.getElementById('confirmOverlay').classList.add('show');
       document.getElementById('confirmModal').classList.add('open');
     }
-    // Reminder before executing a test drive: confirm the customer's trade-in interest was captured.
-    function signWaiverReminder(i){
-      openConfirm('Trade-in check', 'Before the test drive — have you confirmed whether the customer is interested in a trade-in and recorded it under Details › Vehicle?', 'Yes, continue', function(){ openWaiver(i); }, 'No, not yet');
-    }
     function closeConfirm(){ document.getElementById('confirmOverlay').classList.remove('show'); document.getElementById('confirmModal').classList.remove('open'); confirmCb = null; }
     function confirmProceed(){ var cb = confirmCb; closeConfirm(); if (cb) cb(); }
     function cancelBooking(i){
       var b = tdBookings[i]; if (!b) return;
-      openConfirm('Cancel test drive?', b.model + ' · ' + tdFmtDate(b.date) + ' ' + b.time + ' will be cancelled.', 'Cancel drive', function(){
+      openConfirm('Cancel test drive?', b.model + ' · ' + tdWhen(b) + ' will be cancelled.', 'Cancel drive', function(){
         tdBookings.splice(i, 1);
         if (!tdBookings.length) tdBookView = 'empty';
-        var l = leads[selectedIdx]; if (l){ l.activities = l.activities || []; l.activities.unshift({ type:'visit', text:'Test drive cancelled — '+b.model+' · '+tdFmtDate(b.date)+' '+b.time, time:'2026-07-09 12:00' }); }
+        var l = leads[selectedIdx]; if (l){ l.activities = l.activities || []; l.activities.unshift({ type:'visit', text:'Test drive cancelled — '+b.model+' · '+tdWhen(b), time:'2026-07-09 12:00' }); }
         showToast('Test drive cancelled'); schedRerender();
       });
     }
-    function tdDownload(i){ showToast('Test drive report downloaded'); }
-
-    var waiverIdx = -1, waiverStep = 1;
-    var WV_DOCS = [ {k:'eidFront', label:'Emirates ID — Front'}, {k:'eidBack', label:'Emirates ID — Back'}, {k:'dlFront', label:'Driving Licence — Front'}, {k:'dlBack', label:'Driving Licence — Back'} ];
-    var waiverDocs = {}, waiverDocUrls = {}, waiverSigCtx = { cust:null, exec:null }, waiverSignedFlag = { cust:false, exec:false };
-    function waiverDocHtml(){
-      var l = leads[selectedIdx], b = tdBookings[waiverIdx];
-      var row = function(a, av, c, cv){ return '<div class="wv-row"><div class="wv-cell"><span class="wv-k">'+a+'</span><span class="wv-v">'+(av||'—')+'</span></div>'+(c?'<div class="wv-cell"><span class="wv-k">'+c+'</span><span class="wv-v">'+(cv||'—')+'</span></div>':'')+'</div>'; };
-      return '<div class="wv-doc">' +
-        '<div class="wv-title">Test Drive Authorization Request</div>' +
-        '<div class="wv-grid">' +
-          row('Vehicle model', b.model, 'Sales in charge', l.owner) +
-          row('VIN no.', '056192', 'Registration', 'DXB E 92967') +
-          row('Start date', tdFmtDate(b.date), 'Start time', b.time) +
-          row('Customer name', l.name, 'Contact no.', l.phone) +
-          row('Location', b.location, 'Accompanied by', l.owner) +
-        '</div>' +
-        '<div class="wv-legal">I confirm that I have received the above vehicle in good condition for test drive purposes, that I am the owner of the above licence and legally allowed to drive the demonstration vehicle. I will not drive off-road unless authorised, and I agree to reimburse any expenses from damage due to my negligence. In case of an accident that is my fault, I agree to pay the insurance excess.</div>' +
-      '</div>';
-    }
-    function openWaiver(i){
-      if (!tdBookings[i]) return;
-      waiverIdx = i; waiverStep = 1; waiverDocs = {}; waiverDocUrls = {}; waiverSigCtx = { cust:null, exec:null }; waiverSignedFlag = { cust:false, exec:false };
-      renderWaiverStep();
-      document.getElementById('waiverPanel').classList.add('open');
-    }
-    function renderWaiverStep(){
-      var body, footer;
-      if (waiverStep === 1){
-        body = '<div class="wv-sheet">' + waiverDocHtml() +
-          '<div class="wv-upblock">' +
-            '<div class="wv-sign-head"><span class="wv-sign-label">Identity documents</span><span class="wv-sign-hint">Emirates ID &amp; driving licence — front and back</span></div>' +
-            '<div class="wv-docgrid">' + WV_DOCS.map(waiverDocSlotHtml).join('') + '</div>' +
-          '</div>' +
-        '</div>';
-        footer = '<a class="cp-btn" href="test-drive-waiver.pdf" download="Test-Drive-Waiver.pdf"><span class="material-symbols-outlined" style="font-size:16px">download</span> Download PDF</a>' +
-          '<button class="cp-btn primary'+(waiverAllDocs()?'':' locked')+'" id="wvNextBtn" onclick="waiverNext()">Continue to sign <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></button>';
-      } else {
-        body = '<div class="wv-sheet">' + waiverDocHtml() +
-          '<div class="wv-sign">' +
-            '<div class="wv-sign-head"><span class="wv-sign-label">Customer signature</span><span class="wv-sign-hint">Sign with finger or stylus</span></div>' +
-            '<canvas id="waiverCanvasCust" class="wv-canvas"></canvas>' +
-            '<button class="wv-sig-clear" onclick="clearWaiverSig(\'cust\')">Clear</button>' +
-          '</div>' +
-          '<div class="wv-sign">' +
-            '<div class="wv-sign-head"><span class="wv-sign-label">Sales executive signature</span><span class="wv-sign-hint">Sign to authorize</span></div>' +
-            '<canvas id="waiverCanvasExec" class="wv-canvas"></canvas>' +
-            '<button class="wv-sig-clear" onclick="clearWaiverSig(\'exec\')">Clear</button>' +
-          '</div>' +
-        '</div>';
-        footer = '<button class="cp-btn" onclick="waiverBack()"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span> Back</button>' +
-          '<button class="cp-btn primary" onclick="confirmWaiver()">Sign &amp; confirm</button>';
-      }
-      document.getElementById('waiverBody').innerHTML = body;
-      document.getElementById('waiverFooter').innerHTML = footer;
-      if (waiverStep === 2) requestAnimationFrame(initWaiverSig);
-    }
-    function waiverDocSlotHtml(doc){
-      var name = waiverDocs[doc.k];
-      if (name){
-        var url = waiverDocUrls[doc.k];
-        var isImg = /\.(jpe?g|png|gif|webp)$/i.test(name);
-        var thumb = (isImg && url) ? '<img class="wv-up-img" src="'+url+'" alt="'+doc.label+'">' : '<span class="material-symbols-outlined">'+(/\.pdf$/i.test(name)?'picture_as_pdf':'image')+'</span>';
-        return '<div class="wv-docslot"><div class="wv-docslot-lbl">'+doc.label+'</div>' +
-          '<div class="wv-uploaded">' +
-            '<div class="wv-up-thumb">'+thumb+'</div>' +
-            '<div class="wv-up-info"><span class="wv-up-name">'+name+'</span><span class="wv-up-meta"><span class="material-symbols-outlined">check_circle</span>Uploaded</span></div>' +
-            '<label class="wv-up-replace">Replace<input type="file" accept="image/*,.pdf" onchange="onWaiverDocUpload(this,\''+doc.k+'\')" style="display:none"></label>' +
-            '<button class="wv-up-remove" onclick="removeWaiverDoc(\''+doc.k+'\')" title="Remove"><span class="material-symbols-outlined">close</span></button>' +
-          '</div>' + '</div>';
-      }
-      return '<div class="wv-docslot"><div class="wv-docslot-lbl">'+doc.label+'</div>' +
-        '<label class="wv-upload">' +
-          '<input type="file" accept="image/*,.pdf" onchange="onWaiverDocUpload(this,\''+doc.k+'\')" style="display:none">' +
-          '<span class="material-symbols-outlined">upload_file</span>' +
-          '<span class="wv-upload-t">Upload</span>' +
-          '<span class="wv-upload-s">JPG, PNG or PDF</span>' +
-        '</label></div>';
-    }
-    function onWaiverDocUpload(input, key){
-      var f = input.files && input.files[0]; if (!f) return;
-      if (waiverDocUrls[key]) { try { URL.revokeObjectURL(waiverDocUrls[key]); } catch(e){} }
-      waiverDocs[key] = f.name;
-      waiverDocUrls[key] = /\.(jpe?g|png|gif|webp)$/i.test(f.name) ? URL.createObjectURL(f) : null;
-      renderWaiverStep();
-    }
-    function removeWaiverDoc(key){
-      if (waiverDocUrls[key]) { try { URL.revokeObjectURL(waiverDocUrls[key]); } catch(e){} }
-      delete waiverDocs[key]; delete waiverDocUrls[key]; renderWaiverStep();
-    }
-    function waiverAllDocs(){ return WV_DOCS.every(function(d){ return !!waiverDocs[d.k]; }); }
-    function waiverNext(){ if (!waiverAllDocs()){ showToast('Please upload all four documents first'); return; } waiverStep = 2; waiverSignedFlag = { cust:false, exec:false }; renderWaiverStep(); }
-    function waiverBack(){ waiverStep = 1; renderWaiverStep(); }
-    function initWaiverSig(){
-      ['cust','exec'].forEach(function(which){
-        var cv = document.getElementById(which === 'cust' ? 'waiverCanvasCust' : 'waiverCanvasExec');
-        if (!cv) return;
-        var rect = cv.getBoundingClientRect();
-        cv.width = rect.width; cv.height = rect.height;
-        var ctx = cv.getContext('2d');
-        ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1b2733';
-        waiverSigCtx[which] = ctx;
-        var drawing = false;
-        var pos = function(e){ var r = cv.getBoundingClientRect(); var p = e.touches ? e.touches[0] : e; return { x: p.clientX - r.left, y: p.clientY - r.top }; };
-        var start = function(e){ e.preventDefault(); drawing = true; waiverSignedFlag[which] = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-        var move = function(e){ if (!drawing) return; e.preventDefault(); var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
-        var end = function(){ drawing = false; };
-        cv.addEventListener('mousedown', start); cv.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
-        cv.addEventListener('touchstart', start, {passive:false}); cv.addEventListener('touchmove', move, {passive:false}); cv.addEventListener('touchend', end);
-      });
-    }
-    function clearWaiverSig(which){ var cv = document.getElementById(which === 'cust' ? 'waiverCanvasCust' : 'waiverCanvasExec'); if (cv && waiverSigCtx[which]){ waiverSigCtx[which].clearRect(0,0,cv.width,cv.height); waiverSignedFlag[which] = false; } }
-    function confirmWaiver(){
-      if (!waiverSignedFlag.cust){ showToast('Customer signature required'); return; }
-      if (!waiverSignedFlag.exec){ showToast('Sales executive signature required'); return; }
-      if (tdBookings[waiverIdx]){ tdBookings[waiverIdx].status = 'In progress'; tdBookings[waiverIdx].waiverSigned = true; }
-      closeWaiver();
-      showToast('Waiver signed — drive in progress');
-      schedRerender();
-    }
-    function closeWaiver(){
-      document.getElementById('waiverPanel').classList.remove('open');
-      waiverIdx = -1; waiverSigCtx = { cust:null, exec:null };
-    }
     function schedDone(){
-      if (!tdSched.date || !tdSched.time){ schedRerender(); return; }
+      if (!tdSchedOk()){ schedRerender(); return; }
       var l = leads[selectedIdx];
-      var booking = { model:tdSched.model || l.model, date:tdSched.date, time:tdSched.time, location:l.showroom, status:'Booked' };
+      var booking = { model:tdSched.model || l.model, date:tdSched.date, time:tdSched.time, endDate:tdSched.endDate, endTime:tdSched.endTime, location:l.showroom, status:'Booked' };
       if (tdEditIdx >= 0){ tdBookings[tdEditIdx] = booking; showToast('Test drive rescheduled'); }
       else {
         tdBookings.push(booking); showToast('Test drive booked — confirmation sent');
-        // First booking seeds a couple of prior drives so the list shows the full lifecycle of statuses.
+        // First booking seeds a couple of prior drives so the list shows both statuses.
         if (!tdDemoSeeded){
           tdDemoSeeded = true;
-          tdBookings.push({ model:'EXEED TXL Flagship', date:'2026-07-07', time:'16:00', location:l.showroom, status:'In progress', waiverSigned:true });
-          tdBookings.push({ model:'EXEED RX', date:'2026-07-05', time:'14:30', location:l.showroom, status:'Complete', waiverSigned:true });
+          tdBookings.push({ model:'EXEED TXL Flagship', date:tdDaysAgo(2), time:'16:00', endDate:tdDaysAgo(2), endTime:'17:00', location:l.showroom, status:'Complete' });
+          tdBookings.push({ model:'EXEED RX', date:tdDaysAgo(4), time:'14:30', endDate:tdDaysAgo(4), endTime:'15:30', location:l.showroom, status:'Complete' });
         }
       }
       l.activities = l.activities || [];
-      l.activities.unshift({ type:'visit', text:'Test drive '+(tdEditIdx>=0?'rescheduled':'booked')+' — '+tdFmtDate(booking.date)+' '+booking.time, time:'2026-07-08 12:00' });
+      l.activities.unshift({ type:'visit', text:'Test drive '+(tdEditIdx>=0?'rescheduled':'booked')+' — '+tdWhen(booking), time:'2026-07-08 12:00' });
       tdEditIdx = -1; tdBookView = 'list';
       schedRerender();
     }
     function tdFmtDate(iso){ if (!iso) return '—'; var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' }); }
-    function tdEndTime(t){ if (!t) return ''; var p = t.split(':'); var h = (parseInt(p[0],10) + 1) % 24; return String(h).padStart(2,'0') + ':' + (p[1] || '00'); }
+    function tdEndTime(t){ if (!t) return ''; var p = t.split(':'); var h = (parseInt(p[0],10) + 1) % 24; return h + ':' + (p[1] || '00'); }
     function schedCalendarHtml(navFn, dayFn){
       navFn = navFn || 'calNav'; dayFn = dayFn || 'selectCalDay';
       var first = new Date(tdCalY, tdCalM, 1);
@@ -2602,17 +2524,22 @@
       for (var i=0;i<startDay;i++) h += '<span></span>';
       for (var d=1; d<=days; d++){
         var iso = tdCalY+'-'+String(tdCalM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-        h += '<button class="sw-cal-day'+(tdSched.date===iso?' sel':'')+'" onclick="'+dayFn+'(\''+iso+'\')">'+d+'</button>';
+        var sel = iso === (tdPick === 'end' ? tdSched.endDate : tdSched.date), off = tdPick === 'end' && tdSched.date && iso < tdSched.date;
+        var inRange = !sel && tdSched.date && tdSched.endDate && iso >= tdSched.date && iso <= tdSched.endDate;
+        h += '<button class="sw-cal-day'+(sel?' sel':'')+(inRange?' range':'')+'"'+(off?' disabled':'')+' onclick="'+dayFn+'(\''+iso+'\')">'+d+'</button>';
       }
       return h + '</div>';
     }
     function schedSlotsHtml(slotFn){
       slotFn = slotFn || 'selectTimeSlot';
+      var end = tdPick === 'end', date = end ? tdSched.endDate : tdSched.date, cur = end ? tdSched.endTime : tdSched.time;
       var slots = []; for (var hh=8; hh<=19; hh++){ slots.push(hh+':00'); slots.push(hh+':30'); }
-      var title = tdSched.date ? new Date(+tdSched.date.split('-')[0], +tdSched.date.split('-')[1]-1, +tdSched.date.split('-')[2]).toLocaleDateString('en-US',{month:'long',day:'numeric'}) : 'Select a date';
+      if (end) slots.push('20:00', '20:30');   // a drive may end after the last start slot
+      var title = date ? new Date(+date.split('-')[0], +date.split('-')[1]-1, +date.split('-')[2]).toLocaleDateString('en-US',{month:'long',day:'numeric'}) : 'Select a date';
       return '<div class="sw-slots-title">'+title+'</div><div class="sw-slots-grid">' + slots.map(function(t,i){
-        var booked = (i*3) % 7 === 0;
-        return '<button class="sw-slot'+(booked?' booked':'')+(tdSched.time===t?' sel':'')+'"'+(booked?' disabled':' onclick="'+slotFn+'(\''+t+'\')"')+'>'+t+'</button>';
+        // Start: slots already taken. End: anything not after the start.
+        var off = end ? !!(date && tdSched.date && tdSched.time && tdStamp(date, t) <= tdStamp(tdSched.date, tdSched.time)) : tdSlotTaken(i);
+        return '<button class="sw-slot'+(off?(end?' off':' booked'):'')+(cur===t?' sel':'')+'"'+(off?' disabled':' onclick="'+slotFn+'(\''+t+'\')"')+'>'+t+'</button>';
       }).join('') + '</div>';
     }
 
@@ -2639,20 +2566,19 @@
     function bookingsTable(l){
       var rows = tdBookings.map(function(b,i){
         var status = b.status || 'Booked';
-        var badgeCls = status === 'Complete' ? 'complete' : (status === 'In progress' ? 'progress' : 'booked');
-        var actions;
-        var cancelBtn = '<button class="td-resched danger" onclick="cancelBooking('+i+')"><span class="material-symbols-outlined">close</span>Cancel</button>';
-        if (status === 'In progress') {
-          actions = '<button class="td-resched" onclick="completeTestDrive('+i+')"><span class="material-symbols-outlined">check_circle</span>Complete</button>' + cancelBtn;
-        } else if (status === 'Complete') {
-          actions = '<button class="td-resched" onclick="tdDownload('+i+')"><span class="material-symbols-outlined">download</span>Download</button>';
-        } else {
-          actions = '<button class="td-resched" onclick="reschedule('+i+')"><span class="material-symbols-outlined">edit</span>Reschedule</button>' +
-            '<button class="td-resched" onclick="signWaiverReminder('+i+')"><span class="material-symbols-outlined">draw</span>Sign waiver</button>' + cancelBtn;
-        }
+        var badgeCls = status === 'Complete' ? 'complete' : 'booked';
+        // Two statuses only: a booked drive can be completed directly, a completed one has nothing left to do.
+        var actions = status === 'Complete' ? '<span class="td-noact">—</span>' :
+          '<button class="td-resched" onclick="reschedule('+i+')"><span class="material-symbols-outlined">edit</span>Reschedule</button>' +
+          '<button class="td-resched" onclick="completeTestDrive('+i+')"><span class="material-symbols-outlined">check_circle</span>Complete</button>' +
+          '<button class="td-resched danger" onclick="cancelBooking('+i+')"><span class="material-symbols-outlined">close</span>Cancel</button>';
+        var line = function(ic, t, c){ return '<span'+(c?' class="'+c+'"':'')+'><span class="material-symbols-outlined">'+ic+'</span>'+t+'</span>'; };
+        var when = b.endDate === b.date
+          ? line('calendar_today', tdFmtDate(b.date)) + line('schedule', b.time+' &ndash; '+b.endTime, 'td-dt-time')
+          : line('calendar_today', tdFmtDate(b.date)) + line('schedule', b.time, 'td-dt-time') + line('event_available', tdFmtDate(b.endDate)) + line('schedule', b.endTime, 'td-dt-time');
         return '<tr>' +
           '<td><span class="td-veh"><span class="td-veh-ic material-symbols-outlined">directions_car</span><strong>'+b.model+'</strong></span></td>' +
-          '<td><div class="td-dt"><span><span class="material-symbols-outlined">calendar_today</span>'+tdFmtDate(b.date)+'</span><span class="td-dt-time"><span class="material-symbols-outlined">schedule</span>'+b.time+' &ndash; '+tdEndTime(b.time)+'</span></div></td>' +
+          '<td><div class="td-dt">'+when+'</div></td>' +
           '<td><span class="td-loc"><span class="material-symbols-outlined">location_on</span>'+b.location+'</span></td>' +
           '<td><span class="td-badge '+badgeCls+'">'+status+'</span></td>' +
           '<td class="td-act">'+actions+'</td>' +
@@ -2665,11 +2591,12 @@
     }
     function bookingWizard(l){
       if (!tdSched.model) tdSched.model = l.model;
-      var canBook = tdSched.date && tdSched.time;
+      var canBook = tdSchedOk();
       var body = '<div class="td-wiz-body">' +
         '<label class="cp-label">Vehicle</label>' +
         '<select class="cp-select" onchange="tdSched.model=this.value"><option'+(tdSched.model===l.model?' selected':'')+'>'+l.model+'</option><option>EXEED TXL Flagship</option><option>EXEED RX</option><option>EXEED VX · Executive</option></select>' +
         '<label class="cp-label" style="margin-top:14px">Preferred date &amp; time</label>' +
+        schedRangeHtml('schedRerender') +
         '<div class="sw-dt"><div class="sw-cal">'+schedCalendarHtml()+'</div><div class="sw-slots">'+schedSlotsHtml()+'</div></div>' +
         '<div class="sw-nav"><button class="cp-btn" onclick="bookCancel()">Cancel</button>' +
           '<button class="dp-tdc-cta sw-next'+(canBook?'':' locked')+'"'+(canBook?' onclick="schedDone()"':'')+'>Book test drive</button></div>' +
@@ -3737,15 +3664,18 @@
       }
       return '<div class="dp-if'+(o.wide?' dp-if-wide':'')+'"><label class="dp-if-label">'+label+star+lock+opt+'</label>'+ctrl+'</div>';
     }
+    // KSA business units capture only Brand, Model, Year and Current Mileage for a trade-in.
+    var TI_SHORT = REGION.is('ksa');
     function tradeInDetailsHtml(show) {
       var vehicle = [
         tiField('Brand', {type:'lookup', ph:'Search brand (e.g. Toyota)'}), tiField('Model', {type:'lookup', ph:'Search model (e.g. Camry)'}),
-        tiField('Year', {ph:'e.g. 2021'}), tiField('Current Mileage', {ph:'e.g. 45,000 km'}),
+        tiField('Year', {ph:'e.g. 2021'}), tiField('Current Mileage', {ph:'e.g. 45,000 km'})
+      ].concat(TI_SHORT ? [] : [
         tiField('Exterior Color', {ph:'e.g. Pearl White'}), tiField('Transmission', {type:'select', options:['---','Automatic','Manual']}),
         tiField('Registration Number', {ph:'e.g. Dubai · A 12345'}), tiField('VIN Number', {ph:'17-character VIN'}),
         tiField('Tire Condition', {type:'select', options:['---','Good','Bad']}),
         tiField('Remarks', {type:'textarea', wide:true, ph:'Condition notes, service history, accidents…'})
-      ].join('');
+      ]).join('');
       return '<div id="tradeInDetails" class="ti-details" style="'+(show?'':'display:none')+'">' +
         '<div class="ti-details-h"><span class="material-symbols-outlined">sync_alt</span>Trade-in Details</div>' +
         '<div class="dp-intake-col"><div class="dp-intake-title">Vehicle</div><div class="dp-if-fields">'+vehicle+'</div></div>' +
@@ -3780,11 +3710,11 @@
       '</div>';
       return '<div class="dp-essential" style="margin-bottom:14px">' +
         '<div class="dp-essential-title">Trade-in</div>' +
-        '<div class="dp-essential-sub">Capture the customer&rsquo;s trade-in interest, photos and appraisal.</div>' +
+        '<div class="dp-essential-sub">'+(TI_SHORT ? 'Capture the customer&rsquo;s trade-in interest and vehicle.' : 'Capture the customer&rsquo;s trade-in interest, photos and appraisal.')+'</div>' +
         '<div class="dp-if-fields" style="margin-bottom:6px">' + toggle + '</div>' +
         tradeInDetailsHtml(interested === 'Yes') +
-        '<div id="tiDamageWrap" style="'+(interested==='Yes'?'':'display:none')+'">' + damageMarkerHtml(l) + photos + '</div>' +
-        tradeInAppraisalHtml(interested === 'Yes') +
+        (TI_SHORT ? '' : '<div id="tiDamageWrap" style="'+(interested==='Yes'?'':'display:none')+'">' + damageMarkerHtml(l) + photos + '</div>' +
+        tradeInAppraisalHtml(interested === 'Yes')) +
       '</div>';
     }
     // ── Trade-in damage marker (tap the diagram to mark damage) ──
@@ -4495,7 +4425,7 @@
       if (laRecOn){ laRecStop(); return; }
       var t = document.getElementById('laNoteText'); if (!t) return;
       laRec = new SR();
-      laRec.lang = I18N.lang === 'ar' ? 'ar-AE' : 'en-AE'; laRec.continuous = true; laRec.interimResults = true;
+      laRec.lang = I18N.lang === 'ar' ? REGION.cfg.locale : 'en-AE'; laRec.continuous = true; laRec.interimResults = true;
       var base = t.value ? t.value.replace(/\s*$/, '') + ' ' : '';
       laRec.onresult = function(e){
         var fin = '', mid = '';
@@ -4535,7 +4465,7 @@
       if (!tdBookings.length) return '';
       return '<div class="la-booked"><div class="la-booked-h"><span class="material-symbols-outlined">event_available</span>Previously booked test drive'+(tdBookings.length>1?'s':'')+'</div>' +
         tdBookings.map(function(b){
-          return '<div class="la-booked-row"><span>'+b.model+'</span><span class="la-booked-dt">'+tdFmtDate(b.date)+' &middot; '+b.time+(b.location?' &middot; '+b.location:'')+'</span></div>';
+          return '<div class="la-booked-row"><span>'+b.model+'</span><span class="la-booked-dt">'+tdWhen(b)+(b.location?' &middot; '+b.location:'')+'</span></div>';
         }).join('') +
       '</div>';
     }
@@ -4561,8 +4491,8 @@
     }
     // Calendar/slot booking picker embedded in the Log activity panel (re-renders the panel's dynamic area).
     function laCalNav(d){ tdCalM += d; if (tdCalM < 0){ tdCalM = 11; tdCalY--; } if (tdCalM > 11){ tdCalM = 0; tdCalY++; } renderLaFields(); }
-    function laSelectCalDay(iso){ tdSched.date = iso; renderLaFields(); }
-    function laSelectTimeSlot(t){ tdSched.time = t; renderLaFields(); }
+    function laSelectCalDay(iso){ tdPickDay(iso); renderLaFields(); }
+    function laSelectTimeSlot(t){ tdPickSlot(t); renderLaFields(); }
     function laBookingPicker() {
       var l = leads[selectedIdx];
       if (!tdSched.model) tdSched.model = l.model;
@@ -4570,6 +4500,7 @@
         '<label class="cp-label">Vehicle</label>' +
         '<select class="cp-select" onchange="tdSched.model=this.value"><option'+(tdSched.model===l.model?' selected':'')+'>'+l.model+'</option><option>EXEED TXL Flagship</option><option>EXEED RX</option><option>EXEED VX · Executive</option></select>' +
         '<div class="la-dt-group"><label class="cp-label">Preferred date &amp; time</label>' +
+          schedRangeHtml('renderLaFields') +
           '<div class="sw-dt"><div class="sw-cal">'+schedCalendarHtml('laCalNav','laSelectCalDay')+'</div><div class="sw-slots">'+schedSlotsHtml('laSelectTimeSlot')+'</div></div>' +
         '</div>' +
       '</div>';
@@ -4728,7 +4659,7 @@
       laOutcome = btn.getAttribute('data-out');
       if (laOutcome === 'Clone lead') { laOutcome = null; closeLogActivity(); openCloneLead(); return; }
       if (laOutcome === 'Update' && !laIsCloseStage()) laOutcome = 'WhatsApp';
-      if (laOutcome === 'Book test drive') { tdSched = { model: leads[selectedIdx].model, date: TD_TODAY, time: TD_NOW }; tdShowToday(); }
+      if (laOutcome === 'Book test drive') { tdSched = tdSchedNow(leads[selectedIdx].model); tdShowToday(); }
       // re-render the row: the Channel chip opens its channels beneath it, so classes alone are not enough
       renderOutcomeChips();
       renderLaFields();
@@ -4832,10 +4763,10 @@
           var loc = f.loc || l.showroom;
           var bkWhen = when;
           if (laOutcome === 'Book test drive') {
-            if (!tdSched.date || !tdSched.time) { e.textContent = 'Please pick a date and time for the test drive.'; e.style.display = 'block'; return; }
+            if (!tdSchedOk()) { e.textContent = 'Please pick a start and end date and time for the test drive.'; e.style.display = 'block'; return; }
             var bmodel = tdSched.model || l.model;
-            bkWhen = laFmtDT(tdSched.date, tdSched.time);
-            tdBookings.push({ model: bmodel, date: tdSched.date, time: tdSched.time, location: loc, status: 'Booked' });
+            bkWhen = tdWhen(tdSched);
+            tdBookings.push({ model: bmodel, date: tdSched.date, time: tdSched.time, endDate: tdSched.endDate, endTime: tdSched.endTime, location: loc, status: 'Booked' });
             l.activities.unshift({ type: 'visit', text: ['Test drive booked', bmodel + ' @ ' + loc, bkWhen, notes].filter(Boolean).join(' · '), time: '2026-07-07 12:00' });
           } else {
             var car = f.car || l.model;
@@ -5193,7 +5124,7 @@
         [5,4,3,2].map(function(y){ return '  ' + y + ' Years:        AED ' + propFmt(propEmi(loan,y)) + ' / AED ' + propFmt(propEmi(loan+at,y)); }).join('\n')
       ].filter(Boolean).join('\n');
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([lines], { type:'text/plain' }));
+      a.href = URL.createObjectURL(new Blob([REGION.text(lines)], { type:'text/plain' }));
       a.download = (p.isQuote ? 'Quotation-' : 'Proposal-') + p.id + '.txt';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
@@ -5641,6 +5572,7 @@
       { n:'RAKBANK', s:'Auto Finance · 6685' },
       { n:'Sharjah Islamic Bank', s:'Islamic Auto Finance · 6692' }
     ];
+    if (REGION.cfg.banks) QUOTE_BANKS = REGION.cfg.banks;
     var quoteLk = { opts:[], view:[], sel:null, hl:-1, must:false };
     function quoteLkInit(opts, sel, src, ph, must){
       quoteLk = { opts:opts, view:opts.slice(), sel:sel || null, hl:-1, must:!!must };
@@ -6021,7 +5953,7 @@
 
     // Minimal one-page PDF so Download gives a real PDF.
     function esgPdf(lines){
-      var txt = lines.map(function(t, i){ return 'BT /F1 ' + (i ? 11 : 16) + ' Tf 56 ' + (780 - i * 22) + ' Td (' + String(t).replace(/[\\()]/g, '\\$&').replace(/[^\x20-\x7e]/g, '-') + ') Tj ET'; }).join('\n');
+      var txt = lines.map(function(t, i){ return 'BT /F1 ' + (i ? 11 : 16) + ' Tf 56 ' + (780 - i * 22) + ' Td (' + REGION.text(String(t)).replace(/[\\()]/g, '\\$&').replace(/[^\x20-\x7e]/g, '-') + ') Tj ET'; }).join('\n');
       var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
         '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', '<< /Length ' + txt.length + ' >>\nstream\n' + txt + '\nendstream'];
@@ -6724,7 +6656,7 @@
         rows.push([def.name, 'v' + v.v, a.ts, a.ev, a.by, a.det, v.opt === 'inperson' ? 'In person' : v.opt === 'remote' ? 'Remote link' : v.opt || '', v.via, v.signers.map(function(s){ return s.n + ' (' + s.role + ')'; }).join(' > '), (ZS_ST[v.st] || {})[0], v.req || ''].map(q).join(','));
       }); });
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type:'text/csv' }));
+      a.href = URL.createObjectURL(new Blob([REGION.text(rows.join('\n'))], { type:'text/csv' }));
       a.download = def.name.replace(/\s+/g, '-') + '-audit-log-' + l.id + '.csv';
       document.body.appendChild(a); a.click(); a.remove();
       showToast(def.name + ' audit log exported');
@@ -6745,7 +6677,7 @@
           'Generated: ' + v.gen + ' by ' + v.by, 'Proposal:  ' + (p.id || '—'), 'Model:     ' + (p.model || l.model || '—'), p.chassis ? 'VIN:       ' + p.chassis : '',
           signed ? 'Signed:    ' + v.signers.map(function(s, n){ return (n + 1) + '. ' + s.n + ' (' + s.role + ')'; }).join('  ') : '',
           v.req ? 'Zoho request: ' + v.req : ''].filter(Boolean).join('\n');
-        a.href = URL.createObjectURL(new Blob([txt], { type:'text/plain' }));
+        a.href = URL.createObjectURL(new Blob([REGION.text(txt)], { type:'text/plain' }));
         a.download = def.name.replace(/\s+/g, '-') + '-v' + v.v + (signed ? '-signed' : '') + '.txt';
       }
       document.body.appendChild(a); a.click(); a.remove();
@@ -6778,7 +6710,7 @@
         'Signed:           ' + (l.pa && l.pa.method === 'manual' ? 'Manually — ' + l.pa.file : 'Zoho Sign')
       ].filter(Boolean).join('\n');
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([lines], { type:'text/plain' }));
+      a.href = URL.createObjectURL(new Blob([REGION.text(lines)], { type:'text/plain' }));
       a.download = 'Purchase-Agreement-' + l.id + '.txt';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       showToast('Signed purchase agreement downloaded');
@@ -7018,7 +6950,7 @@
       document.querySelector('.cp-sub').textContent = 'Capture a new EXEED enquiry';
       document.getElementById('cpSubmit').textContent = 'Create lead';
       ['clFirst','clLast','clEmail','clDesc'].forEach(function(id){ document.getElementById(id).value = ''; });
-      document.getElementById('clMobile').value = '+971 ';
+      document.getElementById('clMobile').value = '+' + REGION.cfg.dial + ' ';
       ['clLang','clPrefChannel','clSource','clBrand','clModel','clShowroom','clSalesExec','clLeadType','clStage','clTemp','clCallStatus'].forEach(function(id){ var e=document.getElementById(id); if(e) e.selectedIndex=0; });
       document.getElementById('clError').style.display = 'none';
       var b2c = document.querySelector('input[name=clBiz][value=B2C]'); if (b2c) b2c.checked = true;
@@ -7062,8 +6994,8 @@
     function uaePassPrefill() {
       document.getElementById('clFirst').value = 'Ahmed';
       document.getElementById('clLast').value = 'Al Mansoori';
-      document.getElementById('clMobile').value = '+971 50 555 0192';
-      document.getElementById('clEmail').value = 'ahmed.almansoori@email.ae';
+      document.getElementById('clMobile').value = REGION.text('+971 50 555 0192');
+      document.getElementById('clEmail').value = REGION.text('ahmed.almansoori@email.ae');
       setSelect('clLang', 'Arabic'); setSelect('clStage', 'Visit');
       var btn = document.getElementById('clUaePass');
       if (btn) { btn.classList.add('verified'); btn.innerHTML = '<span class="cp-uaepass-badge"><img src="assets/uae-pass.svg" alt=""></span>Verified &middot; details prefilled'; }
@@ -7076,8 +7008,8 @@
       var parts = (l.name || '').split(' ');
       document.getElementById('clFirst').value = parts.shift() || '';
       document.getElementById('clLast').value = parts.join(' ');
-      document.getElementById('clMobile').value = l.phone || '+971 ';
-      document.getElementById('clEmail').value = (l.email && l.email !== '—') ? l.email : '';
+      document.getElementById('clMobile').value = REGION.text(l.phone || '+971 ');
+      document.getElementById('clEmail').value = (l.email && l.email !== '—') ? REGION.text(l.email) : '';
       document.getElementById('clDesc').value = (l.activities && l.activities[0]) ? l.activities[0].text : 'Existing lead.';
       setSelect('clLang', l.lang); setSelect('clPrefChannel', l.preferred);
       setSelect('clSource', l.source);
@@ -9242,7 +9174,7 @@
     function scCopy(i){
       var el = document.getElementById('scDraft' + i); if (!el) return;
       var txt = (el.value !== undefined) ? el.value : el.textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(REGION.text(txt));
       scAct('Draft copied to clipboard');
     }
 
@@ -9309,7 +9241,7 @@
       toggleSalesCopilot(false);
       if (typeof openPanelFull === 'function') openPanelFull(idx);
       leadTab = 'testdrive';
-      tdSched = { model: SC_BK_VEH, date: TD_TODAY, time: TD_NOW };
+      tdSched = tdSchedNow(SC_BK_VEH);
       tdShowToday();
       tdEditIdx = -1; tdBookView = 'wizard';
       renderDetail(window.selectedIdx, currentStep);
@@ -9320,7 +9252,7 @@
       scAct('Test drive booking opened for ' + (window.leads[idx] || {}).name);
     }
     function scBkReset(){
-      tdSched = { model: SC_BK_VEH, date: TD_TODAY, time: null };
+      tdSched = tdNewSched(SC_BK_VEH, TD_TODAY, null);
       tdShowToday();
     }
     function scBookClose(){
@@ -9345,14 +9277,14 @@
       if (!tdSched.date) return 'Pick a date to see open slots';
       var total = 0, free = 0;
       for (var hh = 8, i = 0; hh <= 19; hh++){
-        for (var k = 0; k < 2; k++, i++){ total++; if ((i * 3) % 7 !== 0) free++; }
+        for (var k = 0; k < 2; k++, i++){ total++; if (!tdSlotTaken(i)) free++; }
       }
       return free + ' of ' + total + ' slots open on ' + tdFmtDate(tdSched.date) +
         (tdSched.date === TD_TODAY ? ' (today)' : '');
     }
     function scBkNav(d){ tdCalM += d; if (tdCalM < 0){ tdCalM = 11; tdCalY--; } if (tdCalM > 11){ tdCalM = 0; tdCalY++; } scBookRender(); }
-    function scBkDay(iso){ tdSched.date = iso; scBookRender(); }
-    function scBkSlot(t){ tdSched.time = t; scBookStep(2); }
+    function scBkDay(iso){ tdPickDay(iso); scBookRender(); }
+    function scBkSlot(t){ var last = tdPick === 'end'; tdPickSlot(t); scBookStep(last ? 2 : 1); }
     function scBkPickLead(i){ SC_BK_LEAD = i; scBookGoto(i); }
     function scBkSearch(el){ SC_BK_Q = el.value; scBookRender(); var q = document.getElementById('scBkQ'); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
 
@@ -9403,6 +9335,7 @@
               '<div class="sc-bk-dthead"><label class="cp-label" style="margin:0">Preferred date &amp; time</label>' +
                 '<button class="sc-bk-today' + (tdSched.date === TD_TODAY ? ' on' : '') + '" onclick="scBkDay(\'' + TD_TODAY + '\')">Today</button></div>' +
               '<div class="sc-bk-avail">' + scBkAvail() + '</div>' +
+              schedRangeHtml('scBookRender') +
               '<div class="sw-dt"><div class="sw-cal">' + schedCalendarHtml('scBkNav','scBkDay') + '</div>' +
               '<div class="sw-slots">' + schedSlotsHtml('scBkSlot') + '</div></div>' +
             '</div>' +
@@ -9415,8 +9348,8 @@
         '<div class="sc-bk-sum">' +
           '<div class="sc-bk-row"><span>Vehicle</span><b>' + scEsc(tdSched.model || SC_BK_VEH) + '</b></div>' +
           '<div class="sc-bk-row"><span>Customer</span><b>' + scEsc(l.name) + ' &middot; ' + scEsc(l.id) + '</b></div>' +
-          '<div class="sc-bk-row"><span>Date</span><b>' + tdFmtDate(tdSched.date) + '</b></div>' +
-          '<div class="sc-bk-row"><span>Time</span><b>' + scEsc(tdSched.time) + ' &ndash; ' + tdEndTime(tdSched.time) + '</b></div>' +
+          '<div class="sc-bk-row"><span>Start date &amp; time</span><b>' + tdFmtDate(tdSched.date) + ' ' + scEsc(tdSched.time) + '</b></div>' +
+          '<div class="sc-bk-row"><span>End date &amp; time</span><b>' + tdFmtDate(tdSched.endDate) + ' ' + scEsc(tdSched.endTime) + '</b></div>' +
           '<div class="sc-bk-row"><span>Location</span><b>' + scEsc(l.showroom) + '</b></div>' +
         '</div>' +
         '<div class="sc-note" style="margin-top:14px"><span class="material-symbols-outlined">info</span><span>' +
@@ -9426,17 +9359,17 @@
         '<button class="cp-btn primary" onclick="scBookConfirm()">Confirm booking</button>';
     }
     function scBookConfirm(){
-      var l = scBkLead(); if (!l || !tdSched.date || !tdSched.time) return;
-      var booking = { model: tdSched.model || SC_BK_VEH, date: tdSched.date, time: tdSched.time, location: l.showroom, status: 'Booked' };
+      var l = scBkLead(); if (!l || !tdSchedOk()) return;
+      var booking = { model: tdSched.model || SC_BK_VEH, date: tdSched.date, time: tdSched.time, endDate: tdSched.endDate, endTime: tdSched.endTime, location: l.showroom, status: 'Booked' };
       tdBookings.push(booking);
       l.activities = l.activities || [];
-      l.activities.unshift({ type:'visit', text:'Test drive booked via Co-Pilot — ' + tdFmtDate(booking.date) + ' ' + booking.time, time:'2026-07-08 12:00' });
+      l.activities.unshift({ type:'visit', text:'Test drive booked via Co-Pilot — ' + tdWhen(booking), time:'2026-07-08 12:00' });
       scBookClose();
       if (window.selectedIdx === SC_BK_LEAD && typeof schedRerender === 'function') schedRerender();
-      scAct('Test drive booked for ' + l.name + ' — ' + tdFmtDate(booking.date) + ' at ' + booking.time);
+      scAct('Test drive booked for ' + l.name + ' — ' + tdWhen(booking));
     }
   </script>
-  <script src="global-search.js?v=1" defer></script>
+  <script src="global-search.js?v=2" defer></script>
   <script src="copilot-widget.js?v=14" defer></script>
 <script>
 /* Custom dropdown for the Compete pickers (.sc-pick). Options shaped "Model · Year" are grouped under

@@ -7,9 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-<link href="rtl.css?v=17" rel="stylesheet">
-<script src="i18n-ar.js?v=64"></script>
-<script src="i18n.js?v=16"></script>
+<link href="rtl.css?v=18" rel="stylesheet">
+<script src="region.js?v=2"></script>
+<script src="i18n-ar.js?v=68"></script>
+<script src="i18n.js?v=17"></script>
 <style>
   :root{
     --ink:#14171c; --ink2:#5b626c; --muted:#9aa1ac; --line:#e7eaee; --bg:#f4f6f8;
@@ -419,7 +420,7 @@
       </div>
       <div class="fin">
         <div class="fin-field"><span class="k">List price</span><span class="fin-v" id="finList">AED 0</span></div>
-        <div class="fin-field"><span class="k">Trade-in amount</span><span class="fin-v" id="finTrade">AED 0</span></div>
+        <div class="fin-field" data-only-region="uae"><span class="k">Trade-in amount</span><span class="fin-v" id="finTrade">AED 0</span></div>
         <div class="fin-field"><span class="k">Is trade-in accepted</span><span class="yn">
           <button type="button" class="yn-btn" data-yn="yes" onclick="setTradeAccepted(true)">Yes</button>
           <button type="button" class="yn-btn" data-yn="no" onclick="setTradeAccepted(false)">No</button>

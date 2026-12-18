@@ -47,6 +47,8 @@
     }
     return out;
   }
+  // Region wording (region.js) is applied last, on the English or Arabic result.
+  function region(s) { return window.REGION ? REGION.text(s) : s; }
   function norm(s) { return s.replace(/[\s\u00a0]+/g, ' ').trim(); }
 
   function lookup(key) {
@@ -109,18 +111,20 @@
     var ours = n.__ar != null && n.data === n.__ar;
     var src = ours ? n.__en : n.data;
     if (!ours) n.__en = n.__ar = null;
-    if (lang !== 'ar') { if (ours) { n.__ar = null; n.data = src; n.__en = null; } return; }
-    if (ours) return;
-    var t = ctxTr(norm(src), p), out;
-    if (t == null) t = tr(src);
-    if (t != null) {
-      var m = src.match(/^(\s*)[\s\S]*?(\s*)$/);
-      out = m[1] + t + m[2];
-    } else out = src;
-    if (post) out = post(out);
-    out = isolate(out);
-    if (out === src) return;
-    n.__en = src; n.__ar = out; n.data = out;
+    if (ours && n.__lang === lang) return;
+    var out = src;
+    if (lang === 'ar') {
+      var t = ctxTr(norm(src), p);
+      if (t == null) t = tr(src);
+      if (t != null) {
+        var m = src.match(/^(\s*)[\s\S]*?(\s*)$/);
+        out = m[1] + t + m[2];
+      }
+      if (post) out = post(out);
+      out = isolate(region(out));
+    } else out = region(src);
+    if (out === src) { if (ours) { n.__ar = n.__en = null; n.data = src; } return; }
+    n.__en = src; n.__ar = out; n.__lang = lang; n.data = out;
     if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', norm(src));
   }
   // Scoped wording: [selector, 'exact text' | /pattern/, arabic]. Like tr(), it also matches through
@@ -158,17 +162,24 @@
     var t = ctxTr(norm(src), el) || tr(src);
     if (t != null && t !== src) { el.__en_value = src; el.__ar_value = t; el.setAttribute('value', t); if (el.value === src) el.value = t; }
   }
+  // Pre-filled text inputs (phone, city, currency…) start with the region's value.
+  function doRegionValue(el) {
+    if (el.tagName !== 'INPUT' || !/^(text|tel|email|search)$/.test(el.type) || document.activeElement === el) return;
+    var v = el.getAttribute('value'), r = v && region(v);
+    if (v && r !== v) { if (el.value === v) el.value = r; el.setAttribute('value', r); }
+  }
   function doAttrs(el) {
+    doRegionValue(el);
     doValue(el);
     if (el.closest('[data-i18n-skip]')) return;
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i]; if (!el.hasAttribute(a)) continue;
       var en = '__en_' + a, ar = '__ar_' + a, cur = el.getAttribute(a);
       var ours = el[ar] != null && el[ar] === cur, src = ours ? el[en] : cur;
-      if (lang !== 'ar') { if (ours) { el[ar] = null; el.setAttribute(a, src); } continue; }
-      if (ours) continue;
-      var t = tr(src);
-      if (t != null) { el[en] = src; el[ar] = t; el.setAttribute(a, t); }
+      var t = lang === 'ar' ? tr(src) : null;
+      t = region(t == null ? src : t);
+      if (t !== src) { if (t !== cur) { el[en] = src; el[ar] = t; el.setAttribute(a, t); } }
+      else if (ours) { el[ar] = null; el.setAttribute(a, src); }
     }
     if (el.tagName === 'INPUT') ltrInput(el);
   }
@@ -216,7 +227,7 @@
 
   function applyRoot() {
     var html = document.documentElement;
-    html.setAttribute('lang', lang === 'ar' ? 'ar-AE' : 'en');
+    html.setAttribute('lang', lang === 'ar' ? (window.REGION ? REGION.cfg.locale : 'ar-AE') : 'en');
     html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     var sw = document.querySelectorAll('.lang-switch button');
     for (var i = 0; i < sw.length; i++) sw[i].setAttribute('aria-pressed', sw[i].getAttribute('data-lang') === lang ? 'true' : 'false');
@@ -256,7 +267,7 @@
 
   window.I18N = {
     get lang() { return lang; }, set: set, text: text,
-    t: function (s) { if (lang !== 'ar') return s; load(); var r = tr(s); return r == null ? s : r; }
+    t: function (s) { if (lang !== 'ar') return region(s); load(); var r = tr(s); return region(r == null ? s : r); }
   };
 
   applyRoot();
