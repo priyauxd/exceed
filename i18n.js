@@ -265,7 +265,16 @@
     applyRoot();
   }
 
+  // Re-applies wording to everything on the page (the currency of the open lead changed).
+  function refresh() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) n.__lang = null;
+    busy = true;
+    try { walk(document.body); } finally { mo.takeRecords(); busy = false; }
+  }
+
   window.I18N = {
+    refresh: refresh,
     get lang() { return lang; }, set: set, text: text,
     t: function (s) { if (lang !== 'ar') return region(s); load(); var r = tr(s); return region(r == null ? s : r); }
   };

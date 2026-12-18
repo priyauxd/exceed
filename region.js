@@ -12,10 +12,15 @@
  * A link can carry it: ?region=ksa / ?region=uae. Load this file before i18n.js. */
 (function () {
   var KEY = 'exeed-region';
+  // UAE only for now: the switch is not shown, and saved choices and ?region= links are ignored.
+  // Set SWITCH to true to bring back the UAE | KSA switch and the KSA wording below.
+  var SWITCH = false;
   var id = 'uae';
-  try { id = localStorage.getItem(KEY) === 'ksa' ? 'ksa' : 'uae'; } catch (e) {}
-  var qs = /[?&]region=(uae|ksa)\b/.exec(location.search);
-  if (qs) { id = qs[1]; try { localStorage.setItem(KEY, id); } catch (e) {} }
+  if (SWITCH) {
+    try { id = localStorage.getItem(KEY) === 'ksa' ? 'ksa' : 'uae'; } catch (e) {}
+    var qs = /[?&]region=(uae|ksa)\b/.exec(location.search);
+    if (qs) { id = qs[1]; try { localStorage.setItem(KEY, id); } catch (e) {} }
+  }
 
   var CFG = {
     uae: {
@@ -75,9 +80,28 @@
   ];
 
   function run(s, rules) { for (var i = 0; i < rules.length; i++) s = s.replace(rules[i][0], rules[i][1]); return s; }
+  // Currency of the open record. A lead of a KSA company shows SAR while everything else stays as it is.
+  var cur = /[?&]cur=SAR\b/.test(location.search) ? 'SAR' : 'AED', SYM = null;
+  var CUR = [[/UAE Dirham/g, 'Saudi Riyal'], [/\bAED\b/g, 'SAR'], [/\bdirham/g, 'riyal'], [/\bDirham/g, 'Riyal'],
+    [/د\.إ(?![\u0621-\u064a])/g, 'ر.س'], [/درهم إماراتي/g, 'ريال سعودي'], [/درهم/g, 'ريال']];
+  function symbol() {   // no drawn riyal sign in the project yet, so the dirham symbol becomes "SAR"
+    var sym = document.getElementById('dhSym'); if (!sym) return;
+    if (SYM == null) SYM = sym.innerHTML;
+    var sar = cur === 'SAR' || id === 'ksa';
+    document.documentElement.setAttribute('data-currency', sar ? 'SAR' : 'AED');
+    sym.style.overflow = sar ? 'visible' : '';   // inline, so <use> copies keep it
+    sym.innerHTML = sar ? '<text x="500" y="790" text-anchor="middle" font-size="1000" font-weight="inherit" fill="currentColor">SAR</text>' : SYM;
+  }
+  function setCurrency(c) {
+    if (c === cur) return;
+    cur = c; symbol();
+    if (window.I18N && I18N.refresh) I18N.refresh();
+  }
+
   // UAE text → text for the current region.
   function text(s) {
-    if (id === 'uae' || s == null) return s;
+    if (s == null) return s;
+    if (id === 'uae') return cur === 'SAR' ? run(String(s), CUR) : s;
     s = String(s);
     if (/[\u0600-\u06ff]/.test(s)) s = run(s, RULES_AR);
     return run(s, RULES);
@@ -100,7 +124,7 @@
     location.replace(u.href);
   }
   function inject() {
-    if (document.querySelector('.region-switch')) return;
+    if (!SWITCH || document.querySelector('.region-switch')) return;
     var host = document.querySelector('.topbar .actions') || document.querySelector('.topbar-right') || document.querySelector('.topbar') || document.querySelector('.page-header');
     if (!host) return;
     var box = document.createElement('div');
@@ -111,18 +135,14 @@
     }).join('');
     box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.getAttribute('data-region-id')); });
     host.insertBefore(box, host.firstChild);
-    // Dirham symbol: no drawn riyal sign in the project yet, so KSA prices show "SAR".
-    var sym = document.getElementById('dhSym');
-    if (sym && id === 'ksa') sym.style.overflow = 'visible';   // inline, so <use> copies keep it
-    if (sym && id === 'ksa') sym.innerHTML = '<text x="500" y="790" text-anchor="middle" font-size="1000" font-weight="inherit" fill="currentColor">SAR</text>';
   }
 
   document.documentElement.setAttribute('data-region', id);
-  window.REGION = { id: id, cfg: CFG[id], is: function (r) { return r === id; }, text: text, base: base, set: set };
+  window.REGION = { id: id, cfg: CFG[id], is: function (r) { return r === id; }, text: text, base: base, set: set, setCurrency: setCurrency };
   // Registered before i18n.js's own handler, which then puts the language switch in front of this one.
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inject); else inject();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { inject(); symbol(); }); else { inject(); symbol(); }
   window.addEventListener('pageshow', function (e) {
     var saved = id; try { saved = localStorage.getItem(KEY) || id; } catch (x) {}
-    if (e.persisted && saved !== id) set(saved);
+    if (SWITCH && e.persisted && saved !== id) set(saved);
   });
 })();

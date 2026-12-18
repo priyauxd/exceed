@@ -20,7 +20,7 @@
 /* Content for one region only (see region.js) */
 :root[data-region="uae"] [data-only-region="ksa"], :root[data-region="ksa"] [data-only-region="uae"] { display: none !important; }
 :root[data-region="ksa"] img[src*="uae-pass"] { content: url("assets/id-verify.svg"); }
-:root[data-region="ksa"] svg.dh { width: 2em; overflow: visible; }
+:root[data-currency="SAR"] svg.dh { width: 2em; overflow: visible; }
 @media (max-width: 640px) { .topbar .region-switch button { padding: 4px 5px; } .topbar .lang-switch button { padding: 4px 3px; } }
 .page-header { position: relative; }
 .page-header > .lang-switch { position: absolute; top: 0; inset-inline-end: 0; color: var(--colorNeutralForeground2, #424242); }

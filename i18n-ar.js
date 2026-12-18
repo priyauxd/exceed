@@ -912,6 +912,20 @@
     'Record': 'تسجيل',
     'Conversation summary…': 'ملخص المحادثة…',
     'Date & time': 'التاريخ والوقت',
+    /* Organization: company and showroom */
+    'Company': 'الشركة',
+    'Search company': 'ابحث عن شركة',
+    'Search showroom': 'ابحث عن صالة عرض',
+    'Select a company first': 'اختر الشركة أولاً',
+    'Company updated': 'تم تحديث الشركة',
+    'Showroom updated': 'تم تحديث صالة العرض',
+    'Saudi Arabia': 'المملكة العربية السعودية',
+    'Scheduled start date & time': 'تاريخ ووقت البدء المحدد',
+    'Scheduled end date & time': 'تاريخ ووقت الانتهاء المحدد',
+    '30-min slot': 'موعد لمدة 30 دقيقة',
+    'Start & end date': 'تاريخ البدء والانتهاء',
+    'Booking type': 'نوع الحجز',
+    'End date and time must be after the start.': 'يجب أن يكون تاريخ ووقت الانتهاء بعد البدء.',
     'Start date & time': 'تاريخ ووقت البدء',
     'End date & time': 'تاريخ ووقت الانتهاء',
     'Select a time': 'اختر وقتًا',
@@ -2623,6 +2637,10 @@
   function or(tr, s) { var t = tr(s); return t == null ? s : t; }
 
   // Counts are written "label: N" or with a unit noun, which avoids Arabic number–noun agreement.
+  // Showroom places and KSA cities (companies.js).
+  var PLACES = { 'Deira': 'ديرة', 'Al Quoz': 'القوز', 'Mussafah': 'مصفح', 'Al Awir': 'العوير', 'Industrial Area': 'المنطقة الصناعية', 'Corniche': 'الكورنيش', 'Al Wahda': 'الوحدة',
+    'Sheikh Zayed Road': 'شارع الشيخ زايد', 'Olaya': 'العليا', 'Tahlia Street': 'شارع التحلية', 'King Fahd Road': 'طريق الملك فهد', 'Madinah Road': 'طريق المدينة', 'Khurais Road': 'طريق خريص',
+    'Prince Sultan Road': 'طريق الأمير سلطان', 'Riyadh': 'الرياض', 'Jeddah': 'جدة', 'Dammam': 'الدمام', 'Al Khobar': 'الخبر' };
   var P = [
     // Preprod AR review, Sales Journey (18 Dec 2026)
     [/^The system found (\d+) matching lead\(s\) with identical mobile number, email, or Emirates ID\. Click on any row to open the lead in a new tab\.$/, 'عثر النظام على $1 سجلاً لعملاء محتملين تتطابق في رقم الهاتف المتحرك أو البريد الإلكتروني أو رقم الهوية الإماراتية. انقر على أي صف لفتح السجل في علامة تبويب جديدة.'],
@@ -2647,6 +2665,9 @@
     [/^(\d+) campaign items? removed · (.+)$/, function (m, n, list, tr) { return 'عناصر الحملة المحذوفة: ' + n + ' · ' + list.split(', ').map(function (g) { return or(tr, g); }).join('، '); }],
     [/^No products match “(.*)”$/, 'لا توجد منتجات تطابق “$1”'],
     [/^(.+) · (.+) proposal sent to the CRM\.$/, function (m, a, b, tr) { return 'أُرسل العرض المبدئي (' + or(tr, a) + ' · ' + or(tr, b) + ') إلى CRM.'; }],
+    [/^(.+) (Showroom|Service Centre|Parts Centre|Testing Centre) — (.+)$/, function (m, place, kind, city, tr) {
+      if (!PLACES[place]) return m;
+      return { Showroom: 'صالة عرض ', 'Service Centre': 'مركز خدمة ', 'Parts Centre': 'مركز قطع غيار ', 'Testing Centre': 'مركز فحص ' }[kind] + PLACES[place] + ' — ' + (PLACES[city] || or(tr, city)); }],
     [/^(\d+) proposals? · (\d+) quotations?$/, 'مبدئية: $1 · معتمدة: $2'],
     [/^Quotation generated for (.+) — sent to manager to sign$/, function (m, x, tr) { return 'تم إنشاء عرض الأسعار باسم ' + or(tr, x) + ' — أُرسل إلى المدير للتوقيع'; }],
     [/^(Quotation|Proposal) (\S+) downloaded$/, function (m, k, id) { return (k === 'Quotation' ? 'تم تحميل عرض الأسعار ' : 'تم تحميل العرض ') + id; }],
