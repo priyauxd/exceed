@@ -2636,6 +2636,7 @@
     'Note: MISC items will be automatically detected and submitted for approval': 'ملاحظة: سيتولى النظام تحديد المتفرقات تلقائياً وإرسالها للاعتماد.',
     'Enter comment (optional)': 'أدخل ملاحظة (اختياري)',
     'Mark as complete': 'تحديد كمكتمل',
+    'Mark complete': 'تحديد كمكتملة',
     'Clone this lead?': 'هل تريد نسخ هذا العميل المحتمل؟',
     'Copied or linked': 'سيتم نسخه أو ربطه',
     'Customer details and lead fields': 'بيانات العميل وحقول العميل المحتمل',

@@ -14,7 +14,7 @@
   <script src="region.js?v=4"></script>
   <script src="companies.js?v=1"></script>
 <script src="trade-in-cars.js?v=1"></script>
-  <script src="i18n-ar.js?v=75"></script>
+  <script src="i18n-ar.js?v=76"></script>
   <script src="i18n.js?v=18"></script>
   <script src="duplicates.js?v=9"></script>
   <script src="clone-lead.js?v=1"></script>
@@ -2463,10 +2463,9 @@
 
     var selectedIdx = -1, isExpanded = false, currentStep = 0, leadTab = 'overview';
     var tdMode = 'start';
-    var tdChecks = { checkin:true, license:true, waiver:false, vehicle:true, route:true, briefing:false };
+    var tdChecks = { checkin:true, license:true, vehicle:true, route:true, briefing:false };
     function setTdMode(m){ tdMode = m; renderDetail(selectedIdx, currentStep); }
     function toggleTdCheck(k){ tdChecks[k] = !tdChecks[k]; renderDetail(selectedIdx, currentStep); }
-    function signWaiver(e){ if(e) e.stopPropagation(); tdChecks.waiver = true; renderDetail(selectedIdx, currentStep); showToast('Waiver signed'); }
     function tdStart(){ showToast('Test drive started — timer running'); }
     function tdDecline(){ showToast('Logged — follow-up scheduled'); }
 
@@ -2606,9 +2605,7 @@
       openConfirm('Complete test drive', html, 'Complete drive', function(){
         var start = kmValue('tdMileageStart'), km = kmValue('tdMileage');
         tdBookings[i].status = 'Complete'; tdBookings[i].mileageStart = start; tdBookings[i].mileage = km;
-        var covered = (start && km && km > start) ? (km - start) : 0;
-        showToast('Test drive completed' + (km ? ' — ' + km.toLocaleString('en-US') + ' km' : '') +
-          (covered ? ' · ' + covered.toLocaleString('en-US') + ' km driven' : ''));
+        showToast('Test drive completed');
         schedRerender();
       }, 'Cancel', 'check_circle', true);
     }
@@ -2727,7 +2724,7 @@
         // Two statuses only: a booked drive can be completed directly, a completed one has nothing left to do.
         var actions = status === 'Complete' ? '<span class="td-noact">—</span>' :
           '<button class="td-resched" onclick="reschedule('+i+')"><span class="material-symbols-outlined">edit</span>Reschedule</button>' +
-          '<button class="td-resched" onclick="completeTestDrive('+i+')"><span class="material-symbols-outlined">check_circle</span>Complete</button>' +
+          '<button class="td-resched" onclick="completeTestDrive('+i+')"><span class="material-symbols-outlined">check_circle</span>Mark complete</button>' +
           '<button class="td-resched danger" onclick="cancelBooking('+i+')"><span class="material-symbols-outlined">close</span>Cancel</button>';
         var line = function(ic, t, c){ return '<span'+(c?' class="'+c+'"':'')+'><span class="material-symbols-outlined">'+ic+'</span>'+t+'</span>'; };
         var when = b.endDate === b.date
@@ -5162,7 +5159,7 @@
           {label:'End Km', val: done ? '12,498' : ''}
         ]},
         { title:'Status & sign-off', fields:[
-          {label:'Status', type:'select', val: done ? 'Completed' : 'Scheduled', opts:['Scheduled','In progress','Completed','Cancelled','No show']},
+          {label:'Status', type:'select', val: done ? 'Completed' : 'Scheduled', opts:['Scheduled','Completed','Cancelled','No show']},
           {label:'Status reason', type:'select', val: done ? 'Positive — proceed to proposal' : '—', opts:['—','Positive — proceed to proposal','Needs follow-up','Not interested']},
           {label:'Terms & Conditions', type:'check', val: done, note:'Accepted by customer'},
           {label:'Customer signature', type:'sign', val: done},
@@ -5185,7 +5182,6 @@
         var items = [
           {k:'checkin', t:'Customer checked in'},
           {k:'license', t:'License / EID confirmed'},
-          {k:'waiver', t:'Waiver signed', sub:'Waiver required before drive can start.', action:'Sign waiver'},
           {k:'vehicle', t:'Vehicle ready'},
           {k:'route', t:'Route selected', sub:'Family comfort'},
           {k:'briefing', t:'Briefing completed'}
@@ -5197,11 +5193,10 @@
           '<div class="dp-tdc-meter"><div class="dp-tdc-meter-bar"><div class="dp-tdc-meter-fill'+(allReady?' full':'')+'" style="width:'+pct+'%"></div></div><span class="dp-tdc-meter-label">'+done+' of '+total+' ready</span></div>' +
           '<div class="dp-tdc-checks">';
         items.forEach(function(i){
-          var on = !!tdChecks[i.k], pending = !on && i.k==='waiver';
-          h += '<div class="tdc-item'+(on?' done':'')+(pending?' warn':'')+'" onclick="toggleTdCheck(\''+i.k+'\')">' +
+          var on = !!tdChecks[i.k];
+          h += '<div class="tdc-item'+(on?' done':'')+'" onclick="toggleTdCheck(\''+i.k+'\')">' +
             '<span class="material-symbols-outlined tdc-check">'+(on?'check_circle':'radio_button_unchecked')+'</span>' +
             '<div class="tdc-item-body"><div class="tdc-item-title">'+i.t+'</div>'+(i.sub && !on ? '<div class="tdc-item-sub">'+i.sub+'</div>':'')+'</div>' +
-            (pending ? '<button class="tdc-item-action" onclick="signWaiver(event)">'+i.action+'</button>' : '') +
           '</div>';
         });
         h += '</div>' +
