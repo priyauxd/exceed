@@ -12,7 +12,7 @@
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=70"></script>
+  <script src="i18n-ar.js?v=74"></script>
   <script src="i18n.js?v=18"></script>
   <style>
     :root {
@@ -957,10 +957,12 @@
         <div class="kpi-section">
           <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Volumetrics</span><span class="kpi-sec-sub">&middot; Operational counts</span></div>
           <div class="kpi-grid g7 kpi-group">
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('hosOpenCC')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('hosOpenCC');}"><div class="mc-lbl">Open CC Leads</div><div class="mc-val">21</div><div class="mc-sub">Status open &middot; UAE</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('hosRevenueMtd')"><div class="mc-lbl">Revenue MTD</div><div class="mc-val txt-green">AED 9.45M</div><div class="mc-sub">Network — mock</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('hosGrossProfitMtd')"><div class="mc-lbl">Gross Profit MTD</div><div class="mc-val txt-green">AED 1.32M</div><div class="mc-sub">GP margin 14%</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('hosGrossProfitPct')"><div class="mc-lbl">Gross Profit %</div><div class="mc-val txt-green">14.0%</div><div class="mc-sub">Target 15%</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vWalks')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vWalks');}"><div class="mc-lbl">Walks</div><div class="mc-val">176</div><div class="mc-sub">Visits + Walk-ins</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vTestDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vTestDrives');}"><div class="mc-lbl">Test Drives</div><div class="mc-val">102</div><div class="mc-sub">Completed</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vBookings')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vBookings');}"><div class="mc-lbl">Bookings</div><div class="mc-val">39</div><div class="mc-sub">Quotes with VIN</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vSalesOrders')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vSalesOrders');}"><div class="mc-lbl">Sales Orders</div><div class="mc-val">34</div><div class="mc-sub">Confirmed orders</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('vInvoices')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('vInvoices');}"><div class="mc-lbl">Invoices</div><div class="mc-val">30</div><div class="mc-sub">Invoiced</div></div>
@@ -2677,6 +2679,8 @@
     var VOL = {
       vWalks: { cx:true, noTarget:true, kind:'Volume Metric', title:'Walks', sub:'Visits + Walk-ins', value:'176', period:'This Month', higherIsBetter:true, yTrendMax:140, xMax:80, trend:[120,115,120,140,120,120,140],
         branches:[b('Abu Dhabi',61,77),b('Sharjah',61,51),b(SZR,50,91),b('Al Ain',18,89),b('Deira',11,30)] },
+      vTestDrives: { cx:true, noTarget:true, kind:'Volume Metric', title:'Test Drives', sub:'Completed', value:'102', period:'This Month', higherIsBetter:true, yTrendMax:120, xMax:40, trend:[88,92,90,97,95,99,102],
+        branches:[b('Abu Dhabi',30,42),b('Sharjah',26,35),b(SZR,25,48),b('Deira',12,22),b('Al Ain',9,18)] },
       vInvoices: { cx:true, noTarget:true, kind:'Volume Metric', title:'Invoices', value:'30', period:'This Month', higherIsBetter:true, yTrendMax:28, xMax:12, trend:[26,18,17,18,17,26,17],
         branches:[b('Abu Dhabi',11,96),b('Deira',9,38),b('Sharjah',8,21),b(SZR,5,48),b('Al Ain',1,30)] },
       vBookings: { cx:true, noTarget:true, kind:'Volume Metric', title:'Bookings', sub:'Quotes with VIN', value:'39', period:'This Month', higherIsBetter:true, yTrendMax:60, xMax:16, trend:[40,39,44,36,38,38,38],
@@ -2736,6 +2740,32 @@
         branches:[bt(SZR,64.7,4.7,30),bt('Sharjah',64.6,4.6,70),bt('Deira',61.9,1.9,45),bt('Al Ain',60.4,0.4,37),bt('Abu Dhabi',59.1,-0.9,30)] },
       cxOpenLeads: { cx:true, noPct:true, noRank:true, valueRed:true, kind:'Aging List', title:'Open leads > 90 days', sub:'Aged open leads with no meaningful action in 90+ days.', value:'7', target:0, period:'This Month', higherIsBetter:false, yTrendMax:8, xMax:4, trend:[3,4,5,5,5,3,5],
         branches:[bt(SZR,0,0,3),bt('Deira',0,0,-14),bt('Abu Dhabi',0,0,-24),bt('Sharjah',0,0,-8),bt('Al Ain',0,0,-49)] },
+      // Same call-centre leads as the CCM dashboard.
+      hosOpenCC: { list:true, title:'Open CC Leads', sub:'Status open · UAE', action:'Open', records:21,
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'act',l:'Next Action'}],
+        rows:[
+        {cust:'Zayed Al Nuaimi',id:'L-2026-06015',temp:'Hot',owner:'Unassigned',source:'Call Center Inbound',stage:'New',sla:'5 min overdue',slaC:'red',act:'Assign to agent — SLA breached'},
+        {cust:'Farida Zohra',id:'L-2026-06007',temp:'Warm',owner:'Aisha Hussein',source:'Campaign Callback',stage:'Contact',sla:'40 min overdue',slaC:'red',act:'Escalate — 40 min overdue'},
+        {cust:'Ali Kassem',id:'L-2026-06001',temp:'Warm',owner:'Rahul Krishnan',source:'Call Center Inbound',stage:'Contact',sla:'12 min overdue',slaC:'red',act:'Start call — SLA breached'},
+        {cust:'Meera Shah',id:'L-2026-06002',temp:'Hot',owner:'Nadia Al Suwaidi',source:'800 Number',stage:'Contact',sla:'8 min left',slaC:'amber',act:'Start call'},
+        {cust:'Hana Barakat',id:'L-2026-06016',temp:'Warm',owner:'Unassigned',source:'800 Number',stage:'New',sla:'4 min left',slaC:'amber',act:'Assign to agent — SLA due soon'},
+        {cust:'Layan Otaibi',id:'L-2026-06011',temp:'Hot',owner:'Ivan Petrov',source:'Campaign Callback',stage:'Contact',sla:'15 min left',act:'Start call'},
+        {cust:'Sam Fadi',id:'L-2026-06006',temp:'Hot',owner:'Nadia Al Suwaidi',source:'800 Number',stage:'Contact',sla:'25 min left',act:'Hand over to Sales'},
+        {cust:'Ranya Al Amir',id:'L-2026-06017',temp:'Warm',owner:'Unassigned',source:'Campaign Callback',stage:'New',sla:'22 min left',act:'Assign to agent'},
+        {cust:'Rerouted Web',id:'L-2026-06014',temp:'Warm',owner:'Priya Nair',source:'Website',stage:'Contact',sla:'30 min left',act:'Start call · CC qualification'},
+        {cust:'Sara Ali',id:'L-2026-06101',temp:'Warm',owner:'Nadia Al Suwaidi',source:'Call Center Inbound',stage:'Contact',sla:'30 min left',act:'Complete missing field'},
+        {cust:'Mira Khaled',id:'L-2026-06102',temp:'Warm',owner:'Nadia Al Suwaidi',source:'Manual CC Queue',stage:'Contact',sla:'30 min left',act:'Verify number'},
+        {cust:'Anil Krishnan',id:'L-2026-06103',temp:'Warm',owner:'Aisha Hussein',source:'Call Center Inbound',stage:'Contact',sla:'30 min left',act:'Re-qualify enquiry'},
+        {cust:'Rasha Nabhan',id:'L-2026-06104',temp:'Warm',owner:'Lina Osman',source:'Campaign Callback',stage:'Contact',sla:'30 min left',act:'Reassign to Arabic agent'},
+        {cust:'Iman Sabri',id:'L-2026-06009',temp:'Warm',owner:'Farhan Aslam',source:'Call Center Inbound',stage:'Contact',sla:'35 min left',act:'Hand over to Sales'},
+        {cust:'Dana Alwan',id:'L-2026-06013',temp:'Warm',owner:'Nadia Al Suwaidi',source:'Call Center Inbound',stage:'Contact',sla:'40 min left',act:'Hand over to Sales'},
+        {cust:'Rita Fernandez',id:'L-2026-06005',temp:'Cold',owner:'Mohammed Zaid',source:'Call Center Inbound',stage:'Contact',sla:'2h left',act:'Callback tomorrow'},
+        {cust:'Karim Mansour',id:'L-2026-06008',temp:'Warm',owner:'Priya Nair',source:'Website',stage:'Contact',sla:'45 min left',act:'Start call'},
+        {cust:'Noor Fahad',id:'L-2026-06010',temp:'Hot',owner:'Ivan Petrov',source:'800 Number',stage:'Contact',sla:'50 min left',act:'Start call'},
+        {cust:'Bassel Nasr',id:'L-2026-06012',temp:'Warm',owner:'Unassigned',source:'Manual CC Queue',stage:'New',sla:'1h left',act:'Assign to agent'},
+        {cust:'Dina Salah',id:'L-2026-06018',temp:'Warm',owner:'Mohammed Zaid',source:'Campaign Callback',stage:'Contact',sla:'1h 10m left',act:'Start call'},
+        {cust:'Omar Zaki',id:'L-2026-06019',temp:'Cold',owner:'Unassigned',source:'Website',stage:'New',sla:'1h 20m left',act:'Assign to agent'}
+        ] },
       pipeNew: { list:true, title:'New Leads — network leads', action:'Open', records:8,
         cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'act',l:'Next Action'}],
         rows:[

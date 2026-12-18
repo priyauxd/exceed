@@ -13,7 +13,7 @@
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
   <script src="companies.js?v=1"></script>
-  <script src="i18n-ar.js?v=70"></script>
+  <script src="i18n-ar.js?v=74"></script>
   <script src="i18n.js?v=18"></script>
   <script src="duplicates.js?v=9"></script>
   <script src="clone-lead.js?v=1"></script>
@@ -1196,6 +1196,10 @@
     .flow-lbl { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); margin-bottom:5px; }
     .flow-inp { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:13px; font-family:inherit; color:var(--ink); outline:none; }
     .flow-inp:focus { border-color:var(--blue); }
+    .flow-inp.bad { border-color:var(--red); }
+    .flow-err { display:flex; align-items:center; gap:5px; margin-top:8px; font-size:12px; color:var(--red); }
+    .flow-err .material-symbols-outlined { font-size:15px; }
+    .flow-err[hidden] { display:none; }
     .flow-chips { display:flex; gap:7px; }
     .flow-chip { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:8px 6px; border:1px solid var(--border); border-radius:8px; font-size:12.5px; font-weight:600; color:var(--ink-secondary); cursor:pointer; transition:.12s; }
     .flow-chip input { display:none; }
@@ -1225,6 +1229,7 @@
     .flow-lk-s { font-size:10.5px; color:var(--ink-muted); }
     .flow-lk-none { padding:10px; font-size:12px; color:var(--ink-muted); }
     .conf-span { grid-column:1 / -1; }
+    .conf-ctas > :last-child:nth-child(odd) { grid-column:1 / -1; }   /* odd count (KSA): last tile fills the row */
     .conf-ctas { gap:8px; grid-template-columns:repeat(2, minmax(0,1fr)); }
     .fmt-btn { position:relative; display:flex; align-items:center; min-height:38px; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
     .fmt-btn .fb-main { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:7px; align-self:stretch; padding:0 72px; border:none; background:none; border-radius:6px; font-family:inherit; font-size:12px; font-weight:600; color:var(--ink); cursor:pointer; }
@@ -2300,7 +2305,8 @@
     /* ── Organization: Company + Showroom, same two fields for every market (data in companies.js) ── */
     function orgByCode(code){ return COMPANIES.filter(function(c){ return c.code === code; })[0] || null; }
     function orgOf(l){ return (l && orgByCode(l.companyCode)) || orgByCode(COMPANY_DEFAULT); }
-    function curQ(){ return '&cur=' + orgOf(leads[selectedIdx]).currency; }   // pop-up windows follow the lead's currency
+    function curQ(){ var o = orgOf(leads[selectedIdx]); return '&cur=' + o.currency + '&co=' + o.code; }   // pop-up windows follow the lead's company
+    function isKsa(l){ return orgOf(l).currency === 'SAR'; }
     function orgLabel(c){ return c ? c.code + ' - ' + c.name : ''; }
     function orgSetCompany(l, code){
       l.companyCode = code;
@@ -5526,8 +5532,10 @@
     var PAY_SOURCE_LABEL = 'Payment type';
     var PAY_SOURCES = { ccavenue:'CC Avenue', cash:'Cash payment', card:'Card payment' };
     function payData(l){
-      if (l.payments) return l.payments;
-      l.payments = [
+      var cur = orgOf(l).currency;
+      if (l.payments && (!l._paySeed || l._paySeed === cur)) return l.payments;
+      l._paySeed = cur;   // sample rows follow the company until a real payment is added
+      l.payments = cur === 'SAR' ? [] : [   // KSA quotes start without payments, so the minimum deposit applies
         { amt:2000,  src:'ccavenue', st:'pending', resp:'', notified:'No',  paid:'',                 created:'05/11/2026 18:51' },
         { amt:5000,  src:'ccavenue', st:'paid',    resp:'Success', notified:'Yes', paid:'03/11/2026 14:22', created:'03/11/2026 14:05' },
         { amt:10000, src:'cash',     st:'paid',    resp:'', notified:'',    paid:'04/11/2026 11:30', created:'04/11/2026 11:30' },
@@ -5676,11 +5684,24 @@
                   : 'Advance payment not in cash — quotation waits for payment in FO');
     }
     function flowChipSel(el){ var box = el.closest('.flow-chips'); if (!box) return; box.querySelectorAll('.flow-chip').forEach(function(c){ c.classList.remove('on'); }); el.closest('.flow-chip').classList.add('on'); }
+    // KSA booking deposit: the first payment on a quote is at least KSA_MIN_DEPOSIT, for every brand.
+    // Any earlier payment, whatever its form (link, cash, card), lifts the rule.
+    var KSA_MIN_DEPOSIT = 3000, payMin = 0;
+    function payHasEarlier(l, p){ return payData(l).some(function(x){ return x.st === 'paid'; }) || !!(p && (p.received > 0 || p.advanceCash)); }
+    function payAmtCheck(){
+      var el = document.getElementById('payAmt'), err = document.getElementById('payAmtErr'); if (!el) return;
+      var v = parseFloat(el.value), low = payMin > 0 && !(v >= payMin);
+      err.hidden = !low; el.classList.toggle('bad', low); el.setAttribute('aria-invalid', String(low));
+      document.getElementById('confirmOkBtn').classList.toggle('locked', low || !(v > 0));
+    }
     // Send payment link — input amount + channel, then record it as received from the customer.
     function sendPaymentLinkFlow(){
+      var lead = leads[selectedIdx], ksa = isKsa(lead);
+      payMin = ksa && !payHasEarlier(lead, acceptedProp()) ? KSA_MIN_DEPOSIT : 0;
       var html = '<div style="text-align:start">' +
         '<label class="flow-lbl">Payment amount (AED)</label>' +
-        '<input id="payAmt" type="number" min="0" step="500" value="2000" class="flow-inp">' +
+        '<input id="payAmt" type="number" min="' + payMin + '" step="500" value="' + (ksa ? payMin || '' : 2000) + '" class="flow-inp"' + (ksa ? ' aria-describedby="payAmtErr" oninput="payAmtCheck()"' : '') + '>' +
+        '<div class="flow-err" id="payAmtErr" role="alert" hidden><span class="material-symbols-outlined">error</span><span>Minimum booking deposit is ' + propFmt(KSA_MIN_DEPOSIT) + ' SAR.</span></div>' +
         '<label class="flow-lbl" style="margin-top:12px">Send via</label>' +
         '<div class="flow-chips" id="payChan">' +
           ['Email','SMS','Both'].map(function(x,idx){ return '<label class="flow-chip'+(idx===0?' on':'')+'"><input type="radio" name="payChan" value="'+x+'"'+(idx===0?' checked':'')+' onchange="flowChipSel(this)"><span>'+x+'</span></label>'; }).join('') +
@@ -5691,10 +5712,12 @@
         var chanEl = document.querySelector('input[name=payChan]:checked');
         var chan = chanEl ? chanEl.value : 'Email';
         var p = acceptedProp(); if (p) p.received = (p.received || 0) + amt;
-        payData(leads[selectedIdx]).push({ amt:amt, src:'ccavenue', st:'pending', resp:'', notified:'No', paid:'', created:payNow() });
+        payData(lead).push({ amt:amt, src:'ccavenue', st:'pending', resp:'', notified:'No', paid:'', created:payNow() });
         renderDetail(selectedIdx, currentStep);
         showToast('Payment link (AED ' + propFmt(amt) + ') sent via ' + chan);
+        lead._paySeed = null;   // real payments now, keep them if the company changes
       }, 'Cancel', 'link', true);
+      if (ksa) payAmtCheck();
     }
     // Generate quotation — who the quotation is billed to follows the proposal's
     // financing option: cash bills the lead, financing / DP Assist bills the bank.
@@ -5781,6 +5804,7 @@
     function generateQuotationFlow(){
       var p = acceptedProp() || {};
       var pay = p.payType || 'cash';
+      if (pay === 'dpassist' && isKsa(leads[selectedIdx])) pay = 'financing';   // no DP Assist in KSA
       var financed = (pay === 'financing' || pay === 'dpassist');
       var l = leads[selectedIdx] || {};
       var signNote = '<div class="flow-note"><span class="material-symbols-outlined">draw</span> Requires manager signature before it is issued to the customer.</div>';
@@ -6085,7 +6109,8 @@
       renderDetail(selectedIdx, currentStep);
       showToast(esgLabel(k, stage) + ' v' + v + ' · paper-signed copy uploaded — pushed to F&O');
     }
-    function esgBtnsHtml(l){ return ESG_DOCS.map(function(d){ return esgBtn(l, d); }).join(''); }
+    // The Proposal button only offers Download, so KSA leads don't get it.
+    function esgBtnsHtml(l){ return ESG_DOCS.filter(function(d){ return !(d.k === 'prop' && isKsa(l)); }).map(function(d){ return esgBtn(l, d); }).join(''); }
     function esgToggle(k){ esgMenuOpen = esgMenuOpen === k ? null : k; renderDetail(selectedIdx, currentStep); }
     document.addEventListener('click', function(e){
       if (esgMenuOpen && !e.target.closest('.esg-b')) { esgMenuOpen = null; if (selectedIdx > -1) renderDetail(selectedIdx, currentStep); }
@@ -6887,6 +6912,7 @@
 
     function renderProposalCard(p, i, arr){
       var hasQuote = (arr || []).some(function(x){ return x.isQuote; });
+      var ksa = isKsa(leads[selectedIdx]);   // proposals can't be downloaded in KSA
       var down = Math.round(p.nsp * p.downPct / 100);
       var loan = p.nsp - down - (p.pdi || 0);
       var monthly = propEmi(loan + propAddTotal(p), 5);
@@ -6914,9 +6940,9 @@
           '<div class="qc-price">'+SC_DH+propFmt(p.nsp)+'</div>' +
           '<div class="qc-meta"><span class="qc-vin">VIN &middot; '+chassis+'</span></div>' +
           (chips ? '<div class="qc-chips">'+chips+'</div>' : '') +
-          '<div class="qc-share">' +
+          '<div class="qc-share"' + (ksa ? ' style="grid-template-columns:1fr 1fr"' : '') + '>' +
             '<button class="qc-sbtn" onclick="editProposal('+i+')"><span class="material-symbols-outlined">edit</span>Edit</button>' +
-            '<button class="qc-sbtn" onclick="downloadProposal('+i+')"><span class="material-symbols-outlined">download</span>Download</button>' +
+            (ksa ? '' : '<button class="qc-sbtn" onclick="downloadProposal('+i+')"><span class="material-symbols-outlined">download</span>Download</button>') +
             '<button class="qc-sbtn" onclick="shareProposal('+i+',\'Email\')"><span class="material-symbols-outlined">mail</span>Email</button>' +
           '</div>' +
           (p.cancelled
@@ -6984,7 +7010,7 @@
               '<button class="prop-bulk-clear" onclick="clearPropSelection()">Clear</button>' +
               '<button class="prop-bulk-email" onclick="emailSelectedProposals()"><span class="material-symbols-outlined">mail</span>Email</button>' +
               '<button class="prop-bulk-email" onclick="archiveSelectedProposals()"><span class="material-symbols-outlined">archive</span>Archive</button>' +
-              '<button class="prop-bulk-convert" onclick="downloadSelectedProposals()"><span class="material-symbols-outlined">download</span>Download</button>' +
+              (isKsa(l) ? '' : '<button class="prop-bulk-convert" onclick="downloadSelectedProposals()"><span class="material-symbols-outlined">download</span>Download</button>') +
             '</div>' +
           '</div>'
         : '<div class="prop-hint"><span class="material-symbols-outlined">check_box</span>Tick one or more cards to generate a quotation.</div>';

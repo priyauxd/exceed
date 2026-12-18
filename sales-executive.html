@@ -12,7 +12,7 @@
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=70"></script>
+  <script src="i18n-ar.js?v=74"></script>
   <script src="i18n.js?v=18"></script>
   <style>
     :root {
@@ -947,8 +947,12 @@
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seNewLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seNewLeads');}"><div class="mc-lbl">New Leads Today</div><div class="mc-val">4</div><div class="mc-sub">Hot/Warm/Cold split in drawer</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('sePending1c')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('sePending1c');}"><div class="mc-lbl">Pending 1st Contact</div><div class="mc-val txt-amber">4</div><div class="mc-sub">Sorted by SLA left</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seFollowOverdue')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seFollowOverdue');}"><div class="mc-lbl">Follow-ups Overdue</div><div class="mc-val txt-red">1</div><div class="mc-sub">Recover missed follow-ups</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seTestDrive')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seTestDrive');}"><div class="mc-lbl">Test Drive Actions</div><div class="mc-val">0</div><div class="mc-sub">Confirm &middot; reschedule &middot; contact</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seTestDrive')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seTestDrive');}"><div class="mc-lbl">Today's Test Drives</div><div class="mc-val">2</div><div class="mc-sub">Confirm &middot; reschedule &middot; contact</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seOpenQuotes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seOpenQuotes');}"><div class="mc-lbl">Open Quotes</div><div class="mc-val">1</div><div class="mc-sub">AED 185k &middot; oldest 4d</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seOpenLeads');}"><div class="mc-lbl">Open Leads</div><div class="mc-val">4</div><div class="mc-sub">All 4 open leads</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seOpenTestDrives')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seOpenTestDrives');}"><div class="mc-lbl">Open Test Drives</div><div class="mc-val">2</div><div class="mc-sub">Confirmed &middot; in progress &middot; requested</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seProposalApproval')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seProposalApproval');}"><div class="mc-lbl">Proposals Submitted for Approval</div><div class="mc-val">1</div><div class="mc-sub">Submitted &middot; manager approved</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('seReadyDeliver')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('seReadyDeliver');}"><div class="mc-lbl">Ready to Deliver</div><div class="mc-val">1</div><div class="mc-sub">Close &middot; ready for delivery</div></div>
           </div>
         </div>
 
@@ -2585,6 +2589,11 @@
       R(B.linda,{sla:'30 min left',act:'Follow up on quote'}),
       R(B.rita,{sla:'30 min left',act:'Match service package'})
     ];
+    // Same two drives as "Appointments today".
+    var tdRows = [
+      R(B.hiren,{stage:'Visit',act:'Confirm test drive today'}),
+      {cust:'Fatima Al Ali',id:'L-2026-05007',temp:'Warm',model:'EXEED VX',stage:'Visit',act:'Confirm test drive today'}
+    ];
     var lv1 = {date:'Jul 23',branch:'SZR'};
     var walkRows = [ R(B.linda,R(lv1,{stage:'Propose'})), R(B.rita,R(lv1,{stage:'Qualify'})) ];
 
@@ -2599,8 +2608,14 @@
       seNewLeads: L({title:'New leads today', sub:'Assigned to you in the last 24h', action:'Accept · Call', cols:C.newlead, rows:pendingRows, records:4}),
       sePending1c: L({title:'Pending first contact', sub:'Sorted by shortest SLA remaining', action:'Call customer', cols:C.pending, rows:pendingRows, records:4}),
       seFollowOverdue: L({title:'Follow-ups overdue', sub:'Overdue or missed commitments — recover', action:'Take action', cols:C.overdue, rows:[R(B.linda,{stage:'Propose',days:'0d',act:'Follow up on quote'})], records:1}),
-      seTestDrive: L({title:'Test drive actions', sub:'Confirm · reschedule · contact customer', cols:C.td, rows:[], records:0}),
+      seTestDrive: L({title:"Today's test drives", sub:'Confirm · reschedule · contact customer', action:'Confirm', cols:C.td, rows:tdRows, records:tdRows.length}),
       seOpenQuotes: L({title:'Quotes awaiting follow-up', sub:'Quote value · age · overdue status', action:'Follow up quote', cols:C.quote, rows:[R(B.linda,{quote:'AED 185k · 4d',days:'0d',act:'Follow up on quote'})], records:1}),
+      seOpenLeads: L({title:'Open Leads', sub:'Scope: Mariam Saeed', action:'Open lead', cols:C.leadvisit, records:4, rows:[
+        R(B.sara,{stage:'Contact',act:'Call customer — SLA breached'}), R(B.hiren,{stage:'Contact',act:'Call customer'}),
+        R(B.linda,{stage:'Propose',act:'Follow up on quote'}), R(B.rita,{stage:'Qualify',act:'Match service package'})]}),
+      seOpenTestDrives: L({title:'Open test drives', sub:'Confirmed · in progress · requested', action:'Open', cols:C.td, rows:tdRows, records:tdRows.length}),
+      seProposalApproval: L({title:'Proposals submitted for approval', sub:'Submitted · manager approved', action:'Open', cols:C.vbook, rows:[R(B.linda,{stage:'Propose',quote:'AED 185k · 4d',act:'Follow up on quote'})], records:1}),
+      seReadyDeliver: L({title:'Ready to deliver', sub:'Close · ready for delivery', action:'Open', cols:C.idel, rows:[R(B.linda,{model:'EXEED VX',stage:'Ready for delivery',act:'Schedule delivery'})], records:1}),
       // ── SLA Performance ──
       seFirstContactSla: L({title:'First Contact SLA — Mariam Saeed', sub:'4 of your leads at risk or breaching first-contact SLA · target 95% · MTD', action:'Call customer', cols:C.firstc, rows:pendingRows, records:4}),
       seFollowSla: L({title:'Follow-up SLA — Mariam Saeed', sub:'1 of your leads with open or overdue follow-up commitments · target 95% · MTD', action:'Complete follow-up', cols:C.followsla, rows:[R(B.linda,{stage:'Propose',sla:'30 min left',act:'Follow up on quote'})], records:1}),

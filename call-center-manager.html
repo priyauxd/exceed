@@ -12,7 +12,7 @@
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=70"></script>
+  <script src="i18n-ar.js?v=74"></script>
   <script src="i18n.js?v=18"></script>
   <style>
     :root {
@@ -399,7 +399,7 @@
     .kpi-sec-title { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
     .kpi-sec-sub { font-size: 11px; color: var(--ink-muted); }
     .kpi-grid { display: grid; gap: 10px; }
-    .kpi-grid.g5 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .kpi-grid.g5 { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
     .kpi-grid.g7 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
     .kpi-grid.g8 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 
@@ -1027,6 +1027,18 @@
               </div>
               <div class="dial-sub">Target 95%</div>
             </div>
+            <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('firstContactAll')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('firstContactAll');}">
+              <div class="dial-label">Customer 1st Contact - All</div>
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 120 65">
+                  <path d="M 10 60 A 50 50 0 0 1 110 60" class="dial-bg" />
+                  <path d="M 10 60 A 50 50 0 0 1 110 60" class="dial-fill" stroke="url(#gradC1CAll)" stroke-dasharray="157" stroke-dashoffset="18.84" />
+                  <defs><linearGradient id="gradC1CAll" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8a84c" /><stop offset="100%" stop-color="#e76e6e" /></linearGradient></defs>
+                </svg>
+                <div class="dial-center"><div class="dial-value" style="color:#c0392b">88%</div></div>
+              </div>
+              <div class="dial-sub">Target 95%</div>
+            </div>
             <div class="dial-card mdr-open" role="button" tabindex="0" onclick="openMetric('assignSA')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('assignSA');}">
               <div class="dial-label">Assigned to Showroom</div>
               <div class="dial-wrap">
@@ -1073,6 +1085,7 @@
         <div class="kpi-section">
           <div class="kpi-sec-head"><span class="kpi-sec-dot" style="background:var(--blue)"></span><span class="kpi-sec-title">Volumetrics</span><span class="kpi-sec-sub">&middot; What the team owes right now</span></div>
           <div class="kpi-grid g8">
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccPool')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccPool');}"><div class="mc-lbl">Unassigned Lead Pool <span class="mc-i material-symbols-outlined" data-kpi="Unassigned Lead Pool" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">5</div><div class="mc-sub">Team-owned, not yet assigned</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccAllLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccAllLeads');}"><div class="mc-lbl">Leads Assigned <span class="mc-i material-symbols-outlined" data-kpi="Leads Assigned" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">21</div><div class="mc-sub">Call Centre-owned</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccNotActioned')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccNotActioned');}"><div class="mc-lbl">Not Actioned <span class="mc-i material-symbols-outlined" data-kpi="Not Actioned" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val txt-red">18</div><div class="mc-sub">Sorted by SLA</div></div>
             <div class="metric-card"><div class="mc-lbl">Callbacks Due <span class="mc-i material-symbols-outlined" data-kpi="Callbacks Due" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()">info</span></div><div class="mc-val txt-amber">12</div><div class="mc-sub">7 overdue</div></div>
@@ -1356,6 +1369,12 @@
         {lead:'Ali Kassem', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
         {lead:'Farida Zohra', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
         {lead:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'}
+      ] },
+      firstContactAll: { list:true, title:'Customer 1st Contact — SLA breaches', sub:'All Call Center leads, including the unassigned pool', action:'Open', cols:SLA_COLS, records:4, rows:[
+        {lead:'Ali Kassem', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
+        {lead:'Farida Zohra', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
+        {lead:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'},
+        {lead:'Zayed Al Nuaimi', slatype:'Customer 1st Contact', due:'09:10', breach:'5 min', owner:'Unassigned'}
       ] },
       assignSA: { list:true, title:'Assigned to Showroom — SLA breaches', sub:'Placeholder mock — swap for live SLA query', action:'Open', cols:SLA_COLS, records:2, rows:[
         {lead:'Sara Ali', slatype:'Assigned to Showroom', due:'09:30', breach:'1h', owner:'Nadia Al Suwaidi'},
@@ -1654,7 +1673,11 @@
     ];
     CC.forEach(function(l){ l.channel='WhatsApp · English'; });
 
+    var POOL = CC.filter(function(l){ return l.owner==='Unassigned'; });
     Object.assign(METRICS, {
+      ccPool: { list:true, title:'Unassigned lead pool', sub:'Team-owned, not yet assigned', action:'Open lead', records:POOL.length,
+        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'}],
+        rows: POOL },
       ccAllLeads: { list:true, title:'All CC assigned leads', action:'Open lead', records:21,
         cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'owner',l:'Owner'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'},{k:'routing',l:'Routing'}],
         rows: CC },
@@ -2270,6 +2293,8 @@
 
     // ── KPI definitions modal ──
     var KPIDEFS=[
+      {t:'Unassigned Lead Pool', desc:'Leads owned by the call center team that are not yet assigned to an agent.'},
+      {t:'Customer 1st Contact - All', sla:true, desc:'Share of all call center leads, including the unassigned pool, reached within the first-contact SLA target.'},
       {t:'Leads Assigned', desc:'Total leads currently owned by the call center within the selected scope and period.', formula:"TODO — count(leads where owner_team = 'CC' AND transactionDate in period)", source:'TODO — CRM lead entity'},
       {t:'Not Actioned', sla:true, desc:'Assigned leads where first contact has not started and SLA has not yet breached.'},
       {t:'SLA Overdue', sla:true, desc:'Leads whose first-contact SLA is past due.'},
