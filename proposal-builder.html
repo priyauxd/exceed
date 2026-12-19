@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 <link href="rtl.css?v=19" rel="stylesheet">
 <script src="region.js?v=4"></script>
-<script src="brand-models.js?v=1"></script>
+<script src="brand-models.js?v=2"></script>
 <script src="i18n-ar.js?v=76"></script>
 <script src="i18n.js?v=18"></script>
 <style>
@@ -1080,7 +1080,15 @@
 
   if (BRANDS.length){
     document.getElementById('brandSel').innerHTML = BRANDS.map(function(b){ return '<option>' + b + '</option>'; }).join('');
-    setBrand(BRANDS[0]);
+    // Start on the lead's car when it is one of these brands, e.g. &car=VOYAH Free · AWD
+    var car = new URLSearchParams(location.search).get('car') || '';
+    setBrand(BRANDS.filter(function(b){ return car.toUpperCase().indexOf(b) === 0; })[0] || BRANDS[0]);
+    var want = MODELS.filter(function(m){ return m.name === car.split(' · ')[0]; })[0];
+    if (want) {
+      state.model = want.id; useModel();
+      TRIMS.forEach(function(t){ if (t.name === car.split(' · ')[1]) state.trim = t.id; });
+      renderAll();
+    }
   } else renderAll();
 </script>
 </body>
