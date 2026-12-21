@@ -15,7 +15,7 @@
   <script src="companies.js?v=1"></script>
 <script src="trade-in-cars.js?v=1"></script>
   <script src="brand-models.js?v=5"></script>
-  <script src="i18n-ar.js?v=77"></script>
+  <script src="i18n-ar.js?v=78"></script>
   <script src="i18n.js?v=18"></script>
   <script src="select-menu.js?v=1"></script>
   <script src="duplicates.js?v=9"></script>
@@ -2345,7 +2345,8 @@
       if (!l.companyCode) return;
       try { var m = JSON.parse(sessionStorage.getItem('leadOrg') || '{}'); m[l.id] = { companyCode:l.companyCode, showroom:l.showroom, model:l.model, _ownModel:l._ownModel }; sessionStorage.setItem('leadOrg', JSON.stringify(m)); } catch(e){}
     }
-    (function(){ try { var m = JSON.parse(sessionStorage.getItem('leadOrg') || '{}'); leads.forEach(function(l){ if (m[l.id]) Object.assign(l, m[l.id]); }); } catch(e){} })();
+    function orgRestore(l){ try { var m = JSON.parse(sessionStorage.getItem('leadOrg') || '{}'); if (m[l.id]) Object.assign(l, m[l.id]); } catch(e){} return l; }
+    leads.forEach(orgRestore);
     function carNames(brands){ return [].concat.apply([], brands.map(function(b){ return BRAND_MODELS[b].map(function(m){ return m.name; }); })); }
     // Type-ahead lookup. key: 'd' lead details, 'c' create / edit form. kind: 'co' company, 'sr' showroom.
     var orgForm = { co:'', sr:'' }, orgHl = -1;
@@ -7410,7 +7411,7 @@
           phone:r.phone || '—', email:r.email || '—', emiratesId:r.eid || '—', source:r.source, model:r.model, owner:r.owner, showroom:r.showroom || base.showroom, stage:r.stage, stageNum:r.stage, bpfStage:stg,
           stageClass: /Disqualified|Closed/.test(r.stage) ? 'na' : 'new', disqualified: r.stage === 'Disqualified', activities:[{ type:'note', text:'Lead created · ' + r.source, time: DUP.fmt(r.created) }],
           proposals: undefined, propState: undefined, zsd: undefined, payments: undefined });
-        leads.push(lead);
+        leads.push(orgRestore(lead));
       } catch(e){}
     })();
     (function() {
@@ -7427,15 +7428,18 @@
       if (idx === -1) idx = leads.findIndex(function(l) { return l.name.toLowerCase().indexOf(q) > -1; });
       if (idx === -1) {
         var initials = name.split(/\s+/).map(function(p){return p.charAt(0);}).join('').slice(0,2).toUpperCase();
-        leads.unshift({
-          id:'L-2026-'+Math.floor(1000+Math.random()*9000), name:name, initials:initials, av:'av'+(1+leads.length%6),
+        // The id comes from the name, so it is the same after a refresh and the saved company is found again.
+        var num = 1000 + q.split('').reduce(function(h, c){ return (h * 31 + c.charCodeAt(0)) % 9000; }, 7);
+        while (leads.some(function(x){ return x.id === 'L-2026-' + num; })) num++;
+        leads.unshift(orgRestore({
+          id:'L-2026-'+num, name:name, initials:initials, av:'av'+(1+leads.length%6),
           phone:'+971 50 000 0000', email:name.toLowerCase().replace(/\s+/g,'.')+'@email.ae', emiratesId:'—',
           source:'Referral', srcClass:'ref', srcIcon:'R', model:'EXEED LX', sla:'On track', slaClass:'ok', slaTime:'On track',
           stage:'New', stageClass:'new', stageNum:'New', intent:'Med', intentClass:'med', owner:'Unassigned', bpfStage:1,
           score:60, profileComplete:40, convertProb:45, discovery:15, channel:'Phone', lang:'English', campaign:'—', temp:'Warm',
           existing:'No', showroom:'EXEED Dubai', handover:'Pending', preferred:'Phone', nps:'—',
           activities:[{type:'email',text:'Lead opened from dashboard…',time:'2026-07-04 09:00'}]
-        });
+        }));
         idx = 0;
         renderLeads('all');
       }
