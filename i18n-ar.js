@@ -454,7 +454,7 @@
 
     /* Timeline */
     'Timeline of Activities': 'السجل الزمني للأنشطة',
-    'Whatsapp': 'WhatsApp',
+    'Whatsapp': 'واتساب',
     'Phone': 'الهاتف',
     'Click to call via Genesys CTI': 'انقر للاتصال عبر Genesys CTI',
 
@@ -2653,6 +2653,24 @@
     'Clone lead': 'نسخ العميل المحتمل',
     'Clone this lead': 'نسخ العميل المحتمل',
     'A new lead is created for': 'سيتم إنشاء سجل جديد للعميل المحتمل',
+    // Duplicates and clone windows as this prototype words them (terms from the same review)
+    'Possible duplicate found.': 'تم العثور على سجل مكرر محتمل.',
+    'Check for duplicate leads before you continue.': 'تحقّق من سجلات العملاء المحتملين المكررة قبل المتابعة.',
+    'Possible duplicate lead': 'عميل محتمل قد يكون مكررًا',
+    'Possible duplicate leads': 'عملاء محتملون قد يكونون مكررين',
+    'No duplicate leads found': 'لم يتم العثور على عملاء محتملين مكررين',
+    'You are not permitted to view this lead.': 'ليس لديك إذن لعرض هذا العميل المحتمل.',
+    'Matched on': 'الحقول المتطابقة',
+    'Created on': 'تاريخ الإنشاء',
+    'EID': 'الهوية الإماراتية',
+    'Could not clone the lead.': 'تعذّر نسخ العميل المحتمل.',
+    'Cloning…': 'جارٍ النسخ…',
+    'Already cloned': 'تم نسخه سابقًا',
+    'Cloned leads': 'النسخ المنشأة من العميل المحتمل',
+    'Cloned from': 'منسوخ من',
+    'View original': 'عرض السجل الأصلي',
+    'WhatsApp': 'واتساب',
+    'WhatsApp — asked about a second car for the family': 'واتساب — استفسر عن سيارة ثانية للعائلة',
   };
 
   var MONTHS = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' };
@@ -2667,8 +2685,14 @@
   var PLACES = { 'Deira': 'ديرة', 'Al Quoz': 'القوز', 'Mussafah': 'مصفح', 'Al Awir': 'العوير', 'Industrial Area': 'المنطقة الصناعية', 'Corniche': 'الكورنيش', 'Al Wahda': 'الوحدة',
     'Sheikh Zayed Road': 'شارع الشيخ زايد', 'Olaya': 'العليا', 'Tahlia Street': 'شارع التحلية', 'King Fahd Road': 'طريق الملك فهد', 'Madinah Road': 'طريق المدينة', 'Khurais Road': 'طريق خريص',
     'Prince Sultan Road': 'طريق الأمير سلطان', 'Riyadh': 'الرياض', 'Jeddah': 'جدة', 'Dammam': 'الدمام', 'Al Khobar': 'الخبر' };
+  var DUP_ON = { Email: 'البريد الإلكتروني', Phone: 'الهاتف', EID: 'الهوية الإماراتية' };
+  function dupOn(s) { return s.split(/, | and /).map(function (x) { return DUP_ON[x] || x; }).join(' و'); }
   var P = [
     // Preprod AR review, Sales Journey (18 Dec 2026)
+    [/^(\d+) possible duplicates found\.$/, 'السجلات المكررة المحتملة: $1.'],
+    [/^(.+) matches (\d+) open (\S+) leads? on ((?:Email|Phone|EID)(?:(?:, | and )(?:Email|Phone|EID))*)\.$/, function (m, who, n, brand, on) { return (who === 'This lead' ? 'هذا العميل المحتمل' : who) + ' — عدد السجلات المفتوحة المطابقة لدى ' + brand + ': ' + n + '، حسب ' + dupOn(on) + '.'; }],
+    [/^Checked open (\S+) leads on Email, Phone and EID\.$/, 'تم التحقق من سجلات $1 المفتوحة حسب البريد الإلكتروني والهاتف والهوية الإماراتية.'],
+    [/^The lead (.+) \((L[\w-]+)\) is cloned\. New lead is (L[\w-]+)\.$/, 'تم نسخ العميل المحتمل $1 ($2). السجل الجديد هو $3.'],
     [/^The system found (\d+) matching lead\(s\) with identical mobile number, email, or Emirates ID\. Click on any row to open the lead in a new tab\.$/, 'عثر النظام على $1 سجلاً لعملاء محتملين تتطابق في رقم الهاتف المتحرك أو البريد الإلكتروني أو رقم الهوية الإماراتية. انقر على أي صف لفتح السجل في علامة تبويب جديدة.'],
     [/^(\(L[\w-]+\)) and linked back to this one\. You do not need to capture the customer(?:['’]s)? details again\.$/, '$1 وربطه بهذا السجل. لن تحتاج إلى إدخال بيانات العميل مرة أخرى.'],
     [/^A new lead is created for lead (.+?) (\(L[\w-]+\)) and linked back to this one\. You do not need to capture the customer(?:['’]s)? details again\.$/, 'سيتم إنشاء سجل جديد للعميل المحتمل $1 $2 وربطه بهذا السجل. لن تحتاج إلى إدخال بيانات العميل مرة أخرى.'],
@@ -3009,6 +3033,12 @@
   // Same English word, shorter Arabic where a compact command button would otherwise wrap.
   var C = [
     // Preprod AR review, Dashboards (18 Dec 2026)
+    ['.dup-ntf button', 'Check', 'تحقّق'],
+    ['.dup-tb th', 'Name', 'الاسم'],
+    ['.dup-tb th', 'Lead', 'رقم تعريف العميل المحتمل'],
+    ['#dupOv', 'Close', 'إغلاق'],
+    ['#dupOv td', /^(\d\d) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4}) (\d\d:\d\d)$/, function (m, d, mo, y, t) { return d + ' ' + month(mo) + ' ' + y + '، ' + t; }],
+    ['#cloneModal', 'Retry', 'إعادة المحاولة'],
     // cc-agent
     ['[data-role="cc-agent"]', /^Company$/i, 'الشركة'],
     ['[data-role="cc-agent"]', /^Company controls which company['’]s leads power the KPIs, the lead queue and lists below\.$/i, 'اختيار الشركة يحدد العملاء المحتملين الذين تُحتسب مؤشرات الأداء الرئيسية بناءً على بياناتهم، وقائمة انتظار العملاء المحتملين والقوائم أدناه.'],
@@ -4055,11 +4085,17 @@
   var NAMES = {"Rahul Krishnan": "راهول كريشنان", "Farhan Aslam": "فرحان إسلام", "Ivan Petrov": "إيفان بيتروف", "Ahmed Al Mansoori": "أحمد المنصوري", "Rashid Al Maktoum": "راشد آل مكتوم", "Fatima Al Suwaidi": "فاطمة السويدي", "Nadia Al Suwaidi": "نادية السويدي", "Noura Al Shamsi": "نورة الشامسي", "Fatima Al Zaabi": "فاطمة الزعابي", "Zayed Al Nuaimi": "زايد النعيمي", "Rashid Al Naqbi": "راشد النقبي", "Nadia Al Amiri": "نادية العامري", "Rashid Al Amri": "راشد العامري", "Omar Al Khoury": "عمر الخوري", "Marwa El Sayed": "مروة السيد", "Youssef Khoury": "يوسف خوري", "Basel Talalini": "باسل طلاليني", "Reem Al Zaabi": "ريم الزعابي", "Ranya Al Amir": "رانيا الأمير", "Fatima Al Ali": "فاطمة العلي", "Layla Ibrahim": "ليلى إبراهيم", "Mariam Khalil": "مريم خليل", "Karim Mostafa": "كريم مصطفى", "Ahmed Mansoor": "أحمد منصور", "Aisha Khalifa": "عائشة خليفة", "Yousef Rahman": "يوسف رحمن", "Aisha Hussein": "عائشة حسين", "Mohammed Zaid": "محمد زايد", "Karim Mansour": "كريم منصور", "Waleed Kanaan": "وليد كنعان", "Yousef Haddad": "يوسف حداد", "Bilal Qureshi": "بلال قريشي", "Omar Mansoor": "عمر منصور", "Mariam Saeed": "مريم سعيد", "Rania Khoury": "رانيا خوري", "Farida Zohra": "فريدة زهرة", "Layan Otaibi": "ليان العتيبي", "Karam Halabi": "كرم حلبي", "Amina Yousef": "أمينة يوسف", "Rasha Nabhan": "رشا نبهان", "Hana Barakat": "هناء بركات", "Nadia Farouk": "نادية فاروق", "Ziad Baroudi": "زياد بارودي", "Nadeem Farah": "نديم فرح", "Maya Hassan": "مايا حسن", "Karim Saleh": "كريم صالح", "Abbas Jaffy": "عباس جافي", "Layla Habib": "ليلى حبيب", "Sara Khalid": "سارة خالد", "Tariq Ahmad": "طارق أحمد", "Salma Idris": "سلمى إدريس", "Omar Nasser": "عمر ناصر", "Fadi Haddad": "فادي حداد", "Hamza Iqbal": "حمزة إقبال", "Mira Khaled": "ميرا خالد", "Bassel Nasr": "باسل نصر", "Nabil Farha": "نبيل فرحة", "Rami Nasser": "رامي ناصر", "Yara Kassem": "يارا قاسم", "Rasha Kamal": "رشا كمال", "Faisal Doha": "فيصل ضحى", "Mahmoud Ali": "محمود علي", "Ahmad Rizk": "أحمد رزق", "Layla Noor": "ليلى نور", "Ahmad Nasr": "أحمد نصر", "Nour Jaber": "نور جابر", "Mira Nabil": "ميرا نبيل", "Ali Kassem": "علي قاسم", "Huda Baker": "هدى بكر", "Naif Alavi": "نايف علوي", "Dana Alwan": "دانة علوان", "Lina Osman": "لينا عثمان", "Iman Sabri": "إيمان صبري", "Noor Fahad": "نور فهد", "Dina Salah": "دينا صلاح", "Omar Bilal": "عمر بلال", "Nada Osman": "ندى عثمان", "Adel Rahim": "عادل رحيم", "Talal Baig": "طلال بيغ", "Rita Sami": "ريتا سامي", "Amir Zaki": "أمير زكي", "Yara Zein": "يارا زين", "Omar Zaki": "عمر زكي", "Sami Doss": "سامي دوس", "Mariam K.": "مريم ك.", "Yousef R.": "يوسف ر.", "Sara Ali": "سارة علي", "Sam Fadi": "سام فادي", "Nadia A.": "نادية أ.", "Mariam": "مريم", "Rashid": "راشد", "Nadia": "نادية", "Layla": "ليلى", "Aisha": "عائشة", "Karim": "كريم", "Eman": "إيمان", "Rami": "رامي", "Lina": "لينا", "Omar": "عمر", "Sara": "سارة"};
   var NAME_RE = new RegExp('(^|[^A-Za-z])(' + Object.keys(NAMES).map(function (k) { return k.replace(/\./g, '\\.'); }).join('|') + ')(?![A-Za-z])', 'g');
   function names(t) { return /[A-Z]/.test(t) ? t.replace(NAME_RE, function (m, pre, n) { return pre + NAMES[n]; }) : t; }
+  // One name for the channel everywhere, as in the review ("محادثة واتساب").
+  function wa(t) { return typeof t === 'string' ? t.replace(/WhatsApp/g, 'واتساب') : t; }
+  Object.keys(S).forEach(function (k) { S[k] = wa(S[k]); });
+  P.forEach(function (x) { x[1] = wa(x[1]); });
+  C.forEach(function (x) { x[2] = wa(x[2]); });
   function post(t) {
     t = names(t);
     if (!/[\u0600-\u06ffA]/.test(t)) return t;
     t = money(t);
     if (!/[\u0600-\u06ff]/.test(t)) return t;
+    t = wa(t);
     if (/^التقادم · الهدف < \d+$/.test(t)) return t;   // reviewed wording keeps the sign
     t = t.replace(/%(\d+(?:\.\d+)?)/g, '$1%')                       // 92% everywhere
          .replace(/<\s?(\d)/g, 'أقل من $1').replace(/>\s?(\d)/g, 'أكثر من $1');
