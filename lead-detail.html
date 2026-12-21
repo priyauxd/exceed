@@ -2687,7 +2687,7 @@
       document.getElementById('confirmModal').classList.add('open');
     }
     function closeConfirm(){ document.getElementById('confirmOverlay').classList.remove('show'); document.getElementById('confirmModal').classList.remove('open'); confirmCb = null; }
-    function confirmProceed(){ var cb = confirmCb; closeConfirm(); if (cb) cb(); }
+    function confirmProceed(){ if (document.getElementById('confirmOkBtn').classList.contains('locked')) return; var cb = confirmCb; closeConfirm(); if (cb) cb(); }
     function cancelBooking(i){
       var b = tdBookings[i]; if (!b) return;
       openConfirm('Cancel test drive?', b.model + ' · ' + tdWhen(b) + ' will be cancelled.', 'Cancel drive', function(){
