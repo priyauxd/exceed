@@ -152,16 +152,28 @@
     }
     return null;
   }
-  // Pre-filled demo values in read-back forms (e.g. the CCA end-of-call summary) read in Arabic too.
-  var VALUE_SEL = '[data-role="cc-agent"] .es-fld input';
-  function doValue(el) {
-    if (!el.matches || !el.matches(VALUE_SEL) || !el.hasAttribute('value')) return;
-    var cur = el.getAttribute('value'), ours = el.__ar_value != null && el.__ar_value === cur, src = ours ? el.__en_value : cur;
-    if (lang !== 'ar') { if (ours) { el.__ar_value = null; el.setAttribute('value', src); el.value = src; } return; }
-    if (ours || !src) return;
-    var t = ctxTr(norm(src), el) || tr(src);
-    if (t != null && t !== src) { el.__en_value = src; el.__ar_value = t; el.setAttribute('value', t); if (el.value === src) el.value = t; }
+  // Values already saved in form fields read in Arabic too. The English value is kept on the field:
+  // page code that saves a field reads it with I18N.value(el), so only what the user typed is stored.
+  // Company and showroom lookups (.org-lk) write their own Arabic; single names stay as entered.
+  var VALUE_SEL = '[data-role="cc-agent"] .es-fld input, input.dp-if-input, textarea.dp-if-input, #bfNotes';
+  function valueTr(src, el) {
+    var t = ctxTr(norm(src), el); if (t == null) t = tr(src);
+    if (t == null && !/[ \d]/.test(norm(src))) return null;
+    var out = post ? post(t == null ? src : t) : t;
+    return t == null && /[A-Za-z]/.test(out) ? null : out;
   }
+  function doValue(el) {
+    if (!el.matches || !el.matches(VALUE_SEL) || el.closest('.org-lk') || document.activeElement === el) return;
+    var area = el.tagName === 'TEXTAREA'; if (!area && !el.hasAttribute('value')) return;
+    var cur = area ? el.value : el.getAttribute('value'), ours = el.__ar_value != null && el.__ar_value === cur, src = ours ? el.__en_value : cur;
+    function put(v, was) { if (area) el.value = v; else { el.setAttribute('value', v); if (el.value === was) el.value = v; } }
+    if (lang !== 'ar') { if (ours) { el.__ar_value = null; put(src, cur); } return; }
+    if (ours || !src || !/[A-Za-z]/.test(src) || /@/.test(src)) return;
+    var t = valueTr(src, el);
+    if (t != null && t !== src) { el.__en_value = src; el.__ar_value = t; put(t, src); }
+  }
+  // What a field holds, in English when it still shows our translation.
+  function value(el) { return el.__ar_value != null && el.value === el.__ar_value ? el.__en_value : el.value; }
   // Pre-filled text inputs (phone, city, currency…) start with the region's value.
   function doRegionValue(el) {
     if (el.tagName !== 'INPUT' || !/^(text|tel|email|search)$/.test(el.type) || document.activeElement === el) return;
@@ -275,7 +287,7 @@
 
   window.I18N = {
     refresh: refresh,
-    get lang() { return lang; }, set: set, text: text,
+    get lang() { return lang; }, set: set, text: text, value: value,
     t: function (s) { if (lang !== 'ar') return region(s); load(); var r = tr(s); return region(r == null ? s : r); }
   };
 

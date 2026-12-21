@@ -5447,7 +5447,21 @@
       "Net 15": "صافي 15 يومًا",
       "27 active · 4 overdue at Deira. Reassign 3 leads to balance the floor.": "نشط: 27 · متأخر: 4 في ديرة. أعد تعيين 3 من العملاء المحتملين لموازنة العمل في صالة العرض.",
       "Sales manager": "مدير المبيعات",
-      "Sales executive": "مسؤول المبيعات"
+      "Sales executive": "مسؤول المبيعات",
+      "Retail — Individual": "التجزئة — أفراد",
+      "Villa 14, Street 21": "فيلا 14، شارع 21",
+      "Office 1203, Al Noor Tower": "مكتب 1203، برج النور",
+      "PO Box 44120": "ص.ب. 44120",
+      "United Arab Emirates": "الإمارات العربية المتحدة",
+      "UAE": "الإمارات",
+      "ARE": "الإمارات",
+      "DEWA": "هيئة كهرباء ومياه دبي",
+      "Al Nahda": "النهدة",
+      "Al Reem Island": "جزيرة الريم",
+      "Muwaileh": "مويلح",
+      "Al Reem Island, Abu Dhabi": "جزيرة الريم، أبوظبي",
+      "Al Nahda, Sharjah": "النهدة، الشارقة",
+      "Muwaileh, Sharjah": "مويلح، الشارقة"
     };
     Object.keys(MORE).forEach(function (k) { if (S[k] == null) S[k] = MORE[k]; });
     var MON = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Sept: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' };
@@ -5572,7 +5586,10 @@
       ['.dp-lead-tag', 'Contact', 'جهة اتصال'],
       ['#content', 'Timeline', 'السجل الزمني']
     );
-    var more = { 'Omar Haddad': 'عمر حداد', 'Layla Haddad': 'ليلى حداد', 'Rashid Khan': 'راشد خان', 'Eman Al Hosani': 'إيمان الحوسني' };
+    // Name fields follow the header when that person is already shown in Arabic
+    [['self', 'العميل نفسه'], ['Ahmed', 'أحمد'], ['Ahmad', 'أحمد'], ['Omar', 'عمر'], ['Bilal', 'بلال'], ['Fatima', 'فاطمة'], ['Sara', 'سارة'], ['Ali', 'علي'], ['Noura', 'نورة'], ['Hassan', 'حسن'], ['Al', 'ال'], ['Mansoori', 'منصوري'], ['Zaabi', 'زعابي'], ['Maya', 'مايا'], ['Karim', 'كريم'], ['Saleh', 'صالح'], ['Rizk', 'رزق'], ['Al Zaabi', 'الزعابي'], ['Al Mansoori', 'المنصوري']]
+      .forEach(function (x) { C.push(['input.dp-if-input', x[0], x[1]]); });
+    var more = { 'Noura Al Mansoori': 'نورة المنصوري', 'Omar Haddad': 'عمر حداد', 'Layla Haddad': 'ليلى حداد', 'Rashid Khan': 'راشد خان', 'Eman Al Hosani': 'إيمان الحوسني' };
     Object.keys(more).forEach(function (k) { NAMES[k] = more[k]; });
     NAME_RE = new RegExp('(^|[^A-Za-z])(' + Object.keys(NAMES).sort(function (a, b) { return b.length - a.length; }).map(function (k) { return k.replace(/\./g, '\\.'); }).join('|') + ')(?![A-Za-z])', 'g');
   })();
