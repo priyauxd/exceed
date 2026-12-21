@@ -2759,6 +2759,7 @@
     [/^Quotation generated for (.+)$/, 'تم إنشاء عرض أسعار لـ $1'],
     [/^Missed attempt logged — (.+)$/, function (m, x, tr) { return 'تم تسجيل محاولة فائتة — ' + or(tr, x); }],
     [/^Lead disqualified — (.+)$/, function (m, x, tr) { return 'تم إلغاء تأهيل العميل المحتمل — ' + or(tr, x); }],
+    [/^Which (MHERO|VOYAH) model or vehicle type are you asking about\?$/, 'ما طراز $1 أو نوع المركبة الذي تستفسر عنه؟'],
     [/^Minimum booking deposit is ([\d,]+) SAR\.$/, 'الحد الأدنى لدفعة الحجز هو $1 ريال سعودي.'],
     [/^Payment link \(AED (.+)$/, 'رابط الدفع (AED $1'],
     [/^Version (.+)$/, 'الإصدار $1'],

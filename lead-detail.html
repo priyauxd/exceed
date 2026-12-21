@@ -14,9 +14,10 @@
   <script src="region.js?v=4"></script>
   <script src="companies.js?v=1"></script>
 <script src="trade-in-cars.js?v=1"></script>
-  <script src="brand-models.js?v=2"></script>
-  <script src="i18n-ar.js?v=76"></script>
+  <script src="brand-models.js?v=5"></script>
+  <script src="i18n-ar.js?v=77"></script>
   <script src="i18n.js?v=18"></script>
+  <script src="select-menu.js?v=1"></script>
   <script src="duplicates.js?v=9"></script>
   <script src="clone-lead.js?v=1"></script>
   <style>
@@ -2313,15 +2314,38 @@
     function orgSetCompany(l, code){
       l.companyCode = code;
       l.showroom = orgOf(l).showrooms[0];           // a showroom of the old company can't stay
-      var bs = carBrands(l);                        // nor can a car it doesn't sell
+      var bs = carBrands(l);                        // the car starts on the new company's own brand
       if (bs && !carBrandIn(l.model)) { l._ownModel = l.model; l.model = BRAND_MODELS[bs[0]][0].name; }
-      else if (bs && bs.indexOf(carBrandIn(l.model)) < 0) l.model = BRAND_MODELS[bs[0]][0].name;
+      else if (bs && carBrandIn(l.model) !== bs[0]) l.model = BRAND_MODELS[bs[0]][0].name;
       else if (!bs && l._ownModel) { l.model = l._ownModel; l._ownModel = null; }
     }
-    /* ── Car brand: companies with their own brands (brand-models.js) sell MHERO / VOYAH, the rest EXEED ── */
+    /* ── Car brand: some companies sell only their own brands (brand-models.js); on the others it follows the Brand picked on the lead ── */
     function carBrands(l){ return COMPANY_BRANDS[orgOf(l).code] || null; }
     function carBrandIn(model){ var m = String(model || '').toUpperCase(); return Object.keys(BRAND_MODELS).filter(function(b){ return m.indexOf(b) === 0; })[0] || ''; }
-    function carBrand(l){ var bs = carBrands(l), b = carBrandIn(l.model); return !bs ? 'EXEED' : bs.indexOf(b) > -1 ? b : bs[0]; }
+    function carBrand(l){ var bs = carBrands(l), b = carBrandIn(l.model); return !bs ? b || (/^lepas/i.test(l.model) ? 'Lepas' : 'EXEED') : bs.indexOf(b) > -1 ? b : bs[0]; }
+    function carHasList(l){ return !!BRAND_MODELS[carBrand(l)]; }
+    function carPickBrand(l, b){
+      l.companyCode = orgOf(l).code;
+      if (!carBrandIn(l.model) && !/^lepas/i.test(l.model)) l._ownModel = l.model;
+      l.model = BRAND_MODELS[b] ? BRAND_MODELS[b][0].name : b === 'EXEED' ? l._ownModel || 'EXEED LX' : b;
+    }
+    // Everything on the open lead that names a car follows its brand.
+    function carSync(l){
+      propSeedCars(l);
+      var b = carBrand(l), q = discoveryCallCenterQs.filter(function(x){ return x.model; })[0];
+      q.own = q.own || q.opts;
+      q.label = 'Which ' + (carHasList(l) ? b : 'EXEED') + ' model or vehicle type are you asking about?';
+      q.opts = carHasList(l) ? carNames([b]).concat(q.own.slice(4)) : q.own;
+      tdBookings.forEach(function(x){ if (x._seed) x.model = tdCars(l)[(x._seed - 1) % tdCars(l).length]; });
+      if (typeof scRenderGround === 'function') scRenderGround();
+      orgRemember(l);
+    }
+    // Company, showroom and car stay on the lead after a page refresh (this browser tab only).
+    function orgRemember(l){
+      if (!l.companyCode) return;
+      try { var m = JSON.parse(sessionStorage.getItem('leadOrg') || '{}'); m[l.id] = { companyCode:l.companyCode, showroom:l.showroom, model:l.model, _ownModel:l._ownModel }; sessionStorage.setItem('leadOrg', JSON.stringify(m)); } catch(e){}
+    }
+    (function(){ try { var m = JSON.parse(sessionStorage.getItem('leadOrg') || '{}'); leads.forEach(function(l){ if (m[l.id]) Object.assign(l, m[l.id]); }); } catch(e){} })();
     function carNames(brands){ return [].concat.apply([], brands.map(function(b){ return BRAND_MODELS[b].map(function(m){ return m.name; }); })); }
     // Type-ahead lookup. key: 'd' lead details, 'c' create / edit form. kind: 'co' company, 'sr' showroom.
     var orgForm = { co:'', sr:'' }, orgHl = -1;
@@ -2383,6 +2407,7 @@
       var l = leads[selectedIdx];
       if (kind === 'co') { if (orgOf(l).code !== o.v) orgSetCompany(l, o.v); } else l.showroom = o.v;
       renderDetail(selectedIdx, currentStep);
+      renderLeads('all');
       showToast(kind === 'co' ? 'Company updated' : 'Showroom updated');
     }
     function orgLkKey(e, inp){
@@ -2410,11 +2435,12 @@
       if (!clCarHtml) clCarHtml = [b.innerHTML, m.innerHTML];
       if (key === clCarCo) return;
       clCarCo = key;
-      if (bs) { b.innerHTML = bs.map(function(x){ return '<option>' + x + '</option>'; }).join(''); clCarModels(); }
-      else { b.innerHTML = clCarHtml[0]; m.innerHTML = clCarHtml[1]; }
+      b.innerHTML = bs ? bs.map(function(x){ return '<option>' + x + '</option>'; }).join('') : clCarHtml[0];
+      clCarModels();
     }
     function clCarModels(){
-      if (clCarCo) document.getElementById('clModel').innerHTML = carNames([document.getElementById('clBrand').value]).map(function(x){ return '<option>' + x + '</option>'; }).join('');
+      var b = document.getElementById('clBrand').value.toUpperCase();
+      document.getElementById('clModel').innerHTML = BRAND_MODELS[b] ? carNames([b]).map(function(x){ return '<option>' + x + '</option>'; }).join('') : clCarHtml[1];
     }
     document.addEventListener('mousedown', function(e){ if (!e.target.closest('.org-lk')) orgLkClose(); });
     document.addEventListener('i18n:change', function(){ document.querySelectorAll('.org-lk').forEach(function(b){ b.querySelector('input').value = orgShown(b.dataset.key, b.dataset.kind); }); });
@@ -2681,8 +2707,8 @@
         // First booking seeds a couple of prior drives so the list shows both statuses.
         if (!tdDemoSeeded){
           tdDemoSeeded = true;
-          tdBookings.push({ model:'EXEED TXL Flagship', date:tdDaysAgo(2), time:'16:00', endDate:tdDaysAgo(2), endTime:'17:00', location:l.showroom, status:'Complete' });
-          tdBookings.push({ model:'EXEED RX', date:tdDaysAgo(4), time:'14:30', endDate:tdDaysAgo(4), endTime:'15:30', location:l.showroom, status:'Complete' });
+          tdBookings.push({ _seed:1, model:tdCars(l)[0], date:tdDaysAgo(2), time:'16:00', endDate:tdDaysAgo(2), endTime:'17:00', location:l.showroom, status:'Complete' });
+          tdBookings.push({ _seed:2, model:tdCars(l)[1 % tdCars(l).length], date:tdDaysAgo(4), time:'14:30', endDate:tdDaysAgo(4), endTime:'15:30', location:l.showroom, status:'Complete' });
         }
       }
       l.activities = l.activities || [];
@@ -2741,6 +2767,10 @@
         '<button class="td-book-btn" onclick="bookStart()"><span class="material-symbols-outlined">add</span> Book a test drive</button>' +
       '</div>';
     }
+    function tdCars(l){ return carHasList(l) ? carNames([carBrand(l)]) : ['EXEED TXL Flagship','EXEED RX','EXEED VX · Executive']; }
+    function tdCarOpts(l){
+      return [l.model].concat(tdCars(l).filter(function(m){ return m !== l.model; })).map(function(m){ return '<option' + (m === tdSched.model ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+    }
     function bookingsTable(l){
       var rows = tdBookings.map(function(b,i){
         var status = b.status || 'Booked';
@@ -2773,7 +2803,7 @@
       var body = '<div class="td-wiz-body">' +
         tdKindHtml('schedRerender') +
         '<label class="cp-label">Vehicle</label>' +
-        '<select class="cp-select" onchange="tdSched.model=this.value"><option'+(tdSched.model===l.model?' selected':'')+'>'+l.model+'</option><option>EXEED TXL Flagship</option><option>EXEED RX</option><option>EXEED VX · Executive</option></select>' +
+        '<select class="cp-select" onchange="tdSched.model=this.value">'+tdCarOpts(l)+'</select>' +
         '<label class="cp-label" style="margin-top:14px">Preferred date &amp; time</label>' +
         schedPickerHtml('schedRerender') +
         '<div class="sw-nav"><button class="cp-btn" onclick="bookCancel()">Cancel</button>' +
@@ -3049,9 +3079,9 @@
         renderLeads('all');
         return;
       }
-      if (prop === 'carBrand') { prop = 'model'; val = BRAND_MODELS[val][0].name; }
+      if (prop === 'carBrand') { carPickBrand(l, val); prop = 'model'; val = l.model; }
       l[prop] = val;
-      if (prop === 'model' && carBrands(l)) renderDetail(selectedIdx, currentStep);   // Brand and the proposals follow the car
+      if (prop === 'model') renderDetail(selectedIdx, currentStep);   // Brand and the proposals follow the car
       if (prop === 'industry') renderDetail(selectedIdx, currentStep);
       if (/^(phone|email|emiratesId)$/.test(prop)) dupRefresh();
       renderLeads('all');
@@ -3578,7 +3608,7 @@
     function renderDetail(idx, stepIdx) {
       var l = leads[idx];
       REGION.setCurrency(orgOf(l).currency);   // every price on the open lead
-      propSeedCars(l);
+      carSync(l);
       var sd = stepDetails[stepIdx];
       var slaBoxClass = l.slaClass === 'brch' ? 'danger' : (l.slaClass === 'wrn' ? 'warn' : '');
 
@@ -3723,6 +3753,8 @@
           return '<div class="dp-if'+(o.type==='textarea'||o.wide?' dp-if-wide':'')+(o.ai?' dp-if-ai':'')+(o.b2b?' dp-if-b2b':'')+'"><label class="dp-if-label">'+o.label+star+(o.lock?'<span class="material-symbols-outlined dp-if-lock">lock</span>':'')+(o.ai?'<span class="dp-if-aitag">✦ AI</span>':'')+'</label>'+ctrl+(o.hint?'<div class="dp-if-hint">'+o.hint+'</div>':'')+'</div>';
         };
         var b2b = l.bizType === 'B2B';
+        // Companies that sell more than one brand (KSA: MHERO, VOYAH) pick it first, next to Model.
+        var brandTop = (carBrands(l) || []).length > 1, brandFld = {label:'Brand', prop:'carBrand', type:'select', val:carBrand(l), opts:carBrands(l) || ['EXEED','MHERO','Lepas'], req:brandTop};
         var groups = [
           { title:'Organization', fields:[
             {label:'Company', org:'co', req:true},
@@ -3748,15 +3780,15 @@
             {label:'Nationality', type:'lookup', val:'UAE'},
             {label:'Campaign Name', lock:true, val:'EV - Performance 2025'}
           ]},
-          { title:'Vehicle', moreId:'intakeVehMore', fields:[
-            {label:'Model', prop:'model', type: carBrands(l) ? 'select' : 'lookup', opts: carBrands(l) ? carNames([carBrand(l)]) : null, val:l.model, ai: !!(l._aiFields && l._aiFields.model), hint: b2b ? 'Main model. More than one model? List the others with quantities in Comments below.' : ''}
-          ].concat(b2b ? [{label:'Quantity', prop:'qty', type:'number', val:l.qty || '1', req:true, b2b:true},
+          { title:'Vehicle', moreId:'intakeVehMore', fields:(brandTop ? [brandFld] : []).concat([
+            {label:'Model', prop:'model', type: carHasList(l) ? 'select' : 'lookup', opts: carHasList(l) ? carNames([carBrand(l)]) : null, val:l.model, ai: !!(l._aiFields && l._aiFields.model), hint: b2b ? 'Main model. More than one model? List the others with quantities in Comments below.' : ''}
+          ], b2b ? [{label:'Quantity', prop:'qty', type:'number', val:l.qty || '1', req:true, b2b:true},
             {label:'Comments', prop:'comments', type:'textarea', val: l.comments || '', b2b:true, ph:'e.g. 3 × EXEED LX, 2 × EXEED TXL', hint:'Call centre: if the customer needs more than one model, list each model and quantity here.'}] : []), more:[
-            carBrands(l) ? {label:'Brand', prop:'carBrand', type:'select', val:carBrand(l), opts:carBrands(l)} : {label:'Brand', type:'select', val:'EXEED', opts:['EXEED','MHero','Lepas']},
+            brandTop ? null : brandFld,
             {label:'Class', type:'select', val:'SUV', opts:['SUV','Sedan','Crossover','EV']},
             {label:'Model Year', type:'select', val:'2026', opts:['2026','2025','2024']},
             {label:'Model Code', val:''}
-          ]},
+          ].filter(Boolean)},
           { title:'Lead Qualification', fields:[
             {label:'Lead Type', type:'select', val:'Buy (New)', opts:['Buy (New)','Buy (Used)','Lease'], req:true},
             {label:'Lead Source', type:'lookup', val:l.source, req:true},
@@ -4686,7 +4718,7 @@
       return '<div class="la-booking">' +
         tdKindHtml('renderLaFields') +
         '<label class="cp-label">Vehicle</label>' +
-        '<select class="cp-select" onchange="tdSched.model=this.value"><option'+(tdSched.model===l.model?' selected':'')+'>'+l.model+'</option><option>EXEED TXL Flagship</option><option>EXEED RX</option><option>EXEED VX · Executive</option></select>' +
+        '<select class="cp-select" onchange="tdSched.model=this.value">'+tdCarOpts(l)+'</select>' +
         '<div class="la-dt-group"><label class="cp-label">Preferred date &amp; time</label>' +
           schedPickerHtml('renderLaFields', 'laCalNav', 'laSelectCalDay', 'laSelectTimeSlot') +
         '</div>' +
@@ -5258,7 +5290,7 @@
     function propFmt(n){ return (n||0).toLocaleString('en-US'); }
 
     // The configurator opens on the lead's car, or on the car of the proposal being edited.
-    function carQ(i){ var l = leads[selectedIdx], p = (l.proposals || [])[i]; return carBrands(l) ? '&car=' + encodeURIComponent(p ? p.model : l.model) : ''; }
+    function carQ(i){ var l = leads[selectedIdx], p = (l.proposals || [])[i]; return carHasList(l) || carBrandIn((p || {}).model) ? '&car=' + encodeURIComponent(p ? p.model : l.model) : ''; }
     // "New proposal" opens the EXEED configurator in a separate browser window; built proposals flow back here.
     function addProposal(){
       window.open('proposal-builder.html?lead=' + selectedIdx + '&lang=' + I18N.lang + curQ() + carQ(), 'exeedProposalBuilder', 'width=1280,height=860');
@@ -7033,7 +7065,7 @@
     function propSeedCars(l){
       var seeds = (l.proposals || []).filter(function(p){ return p._seed; }); if (!seeds.length) return;
       var brand = carBrand(l), cars = PROP_EXEED_CARS;
-      if (brand !== 'EXEED') cars = [].concat.apply([], BRAND_MODELS[brand].map(function(m){ return m.trims.map(function(t){ return propCar(m, t); }); }));
+      if (BRAND_MODELS[brand]) cars = [].concat.apply([], BRAND_MODELS[brand].map(function(m){ return m.trims.map(function(t){ return propCar(m, t); }); }));
       if ((l._seedBrand || '') !== brand) seeds.forEach(function(p){ Object.assign(p, cars[(p._seed - 1) % cars.length]); });
       l._seedBrand = brand;
       // "Best fit" marks the car picked on the lead.
@@ -7181,9 +7213,9 @@
       document.getElementById('cpSubmit').textContent = 'Create lead';
       ['clFirst','clLast','clEmail','clDesc'].forEach(function(id){ document.getElementById(id).value = ''; });
       document.getElementById('clMobile').value = '+' + REGION.cfg.dial + ' ';
-      ['clLang','clPrefChannel','clSource','clBrand','clModel','clFleetLoc','clSalesExec','clLeadType','clStage','clTemp','clCallStatus'].forEach(function(id){ var e=document.getElementById(id); if(e) e.selectedIndex=0; });
+      ['clLang','clPrefChannel','clSource','clBrand','clFleetLoc','clSalesExec','clLeadType','clStage','clTemp','clCallStatus'].forEach(function(id){ var e=document.getElementById(id); if(e) e.selectedIndex=0; });
       document.getElementById('clError').style.display = 'none';
-      orgForm = { co:'', sr:'' }; orgFormRender();
+      orgForm = { co:'', sr:'' }; orgFormRender(); clCarModels();
       var b2c = document.querySelector('input[name=clBiz][value=B2C]'); if (b2c) b2c.checked = true;
       ['clContact','clComments'].forEach(function(id){ document.getElementById(id).value = ''; }); document.getElementById('clQty').value = '1';
       ['clAccount','clIndustry','clEmirate'].forEach(function(id){ document.getElementById(id).selectedIndex = 0; });
@@ -7241,7 +7273,7 @@
       setSelect('clLang', l.lang); setSelect('clPrefChannel', l.preferred);
       setSelect('clSource', l.source);
       orgForm = { co:orgOf(l).code, sr:l.showroom || '' }; orgFormRender();
-      setSelect('clBrand', carBrands(l) ? carBrand(l) : /mhero/i.test(l.model) ? 'MHero' : (/lepas/i.test(l.model) ? 'Lepas' : 'Exeed'));
+      setSelect('clBrand', carBrands(l) ? carBrand(l) : /^voyah/i.test(l.model) ? 'VOYAH' : /mhero/i.test(l.model) ? 'MHero' : (/lepas/i.test(l.model) ? 'Lepas' : 'Exeed'));
       clCarModels();
       setSelect('clModel', l.model);
       setSelect('clLeadType', l.leadType); setSelect('clStage', l.stage);
@@ -9460,7 +9492,7 @@
     }
     function scBookOpen(model){
       var l = scLead();
-      SC_BK_VEH = model || scBestFit(l).name;
+      SC_BK_VEH = model || (l && carHasList(l) ? l.model : scBestFit(l).name);
       if (l){ scBookGoto(window.selectedIdx); return; }
       SC_BK_LEAD = -1; SC_BK_PICK = true; SC_BK_Q = '';
       scBookStep(0);

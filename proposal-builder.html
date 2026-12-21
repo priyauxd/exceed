@@ -9,9 +9,10 @@
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 <link href="rtl.css?v=19" rel="stylesheet">
 <script src="region.js?v=4"></script>
-<script src="brand-models.js?v=2"></script>
-<script src="i18n-ar.js?v=76"></script>
+<script src="brand-models.js?v=5"></script>
+<script src="i18n-ar.js?v=77"></script>
 <script src="i18n.js?v=18"></script>
+<script src="select-menu.js?v=1"></script>
 <style>
   :root{
     --ink:#14171c; --ink2:#5b626c; --muted:#9aa1ac; --line:#e7eaee; --bg:#f4f6f8;
@@ -76,6 +77,9 @@
      what the row below is asking. */
   .dock-year{display:flex; align-items:center; gap:8px;}
   #dockBrand{margin-inline-start:auto; margin-inline-end:18px;}
+  #dockBrand .dy-l{font-size:12px;}
+  #dockBrand select{min-width:170px; height:38px; font-size:14px; font-weight:700; padding-block:0; padding-inline:14px 38px; border-radius:10px; border-color:var(--ink2); cursor:pointer;}
+  #dockBrand .yc{font-size:20px; inset-inline-end:10px;}
   .dock-year .dy-l{font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted);}
   .year-pick{position:relative; display:inline-flex; align-items:center;}
   .year-pick select{appearance:none; -webkit-appearance:none; font-family:inherit; font-size:10.5px; font-weight:800;
@@ -606,9 +610,12 @@
   function dh(n){ return DH + fmt(n); }
   function model(){ return MODELS.filter(function(m){return m.id===state.model;})[0] || MODELS[4]; }
   // Companies with their own brands (brand-models.js) swap the whole catalogue: models, trims, colours and name.
-  var BRANDS = COMPANY_BRANDS[(location.search.match(/[?&]co=(\d+)/) || [])[1]] || [];
+  // Any other company gets the lead's brand when it is in that list, e.g. &car=MHERO I
+  var CAR = new URLSearchParams(location.search).get('car') || '';
+  var BRANDS = COMPANY_BRANDS[(location.search.match(/[?&]co=(\d+)/) || [])[1]] || Object.keys(BRAND_MODELS).filter(function(b){ return CAR.toUpperCase().indexOf(b) === 0; });
   function setBrand(b){
     MODELS = BRAND_MODELS[b]; state.model = MODELS[0].id;
+    document.getElementById('stageImg').setAttribute('src', MODELS[0].ext[0].img);   // no EXEED car while the page opens
     document.getElementById('brandName').textContent = b;
     document.getElementById('brandSel').value = b;
     document.title = 'Build a Proposal — ' + b;
@@ -874,7 +881,7 @@
   }
 
   function setStageImg(src){
-    var img = document.getElementById('stageImg');
+    var img = document.getElementById('stageImg'); img.alt = model().name;
     if (img.getAttribute('src') === src) return;
     img.classList.add('swap');
     setTimeout(function(){ img.setAttribute('src', src); img.classList.remove('swap'); }, 180);
@@ -942,7 +949,7 @@
       ys.value = String(state.year);
     }
     var dy = document.getElementById('dockYear'); if (dy) dy.style.display = (state.step === 0) ? '' : 'none';
-    document.getElementById('dockBrand').style.display = (state.step === 0 && BRANDS.length) ? '' : 'none';
+    document.getElementById('dockBrand').style.display = (state.step === 0 && BRANDS.length > 1) ? '' : 'none';
     var cs = document.getElementById('campSel');
     if (cs){
       if (!cs.options.length) cs.innerHTML = CAMPAIGNS.map(function(c){
@@ -1081,7 +1088,7 @@
   if (BRANDS.length){
     document.getElementById('brandSel').innerHTML = BRANDS.map(function(b){ return '<option>' + b + '</option>'; }).join('');
     // Start on the lead's car when it is one of these brands, e.g. &car=VOYAH Free · AWD
-    var car = new URLSearchParams(location.search).get('car') || '';
+    var car = CAR;
     setBrand(BRANDS.filter(function(b){ return car.toUpperCase().indexOf(b) === 0; })[0] || BRANDS[0]);
     var want = MODELS.filter(function(m){ return m.name === car.split(' · ')[0]; })[0];
     if (want) {

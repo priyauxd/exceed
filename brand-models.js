@@ -1,10 +1,10 @@
 /* Brands the lead, its proposals and the proposal builder can quote besides EXEED, by company code.
  * The first brand of a company is preselected. Edit this file to change models, trims or prices.
  * Pictures: official MHERO (mhero.ae) and VOYAH (voyah.no, voyah.ch) sites.
- * Prices are sample SAR amounts until the KSA price list is available. */
+ * Prices are sample amounts until the price lists are available (shown in the company's currency). */
 (function () {
   var M = 'assets/mhero/', V = 'assets/voyah/';
-  window.COMPANY_BRANDS = { '6681': ['MHERO', 'VOYAH'], '6691': ['VOYAH'] };
+  window.COMPANY_BRANDS = { '6681': ['MHERO', 'VOYAH'], '6686': ['MHERO'], '6691': ['VOYAH', 'MHERO'] };
   window.BRAND_MODELS = {
     MHERO: [
       { id:'mhero1', body:'SUV', name:'MHERO I', cls:'Range-extender off-road SUV', price:599900, priceTo:599900,
