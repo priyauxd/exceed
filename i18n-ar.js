@@ -2208,7 +2208,7 @@
     'Pend FC': 'تواصل أول معلّق',
     'Replace': 'استبدل',
     'Current': 'الحالي',
-    'Comment': 'تعليق',
+    'Comment': 'ملاحظة',
     'Archive': 'أرشف',
     'Compete': 'المنافسة',
     'Subject': 'الموضوع',
