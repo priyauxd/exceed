@@ -5595,6 +5595,70 @@
   })();
 
 
+  // Dashboard columns, field names (Dec 2026 translators' sheet): these names win everywhere.
+  (function () {
+    var cols = {
+      "Lead id": "رقم تعريف العميل المحتمل",
+      "Lead Id": "رقم تعريف العميل المحتمل",
+      "Channel": "وسيلة التواصل",
+      "Source": "المصدر",
+      "Interest": "اهتمام",
+      "Account Type": "نوع الحساب",
+      "Assign Lead SE": "إسناد العميل المحتمل إلى مسؤول المبيعات",
+      "Assigned to Showroom Manager Date": "تاريخ الإسناد إلى مدير صالة العرض",
+      "Assigned To Showroom Manager Date": "تاريخ الإسناد إلى مدير صالة العرض",
+      "BPF Stage": "مرحلة سير إجراءات العمل",
+      "Brand": "العلامة التجارية",
+      "Business Operation": "عمليات الأعمال",
+      "Preferred Language": "اللغة المفضلة",
+      "Return to Call Center": "إعادة إلى مركز الاتصال",
+      "Return To Call Center": "إعادة إلى مركز الاتصال",
+      "Nationality": "الجنسية",
+      "Model": "الطراز",
+      "Industry": "القطاع",
+      "Gender": "الجنس",
+      "DOB": "تاريخ الميلاد",
+      "State": "الولاية / الإمارة",
+      "Customer Visit Date": "تاريخ زيارة العميل",
+      "Delivery Note number": "رقم سند التسليم",
+      "Delivery Note Number": "رقم سند التسليم",
+      "Device Delivery Date": "تاريخ تسليم المركبة",
+      "Invoice Date": "تاريخ الفاتورة",
+      "Invoice number": "رقم الفاتورة",
+      "Invoice Number": "رقم الفاتورة",
+      "Opportunity Close reason": "سبب إغلاق فرصة البيع",
+      "Opportunity Close Reason": "سبب إغلاق فرصة البيع",
+      "Account Number": "رقم الحساب",
+      "Account Number/Contact person ID": "رقم الحساب / رقم تعريف جهة الاتصال",
+      "Account Number/Contact Person ID": "رقم الحساب / رقم تعريف جهة الاتصال",
+      "Account Number / Contact person ID": "رقم الحساب / رقم تعريف جهة الاتصال",
+      "Chassis Number": "رقم الشاسيه",
+      "Device identifier": "معرّف المركبة",
+      "Device Identifier": "معرّف المركبة",
+      "Class": "الفئة",
+      "Product": "المنتج",
+      "Modelcode": "رمز الطراز",
+      "Year": "سنة الصنع",
+      "Interior": "المقصورة",
+      "Exterior": "اللون الخارجي",
+      "Warehouse": "المستودع",
+      "Location": "الموقع",
+      "Major Status": "الحالة الرئيسية",
+      "Map Model": "ربط الطراز",
+      "Itemnumber": "رقم الصنف",
+      "Registration number": "رقم التسجيل",
+      "Registration Number": "رقم التسجيل",
+      "Delivery note #": "رقم سند التسليم",
+      "Date of Birth": "تاريخ الميلاد",
+      "Model Code": "رمز الطراز",
+      "Model code": "رمز الطراز",
+      "Item Number": "رقم الصنف",
+      "Lead ID": "رقم تعريف العميل المحتمل",
+    };
+    Object.keys(cols).forEach(function (k) { S[k] = cols[k]; });
+    C = C.filter(function (c) { return !cols[c[1]]; });
+  })();
+
   // One name for the channel everywhere, as in the review ("محادثة واتساب").
   function wa(t) { return typeof t === 'string' ? t.replace(/WhatsApp/g, 'واتساب') : t; }
   Object.keys(S).forEach(function (k) { S[k] = wa(S[k]); });
