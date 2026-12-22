@@ -12,7 +12,7 @@
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=84"></script>
+  <script src="i18n-ar.js?v=85"></script>
   <script src="i18n.js?v=19"></script>
   <style>
     :root {
@@ -1365,7 +1365,7 @@
     // ── KPI metric drill-down drawer ──
     var SLA_COLS = [{k:'lead',l:'Lead'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}];
     var METRICS = {
-      firstContact: { list:true, title:'Customer 1st Contact — SLA breaches', sub:'Placeholder mock — swap for live SLA query', action:'Open', cols:SLA_COLS, records:3, rows:[
+      firstContact: { list:true, title:'Customer 1st Contact — SLA breaches', sub:'', action:'Open', cols:SLA_COLS, records:3, rows:[
         {lead:'Ali Kassem', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
         {lead:'Farida Zohra', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
         {lead:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'}
@@ -1376,11 +1376,11 @@
         {lead:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'},
         {lead:'Zayed Al Nuaimi', slatype:'Customer 1st Contact', due:'09:10', breach:'5 min', owner:'Unassigned'}
       ] },
-      assignSA: { list:true, title:'Assigned to Showroom — SLA breaches', sub:'Placeholder mock — swap for live SLA query', action:'Open', cols:SLA_COLS, records:2, rows:[
+      assignSA: { list:true, title:'Assigned to Showroom — SLA breaches', sub:'', action:'Open', cols:SLA_COLS, records:2, rows:[
         {lead:'Sara Ali', slatype:'Assigned to Showroom', due:'09:30', breach:'1h', owner:'Nadia Al Suwaidi'},
         {lead:'Mira Khaled', slatype:'Assigned to Showroom', due:'10:05', breach:'25m', owner:'Nadia Al Suwaidi'}
       ] },
-      openLeads3d: { list:true, title:'Open leads > 3 days', sub:'Placeholder mock — swap for live SLA query', cols:SLA_COLS, records:3, rows:[
+      openLeads3d: { list:true, title:'Open leads > 3 days', sub:'', cols:SLA_COLS, records:3, rows:[
         {lead:'Talal Baig', slatype:'Lead Assignment → CA', due:'3d ago', breach:'4d', owner:'Karim Mostafa'},
         {lead:'Huda Baker', slatype:'Lead Assignment → CA', due:'4d ago', breach:'11d', owner:'Talal Baig'},
         {lead:'Naif Alavi', slatype:'Customer 1st Contact', due:'3d ago', breach:'6d', owner:'Omar Al Khoury'}

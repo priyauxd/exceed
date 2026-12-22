@@ -3088,7 +3088,7 @@
     ['[data-role="hos"]', /^Completed test drives scheduled in the period$/i, 'تجارب القيادة التي تم استكمالها وكانت مجدولة خلال الفترة.'],
     ['[data-role="hos"]', /^Car$/i, 'السيارة'],
     ['[data-role="hos"]', /^TD date$/i, 'تاريخ تجربة القيادة'],
-    ['[data-role="hos"]', /^Business operation$/i, 'النشاط التجاري'],
+    ['[data-role="hos"]', /^Business operation$/i, 'عمليات الأعمال'],
     ['[data-role="hos"]', /^Selected period$/i, 'الفترة المحددة'],
     ['[data-role="hos"]', /^Per closed deal$/i, 'لكل صفقة مكتملة'],
     ['[data-role="hos"]', /^Add-on revenue$/i, 'إيرادات الإضافات'],
@@ -5589,7 +5589,7 @@
     // Name fields follow the header when that person is already shown in Arabic
     [['self', 'العميل نفسه'], ['Ahmed', 'أحمد'], ['Ahmad', 'أحمد'], ['Omar', 'عمر'], ['Bilal', 'بلال'], ['Fatima', 'فاطمة'], ['Sara', 'سارة'], ['Ali', 'علي'], ['Noura', 'نورة'], ['Hassan', 'حسن'], ['Al', 'ال'], ['Mansoori', 'منصوري'], ['Zaabi', 'زعابي'], ['Maya', 'مايا'], ['Karim', 'كريم'], ['Saleh', 'صالح'], ['Rizk', 'رزق'], ['Al Zaabi', 'الزعابي'], ['Al Mansoori', 'المنصوري']]
       .forEach(function (x) { C.push(['input.dp-if-input', x[0], x[1]]); });
-    var more = { 'Noura Al Mansoori': 'نورة المنصوري', 'Omar Haddad': 'عمر حداد', 'Layla Haddad': 'ليلى حداد', 'Rashid Khan': 'راشد خان', 'Eman Al Hosani': 'إيمان الحوسني' };
+    var more = { 'Diego Alvarez': 'دييغو ألفاريز', 'Noura Al Mansoori': 'نورة المنصوري', 'Omar Haddad': 'عمر حداد', 'Layla Haddad': 'ليلى حداد', 'Rashid Khan': 'راشد خان', 'Eman Al Hosani': 'إيمان الحوسني' };
     Object.keys(more).forEach(function (k) { NAMES[k] = more[k]; });
     NAME_RE = new RegExp('(^|[^A-Za-z])(' + Object.keys(NAMES).sort(function (a, b) { return b.length - a.length; }).map(function (k) { return k.replace(/\./g, '\\.'); }).join('|') + ')(?![A-Za-z])', 'g');
   })();
