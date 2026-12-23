@@ -27,8 +27,8 @@
     c('6645', 'WA Multi brand trading Parts', UAE, ['Al Quoz Parts Centre — Dubai', 'Industrial Area Parts Centre — Sharjah']),
     c('6617', 'Western Auto Company Ltd', UAE, ['Deira Showroom — Dubai', 'Mussafah Showroom — Abu Dhabi']),
     c('6661', 'Arabian Heritage Motors', KSA, ['Olaya Showroom — Riyadh', 'Tahlia Street Showroom — Jeddah', 'Corniche Showroom — Dammam']),
-    c('6671', 'AG Auto Trading - RELY', UAE, ['Al Quoz Showroom — Dubai', 'Al Wahda Showroom — Sharjah']),
-    c('6681', 'Arabian Frontier - MHERO', KSA, ['King Fahd Road Showroom — Riyadh', 'Madinah Road Showroom — Jeddah'])   // KSA has two companies: 6661 and 6681 (MHERO and VOYAH)
+    c('6671', 'AG Auto Trading - RELY', KSA, ['Olaya Showroom — Riyadh', 'Tahlia Street Showroom — Jeddah']),
+    c('6681', 'Arabian Frontier - MHERO', KSA, ['King Fahd Road Showroom — Riyadh', 'Madinah Road Showroom — Jeddah'])   // KSA entities: 6661, 6671 and 6681 (6681 sells MHERO and VOYAH)
   ];
   window.COMPANY_DEFAULT = '6651';   // existing mock leads are EXEED UAE
 })();
