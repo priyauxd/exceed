@@ -1977,6 +1977,7 @@
     'Lost leads — mandatory reason capture': 'العملاء المحتملون المفقودون — تسجيل السبب إلزامي',
     'Separate SLA · never counted with Sales': 'مهلة مستقلة · لا تُحتسب مع المبيعات',
     '· Attach rate by category — last 30 days': '· نسبة بيع الإضافات حسب الفئة — آخر 30 يومًا',
+    '· Attach rate by category': '· نسبة بيع الإضافات حسب الفئة',
     'Requested callback · Wants LX walkthrough': 'طلب العميل مكالمة متابعة · يريد مزيدًا من المعلومات عن طراز LX',
     'Complete orientation & sign delivery note': 'أكمل التعريف ووقّع إشعار التسليم',
     'Leads still awaiting their first contact.': 'عملاء محتملون لا يزالون بانتظار التواصل الأول.',
