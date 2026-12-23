@@ -12,7 +12,7 @@
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
   <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=85"></script>
+  <script src="i18n-ar.js?v=86"></script>
   <script src="i18n.js?v=19"></script>
   <script src="date-ar.js?v=1"></script>
   <style>
@@ -813,6 +813,14 @@
     .scope-tip strong { font-weight:700; color:var(--ink); }
     .scope-menu { position:absolute; top:calc(100% + 6px); inset-inline-end:0; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 28px rgba(20,24,34,.14); padding:5px; min-width:206px; z-index:50; display:none; }
     .scope-menu.open { display:block; }
+    .co-menu { min-width:190px; }
+    .co-menu .co-opt { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:6px; font-size:12.5px; color:var(--ink-secondary); cursor:pointer; }
+    .co-menu .co-opt:hover { background:var(--blue-soft); color:var(--blue); }
+    .co-menu .co-opt input { accent-color:var(--blue); margin:0; }
+    .sc-row .r-type { font-size:10.5px; font-weight:600; color:var(--ink-muted); margin:1px 0 2px; }
+    .sc-empty { padding:18px 4px; font-size:12px; color:var(--ink-muted); text-align:center; }
+    .dial-card.co-nodata .dial-value { color:var(--ink-muted) !important; }
+    .dial-card.co-nodata .dial-fill { opacity:0; }
     .scope-menu button { display:block; width:100%; text-align:start; background:none; border:none; font-family:inherit; font-size:12.5px; color:var(--ink-secondary); padding:8px 10px; border-radius:7px; cursor:pointer; }
     .scope-menu button:hover { background:var(--blue-soft); color:var(--blue); }
     /* Simulated incoming call */
@@ -1279,6 +1287,7 @@
         <a href="lead-detail.html" class="sb-item enabled"><span class="material-symbols-outlined">leaderboard</span>Leads</a>
         <a href="customer-360.html?view=accounts" class="sb-item enabled" id="navAccounts"><span class="material-symbols-outlined">business</span>Accounts</a>
         <a href="customer-360.html?view=contacts" class="sb-item enabled" id="navContacts"><span class="material-symbols-outlined">person</span>Contacts</a>
+        <a href="#" class="sb-item enabled" id="navDevices" onclick="ccShowToast('Devices list is not in this prototype yet');return false"><span class="material-symbols-outlined">directions_car</span>Devices</a>
       </nav>
     </aside>
 
@@ -1326,6 +1335,17 @@
               <div class="scope-menu" id="scopeMenu">
                 <button onclick="setScope('Call Centre-owned leads')">Call Centre-owned leads</button>
                 <button onclick="setScope('All inbound leads')">All inbound leads</button>
+              </div>
+            </div>
+            <div class="scope-wrap co-wrap">
+              <button class="scope-dd" onclick="toggleCo(event)" aria-haspopup="true" aria-expanded="false"><span class="material-symbols-outlined">business</span> Company: <strong id="coVal">Exeed, Lepas UAE, MHERO UAE</strong> <span class="material-symbols-outlined" style="font-size:18px;margin-inline-start:-2px">expand_more</span></button>
+              <span class="scope-info-wrap" tabindex="0"><span class="scope-info material-symbols-outlined">info</span>
+                <div class="scope-tip">Company controls which company's leads power the KPIs, the lead queue and the lists below.</div>
+              </span>
+              <div class="scope-menu co-menu" id="coMenu">
+                <label class="co-opt"><input type="checkbox" value="Exeed" checked onchange="setCo(this)">Exeed</label>
+                <label class="co-opt"><input type="checkbox" value="Lepas UAE" checked onchange="setCo(this)">Lepas UAE</label>
+                <label class="co-opt"><input type="checkbox" value="MHERO UAE" checked onchange="setCo(this)">MHERO UAE</label>
               </div>
             </div>
             <div class="date-filter-wrap">
@@ -1433,7 +1453,7 @@
               </div>
               <div class="dial-sub">Target 95%</div>
             </div>
-            <div class="dial-card clk" onclick="openKpi('returned')">
+            <div class="dial-card clk" onclick="openKpi('returnRate')">
               <div class="dial-label">Return Rate</div>
               <div class="dial-wrap">
                 <svg class="dial-svg" viewBox="0 0 120 65">
@@ -1471,8 +1491,8 @@
             <div class="metric-card clk" onclick="openKpi('pool')"><div class="mc-lbl">Unassigned Lead Pool</div><div class="mc-val">5</div><div class="mc-sub">Team-owned, not yet assigned</div></div>
             <div class="metric-card clk" onclick="openKpi('assigned')"><div class="mc-lbl">Leads Assigned</div><div class="mc-val">5</div><div class="mc-sub">Call Centre-owned only</div></div>
             <div class="metric-card clk" onclick="openKpi('notActioned')"><div class="mc-lbl">Not Actioned</div><div class="mc-val txt-red">5</div><div class="mc-sub">Action first</div></div>
-            <div class="metric-card clk" onclick="openKpi('callbacks')"><div class="mc-lbl">Callbacks Due</div><div class="mc-val">2</div><div class="mc-sub">1 overdue</div></div>
-            <div class="metric-card clk" onclick="openKpi('contact')"><div class="mc-lbl">Contact</div><div class="mc-val txt-green">2</div><div class="mc-sub">100% qualified</div></div>
+            <div class="metric-card clk" onclick="openKpi('callbacks')"><div class="mc-lbl">Callbacks Due</div><div class="mc-val">2</div><div class="mc-sub" id="mcCbSub">1 overdue</div></div>
+            <div class="metric-card clk" onclick="openKpi('contact')"><div class="mc-lbl">Contact</div><div class="mc-val txt-green">2</div><div class="mc-sub" id="mcContactSub">In contact stage &middot; 100% qualified</div></div>
             <div class="metric-card clk" onclick="openKpi('returned')"><div class="mc-lbl">Returned by Sales</div><div class="mc-val">2</div><div class="mc-sub">Fix and resend</div></div>
             <div class="metric-card clk" onclick="openKpi('aht')"><div class="mc-lbl">AHT &middot; Qual &middot; Return</div><div class="mc-val" style="font-size:19px">4m 05s</div><div class="mc-sub">Qual 88% &middot; Return 3%</div></div>
             <div class="metric-card clk" onclick="openKpi('lost')" style="background:var(--red-soft);border-color:#f4cfcf"><div class="mc-lbl">Lost Leads</div><div class="mc-val txt-red">1</div><div class="mc-sub">Separated from queue</div></div>
@@ -1482,7 +1502,7 @@
         <!-- Lead queue (full width) -->
         <div class="q-panel">
             <div class="q-head">
-              <div class="q-head-left"><h3>Lead queue</h3><span class="q-cnt">5 of 5 &middot; sorted by urgency</span></div>
+              <div class="q-head-left"><h3>Lead queue</h3><span class="q-cnt">7 of 7 &middot; sorted by urgency</span></div>
               <div class="q-head-right" style="position:relative">
                 <button class="qac-btn" onclick="qacToggle(event)"><span class="material-symbols-outlined">view_column</span><span>Add column</span></button>
                 <div class="qac-menu" id="qacMenu">
@@ -1497,7 +1517,7 @@
             </div>
             <div class="q-filters">
               <span class="material-symbols-outlined">filter_list</span>
-              <button class="qt on" data-f="all" onclick="filterLeadQueue(this)">All &middot; 5</button>
+              <button class="qt on" data-f="all" onclick="filterLeadQueue(this)">All &middot; 7</button>
               <button class="qt" data-f="New" onclick="filterLeadQueue(this)">New</button>
               <button class="qt" data-f="Not Actioned" onclick="filterLeadQueue(this)">Not Actioned</button>
               <button class="qt" data-f="Callback" onclick="filterLeadQueue(this)">Callback</button>
@@ -1507,7 +1527,7 @@
             </div>
             <table class="qt-table" id="qtTableEl">
               <thead><tr>
-                <th>Lead</th><th>Status</th><th>Source</th><th>Model</th><th>SLA</th><th>Qual %</th><th>Next Action</th>
+                <th>Lead</th><th>Status</th><th>Source</th><th>Model</th><th>SLA</th><th>Company</th><th>Qual %</th><th>Next Action</th>
               </tr></thead>
               <tbody>
                 <tr class="urg">
@@ -1515,6 +1535,7 @@
                   <td><span class="st-badge na">Not Actioned</span></td>
                   <td>800 Number</td><td><span class="mdl">EXEED LX</span></td>
                   <td><span class="sla-tag brch"><span class="blink"></span>8m left</span></td>
+                  <td>Exeed</td>
                   <td><span class="pct-r">20%</span></td>
                   <td><a class="q-next" href="lead-detail.html?lead=Meera+Shah&copilot=1">Start call &rsaquo;</a></td>
                 </tr>
@@ -1523,6 +1544,7 @@
                   <td><span class="st-badge con">Contact</span></td>
                   <td>800 Number</td><td><span class="mdl">EXEED LX</span></td>
                   <td><span class="sla-tag ok">25m left</span></td>
+                  <td>Exeed</td>
                   <td><span class="pct-g">100%</span></td>
                   <td><a class="q-next" href="lead-detail.html?lead=Sam+Fadi">Hand over to Sales &rsaquo;</a></td>
                 </tr>
@@ -1531,6 +1553,7 @@
                   <td><span class="st-badge ret">Returned</span></td>
                   <td>Call Center Inbound</td><td><span class="mdl">EXEED LX</span></td>
                   <td><span class="sla-tag wrn">30m left</span></td>
+                  <td>Exeed</td>
                   <td><span class="pct-a">90%</span></td>
                   <td><a class="q-next" href="lead-detail.html?lead=Sara+Ali">Complete missing field &rsaquo;</a></td>
                 </tr>
@@ -1539,6 +1562,7 @@
                   <td><span class="st-badge ret">Returned</span></td>
                   <td>Manual CC Queue</td><td><span class="mdl">EXEED LX</span></td>
                   <td><span class="sla-tag wrn">30m left</span></td>
+                  <td>Exeed</td>
                   <td><span class="pct-a">70%</span></td>
                   <td><a class="q-next" href="lead-detail.html?lead=Mira+Khaled">Verify number &rsaquo;</a></td>
                 </tr>
@@ -1547,8 +1571,27 @@
                   <td><span class="st-badge con">Contact</span></td>
                   <td>Call Center Inbound</td><td><span class="mdl">EXEED LX</span></td>
                   <td><span class="sla-tag ok">250m left</span></td>
+                  <td>Exeed</td>
                   <td><span class="pct-g">100%</span></td>
                   <td><a class="q-next" href="lead-detail.html?lead=Dana+Alwan">Hand over to Sales &rsaquo;</a></td>
+                </tr>
+                <tr>
+                  <td><div class="c-name">Reem Al Hashimi</div><div class="c-id">L-2026-06022</div></td>
+                  <td><span class="st-badge new">New</span></td>
+                  <td>Book a demo</td><td><span class="mdl">LEPAS L8</span></td>
+                  <td><span class="sla-tag ok">1h 10m left</span></td>
+                  <td>Lepas UAE</td>
+                  <td><span class="pct-r">0%</span></td>
+                  <td><a class="q-next" href="lead-detail.html?lead=Reem+Al+Hashimi&copilot=1">Start call &rsaquo;</a></td>
+                </tr>
+                <tr>
+                  <td><div class="c-name">Yousef Rahman</div><div class="c-id">L-2026-06021</div></td>
+                  <td><span class="st-badge new">New</span></td>
+                  <td></td><td></td>
+                  <td>-</td>
+                  <td>MHERO UAE</td>
+                  <td>-</td>
+                  <td>TBD</td>
                 </tr>
               </tbody>
             </table>
@@ -1559,20 +1602,20 @@
           <div class="sc">
             <div class="sc-head clk" onclick="openKpi('callbacks')">
               <h4><span class="material-symbols-outlined" style="color:var(--amber)">schedule</span> Callbacks due</h4>
-              <span class="sc-cnt">12</span>
+              <span class="sc-cnt" id="scCbCnt">12</span>
             </div>
-            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Farida Zohra</span><span class="tc urg">Overdue</span></div><div class="r-detail">No answer &times; 3 &middot; Escalate</div><a href="lead-detail.html?lead=Farida+Zohra&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
-            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Anita Wong</span><span class="tc urg">Overdue</span></div><div class="r-detail">No answer &middot; Retry</div><a href="lead-detail.html?lead=Anita+Wong&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
-            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Aisha Khalifa</span><span class="tc urg">Overdue</span></div><div class="r-detail">No answer &times; 2 &middot; Prefers evenings</div><a href="lead-detail.html?lead=Aisha+Khalifa&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
-            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Layan Otaibi</span><span class="tc norm">08:35</span></div><div class="r-detail">Callback requested &middot; Hot &mdash; quick</div><a href="lead-detail.html?lead=Layan+Otaibi&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
-            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Linda George</span><span class="tc norm">08:40</span></div><div class="r-detail">Requested callback &middot; Wants LX walkthrough</div><a href="lead-detail.html?lead=Linda+George&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
-            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Karam Halabi</span><span class="tc norm">08:45</span></div><div class="r-detail">Requested demo &middot; Hot</div><a href="lead-detail.html?lead=Karam+Halabi&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
+            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Farida Zohra</span><span class="tc urg">Overdue</span></div><div class="r-type">Followup</div><div class="r-detail">No answer &times; 3 &middot; Escalate</div><a href="lead-detail.html?lead=Farida+Zohra&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
+            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Anita Wong</span><span class="tc urg">Overdue</span></div><div class="r-type">Followup</div><div class="r-detail">No answer &middot; Retry</div><a href="lead-detail.html?lead=Anita+Wong&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
+            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Aisha Khalifa</span><span class="tc urg">Overdue</span></div><div class="r-type">Other</div><div class="r-detail">No answer &times; 2 &middot; Prefers evenings</div><a href="lead-detail.html?lead=Aisha+Khalifa&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
+            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Layan Otaibi</span><span class="tc norm">08:35</span></div><div class="r-type">Visit</div><div class="r-detail">Callback requested &middot; Hot &mdash; quick</div><a href="lead-detail.html?lead=Layan+Otaibi&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
+            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Linda George</span><span class="tc norm">08:40</span></div><div class="r-type">Test Drive</div><div class="r-detail">Requested callback &middot; Wants LX walkthrough</div><a href="lead-detail.html?lead=Linda+George&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
+            <div class="sc-row"><div class="sc-row-top"><span class="r-name">Karam Halabi</span><span class="tc norm">08:45</span></div><div class="r-type">Test Drive</div><div class="r-detail">Requested demo &middot; Hot</div><a href="lead-detail.html?lead=Karam+Halabi&copilot=1" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">call</span> Callback now</a></div>
           </div>
 
           <div class="sc">
             <div class="sc-head clk" onclick="openKpi('contact')">
               <h4><span class="material-symbols-outlined" style="color:var(--green)">check_circle</span> Contact</h4>
-              <span class="sc-cnt">2 &middot; 100% qualified</span>
+              <span class="sc-cnt" id="scConCnt">2 &middot; 100% qualified</span>
             </div>
             <div class="sc-row"><div class="sc-row-top"><span class="r-name">Sam Fadi</span><span class="qb">Contact</span></div><div class="r-detail">EXEED LX &middot; 800 Number</div><a href="lead-detail.html?lead=Sam+Fadi" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">send</span> Hand over to Sales</a></div>
             <div class="sc-row"><div class="sc-row-top"><span class="r-name">Dana Alwan</span><span class="qb">Contact</span></div><div class="r-detail">EXEED LX &middot; Call Center Inbound</div><a href="lead-detail.html?lead=Dana+Alwan" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">send</span> Hand over to Sales</a></div>
@@ -1581,7 +1624,7 @@
           <div class="sc">
             <div class="sc-head clk" onclick="openKpi('returned')">
               <h4><span class="material-symbols-outlined" style="color:var(--blue)">undo</span> Returned by sales</h4>
-              <span class="sc-cnt">2</span>
+              <span class="sc-cnt" id="scRetCnt">2</span>
             </div>
             <div class="sc-row"><div class="sc-row-top"><span class="r-name">Sara Ali</span></div><div class="rr-reason">Reason: Missing preferred showroom</div><div class="rr-miss">90% complete &middot; Cannot resend until fixed</div><a href="lead-detail.html?lead=Sara+Ali" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">build</span> Fix &amp; resend</a></div>
             <div class="sc-row"><div class="sc-row-top"><span class="r-name">Mira Khaled</span></div><div class="rr-reason">Reason: Wrong contact number</div><div class="rr-miss">70% complete &middot; Cannot resend until fixed</div><a href="lead-detail.html?lead=Mira+Khaled" class="r-link"><span class="material-symbols-outlined" style="font-size:13px">build</span> Fix &amp; resend</a></div>
@@ -1795,49 +1838,55 @@
 
   <script>
     // ── KPI drill-down data (content ported from call-center-agent dashboard) ──
+    // Company of each sample lead (Company filter). Leads not listed belong to Exeed.
+    var LEAD_CO = { 'Diego Alvarez':'Lepas UAE', 'Ranya Al Amir':'Lepas UAE', 'Huda Baker':'Lepas UAE', 'Anita Wong':'Lepas UAE', 'Karam Halabi':'Lepas UAE', 'Reem Al Hashimi':'Lepas UAE',
+      'Hana Barakat':'MHERO UAE', 'Omar Zaki':'MHERO UAE', 'Naif Alavi':'MHERO UAE', 'Layan Otaibi':'MHERO UAE', 'Yousef Rahman':'MHERO UAE' };
+    function coOf(n){ return LEAD_CO[n] || 'Exeed'; }
+    function CO(n){ return coOf(n); }
     function L(n, id){ return '<div class="dd-nm">'+n+'</div>'+(id?'<div class="dd-id">'+id+'</div>':''); }
-    function T(t){ return '<span class="temp '+t.toLowerCase()+'">'+t+'</span>'; }
+    function T(t){ return t ? '<span class="temp '+t.toLowerCase()+'">'+t+'</span>' : E(''); }
+    function E(x){ return x ? x : '<span style="color:var(--ink-muted)">&mdash;</span>'; }
     function P(n){ var c = n>=100?'pct-g':(n>=60?'pct-a':'pct-r'); return '<span class="'+c+'">'+n+'%</span>'; }
     function A(x){ return '<a class="dd-link" href="lead-detail.html">'+x+' &rsaquo;</a>'; }
     function RED(x){ return '<span class="dd-red">'+x+'</span>'; }
     function M(x){ return '<span class="mono">'+x+'</span>'; }
     var KPI = {
       c1cAll: { t:'Customer 1st Contact — SLA breaches', s:'All Call Center leads, including the unassigned pool', c:'4 records',
-        head:'<th>Lead</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Owner</th><th></th>',
+        head:'<th>Lead</th><th>Temp</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Customer 1st Contact</th><th>SLA Status</th><th>Owner</th><th></th>',
         rows:[
-          [L('Ali Kassem'),'Customer 1st Contact',M('10:15'),RED('12m'),'Rahul Krishnan',A('Open')],
-          [L('Farida Zohra'),'Customer 1st Contact',M('09:40'),RED('40m'),'Aisha Hussein',A('Open')],
-          [L('Diego Alvarez'),'Customer 1st Contact',M('10:30'),RED('30m'),'Fadi Haddad',A('Open')],
-          [L('Zayed Al Nuaimi'),'Customer 1st Contact',M('09:10'),RED('5 min'),'Unassigned',A('Open')]
+          [L('Ali Kassem'),T('Warm'),'Customer 1st Contact',M('10:15'),RED('12m'),M('2026-06-30 10:27'),RED('Breached'),'Rahul Krishnan',A('Open')],
+          [L('Farida Zohra'),T('Hot'),'Customer 1st Contact',M('09:40'),RED('40m'),E(''),RED('Breached'),'Aisha Hussein',A('Open')],
+          [L('Diego Alvarez'),T('Cold'),'Customer 1st Contact',M('10:30'),RED('30m'),M('2026-06-30 11:00'),RED('Breached'),'Fadi Haddad',A('Open')],
+          [L('Zayed Al Nuaimi'),T('Hot'),'Customer 1st Contact',M('09:10'),RED('5 min'),E(''),RED('Breached'),'Unassigned',A('Open')]
         ] },
       pool: { t:'Unassigned lead pool', s:'Team-owned, not yet assigned', c:'5 records',
-        head:'<th>Lead</th><th>Temp</th><th>Source</th><th>Stage</th><th>SLA</th><th>Qual %</th><th>Next Action</th>',
+        head:'<th>Lead</th><th>Temp</th><th>Source</th><th>Stage</th><th>SLA</th><th>Qual %</th><th>Next Action</th><th>Channel</th><th>Company</th><th></th>',
         rows:[
-          [L('Zayed Al Nuaimi','L-2026-06015'),T('Hot'),'Call Center Inbound','New',RED('5 min overdue'),P(0),'Assign to agent — SLA breached'],
-          [L('Hana Barakat','L-2026-06016'),T('Warm'),'800 Number','New','<span class="dd-amber">4 min left</span>',P(0),'Assign to agent — SLA due soon'],
-          [L('Ranya Al Amir','L-2026-06017'),T('Warm'),'Campaign Callback','New','22 min left',P(0),'Assign to agent'],
-          [L('Bassel Nasr','L-2026-06012'),T('Warm'),'Manual CC Queue','New','1h left',P(0),'Assign to agent'],
-          [L('Omar Zaki','L-2026-06019'),T('Cold'),'Website','New','1h 20m left',P(0),'Assign to agent']
+          [L('Zayed Al Nuaimi','L-2026-06015'),T('Hot'),'Call Center Inbound','New',RED('5 min overdue'),P(0),'Assign to agent — SLA breached','Phone',CO('Zayed Al Nuaimi'),A('Transfer ownership')],
+          [L('Hana Barakat','L-2026-06016'),T('Warm'),'800 Number','New','<span class="dd-amber">4 min left</span>',P(0),'Assign to agent — SLA due soon','Phone',CO('Hana Barakat'),A('Transfer ownership')],
+          [L('Ranya Al Amir','L-2026-06017'),T('Warm'),'Campaign Callback','New','22 min left',P(0),'Assign to agent','Phone',CO('Ranya Al Amir'),A('Transfer ownership')],
+          [L('Bassel Nasr','L-2026-06012'),T('Warm'),'Manual CC Queue','New','1h left',P(0),'Assign to agent','Phone',CO('Bassel Nasr'),A('Transfer ownership')],
+          [L('Omar Zaki','L-2026-06019'),T('Cold'),'Website','New','1h 20m left',P(0),'Assign to agent','Website',CO('Omar Zaki'),A('Transfer ownership')]
         ] },
       c1c: { t:'Customer 1st Contact - Owned', s:'', c:'3 records',
-        head:'<th>Lead</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Owner</th><th></th>',
+        head:'<th>Lead</th><th>Temp</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Customer 1st Contact</th><th>SLA Status</th><th>Owner</th><th></th>',
         rows:[
-          [L('Ali Kassem'),'Customer 1st Contact',M('10:15'),RED('12m'),'Rahul Krishnan',A('Open')],
-          [L('Farida Zohra'),'Customer 1st Contact',M('09:40'),RED('40m'),'Aisha Hussein',A('Open')],
-          [L('Diego Alvarez'),'Customer 1st Contact',M('10:30'),RED('30m'),'Fadi Haddad',A('Open')]
+          [L('Ali Kassem'),T('Warm'),'Customer 1st Contact',M('10:15'),RED('12m'),M('2026-06-30 10:27'),RED('Breached'),'Rahul Krishnan',A('Open')],
+          [L('Farida Zohra'),T('Hot'),'Customer 1st Contact',M('09:40'),RED('40m'),E(''),RED('Breached'),'Aisha Hussein',A('Open')],
+          [L('Diego Alvarez'),T('Cold'),'Customer 1st Contact',M('10:30'),RED('30m'),M('2026-06-30 11:00'),RED('Breached'),'Fadi Haddad',A('Open')]
         ] },
-      showroom: { t:'Assigned to Showroom — SLA breaches', s:'', c:'2 records',
-        head:'<th>Lead</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Owner</th><th></th>',
+      showroom: { t:'Assigned to Showroom — SLA breaches', s:'Leads moved off the default UAE business unit', c:'2 records',
+        head:'<th>Lead</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Assigned to Showroom</th><th>Location</th><th>Owner</th><th></th>',
         rows:[
-          [L('Sara Ali'),'Assigned to Showroom',M('09:30'),RED('1h'),'Nadia Al Suwaidi',A('Open')],
-          [L('Mira Khaled'),'Assigned to Showroom',M('10:05'),RED('25m'),'Nadia Al Suwaidi',A('Open')]
+          [L('Sara Ali'),'Assigned to Showroom',M('09:30'),RED('1h'),M('2026-06-30 10:30'),'UAE EXEED - Dubai SZR Workshop','Nadia Al Suwaidi',A('Open')],
+          [L('Mira Khaled'),'Assigned to Showroom',M('10:05'),RED('25m'),E(''),'Abu Dhabi','Nadia Al Suwaidi',A('Open')]
         ] },
       open3d: { t:'Open leads > 3 days', s:'', c:'3 records',
-        head:'<th>Lead</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Owner</th>',
+        head:'<th>Lead</th><th>Temp</th><th>SLA Type</th><th>Due Time</th><th>Breach Duration</th><th>Owner</th><th>Created On</th><th>Source</th><th>Location</th>',
         rows:[
-          [L('Talal Baig'),'Lead Assignment → CA','3d ago',RED('4d'),'Karim Mostafa'],
-          [L('Huda Baker'),'Lead Assignment → CA','4d ago',RED('11d'),'Talal Baig'],
-          [L('Naif Alavi'),'Customer 1st Contact','3d ago',RED('6d'),'Omar Al Khoury']
+          [L('Talal Baig','L-2026-06008'),T('Warm'),'Lead Assignment → CA','3d ago',RED('4d'),'Karim Mostafa',M('2026-06-23'),'Contact Form','UAE EXEED - Dubai SZR Workshop'],
+          [L('Huda Baker','L-2026-05018'),T('Warm'),'Lead Assignment → CA','4d ago',RED('11d'),'Talal Baig',M('2026-06-15'),'Test Drive','Abu Dhabi'],
+          [L('Naif Alavi','L-2026-05031'),T('Cold'),'Customer 1st Contact','3d ago',RED('6d'),'Omar Al Khoury',M('2026-06-21'),'Branded Merchandise','MHERO Dubai Deira showroom']
         ] },
       returned: { t:'Returned by Sales', s:'Complete missing information before resending', c:'2 records',
         head:'<th>Lead</th><th>Temp</th><th>Source</th><th>Return Reason</th><th>Qual %</th><th>Next Action</th><th>Owner</th><th></th>',
@@ -1855,13 +1904,15 @@
           [L('Dana Alwan','L-2026-06013'),T('Warm'),'Call Center Inbound',M('4m 20s'),P(100)]
         ] },
       assigned: { t:'My assigned leads', s:'Call Center owned only', c:'5 records',
-        head:'<th>Lead</th><th>Temp</th><th>Source</th><th>Stage</th><th>SLA</th><th>Qual %</th><th>Next Action</th><th>Routing</th><th></th>',
+        head:'<th>Lead</th><th>Temp</th><th>Source</th><th>Stage</th><th>SLA</th><th>Qual %</th><th>Next Action</th><th>Routing</th><th>Contacted</th><th>Company</th><th></th>',
         rows:[
-          [L('Meera Shah','L-2026-06002'),T('Hot'),'800 Number','Contact',RED('8 min left'),P(20),A('Start call'),'Call center',A('Start call')],
-          [L('Sam Fadi','L-2026-06006'),T('Hot'),'800 Number','Contact','25 min left',P(100),A('Hand over to Sales'),'Call center',A('Start call')],
-          [L('Sara Ali','L-2026-06101'),T('Warm'),'Call Center Inbound','Contact','30 min left',P(90),A('Complete missing field'),'Returned by sales',A('Start call')],
-          [L('Mira Khaled','L-2026-06102'),T('Warm'),'Manual CC Queue','Contact','30 min left',P(70),A('Verify number'),'Returned by sales',A('Start call')],
-          [L('Dana Alwan','L-2026-06013'),T('Warm'),'Call Center Inbound','Contact','4h 10m left',P(100),A('Hand over to Sales'),'Call center',A('Start call')]
+          [L('Meera Shah','L-2026-06002'),T('Hot'),'800 Number','Contact',RED('8 min left'),P(20),A('Start call'),'Call center','No',CO('Meera Shah'),A('Start call')],
+          [L('Sam Fadi','L-2026-06006'),T('Hot'),'800 Number','Contact','25 min left',P(100),A('Hand over to Sales'),'Call center','Yes',CO('Sam Fadi'),A('Start call')],
+          [L('Sara Ali','L-2026-06101'),T('Warm'),'Call Center Inbound','Contact','30 min left',P(90),A('Complete missing field'),'Returned by sales','Yes',CO('Sara Ali'),A('Start call')],
+          [L('Mira Khaled','L-2026-06102'),T('Warm'),'Manual CC Queue','Contact','30 min left',P(70),A('Verify number'),'Returned by sales','Yes',CO('Mira Khaled'),A('Start call')],
+          [L('Dana Alwan','L-2026-06013'),T('Warm'),'Call Center Inbound','Contact','4h 10m left',P(100),A('Hand over to Sales'),'Call center','Yes',CO('Dana Alwan'),A('Start call')],
+          [L('Reem Al Hashimi','L-2026-06022'),T('Warm'),'Book a demo','New','1h 10m left',P(0),A('Start call'),'Call center','No',CO('Reem Al Hashimi'),A('Start call')],
+          [L('Yousef Rahman','L-2026-06021'),T(''),E(''),'New',E(''),E(''),'TBD','Call center','No',CO('Yousef Rahman'),A('Start call')]
         ] },
       notActioned: { t:'Not actioned', s:'Action these first — sorted by SLA remaining', c:'5 records',
         head:'<th>Lead</th><th>Temp</th><th>Source</th><th>SLA</th><th>Channel</th><th>Next Action</th><th>Routing</th><th></th>',
@@ -1876,20 +1927,22 @@
         head:'<th>Customer</th><th>Phone</th><th>Due</th><th>Previous Outcome</th><th>Notes</th><th></th>',
         rows:[
           [L('Aisha Khalifa','CB-1001'),M('+971 50 887 6631'),RED('30 min overdue'),'No answer × 2','Prefers evenings',A('Call back')],
-          [L('Karam Halabi','CB-1011'),M('+971 50 998 8877'),'<span class="dd-amber">15 min</span>','Requested demo','Hot',A('Call back')]
+          [L('Karam Halabi','CB-1011'),M('+971 50 998 8877'),'<span class="dd-amber">15 min</span>','Requested demo','Hot',A('Call back')],
+          [L('Linda George','CB-1012'),M('+971 50 000 1234'),'1h','Test drive completed','Auto-created from Test Drive',A('Call back')]
         ] },
-      contact: { t:'Contact', s:'Only fully qualified leads appear here', c:'2 records',
+      contact: { t:'Contact', s:'Owned leads currently in contact stage · Only fully qualified leads appear here', c:'2 records',
         head:'<th>Lead</th><th>Temp</th><th>Source</th><th>Model</th><th>Qual %</th><th>Next Action</th><th>Routing</th><th></th>',
         rows:[
           [L('Sam Fadi','L-2026-06006'),T('Hot'),'800 Number','EXEED LX',P(100),A('Hand over to Sales'),'Call center',A('Hand over to Sales')],
           [L('Dana Alwan','L-2026-06013'),T('Warm'),'Call Center Inbound','EXEED LX',P(100),A('Hand over to Sales'),'Call center',A('Hand over to Sales')]
         ] },
       lost: { t:'Lost leads', s:'Separated from active queue', c:'1 record',
-        head:'<th>Lead</th><th>Source</th><th>Stage</th><th>Lost Reason</th><th>Days Idle</th><th>Owner</th><th></th>',
+        head:'<th>Lead</th><th>Source</th><th>Channel</th><th>Stage</th><th>Lost Reason</th><th>Days Idle</th><th>Owner</th><th></th>',
         rows:[
-          [L('Nabil Farha','L-2026-07006'),'800 Number','Contact','Duplicate','15d','Nadia Al Suwaidi',A('Open')]
+          [L('Nabil Farha','L-2026-07006'),'800 Number','Phone','Contact','Duplicate','15d','Nadia Al Suwaidi',A('Open')]
         ] }
     };
+    KPI.returnRate = { t:KPI.returned.t, s:'Owned or CCA-tagged leads returned to the call center', c:KPI.returned.c, head:KPI.returned.head, rows:KPI.returned.rows };
     var ddCols = [], ddHidden = {}, ddCurrent = null;
     function ddEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function ddCopy(btn, id){
@@ -1917,7 +1970,7 @@
       var h = '<thead><tr>' + ddCols.map(function(c, i){
         return ddHidden[i] ? '' : '<th' + ((c||'').length > 14 ? ' class="wrap"' : '') + '>' + (c || '') + '</th>';
       }).join('') + '</tr></thead><tbody>';
-      d.rows.forEach(function(r){
+      ddRows(d).forEach(function(r){
         var nm = ''; var mm = String(r[0]).match(/class="dd-nm">([^<]+)</); if (mm) nm = mm[1];
         // the lead cell carried name and id together; the id is its own column now
         var id = ''; var im = String(r[0]).match(/class="dd-id">([^<]+)</); if (im) id = im[1];
@@ -1942,7 +1995,7 @@
       ddCurrent = d; ddHidden = {};
       document.getElementById('ddTitle').textContent = d.t;
       document.getElementById('ddSub').textContent = d.s;
-      document.getElementById('ddCount').textContent = d.c;
+      document.getElementById('ddCount').textContent = ddCountText(d);
       var heads = (d.head.match(/<th[^>]*>(.*?)<\/th>/g) || []).map(function(t){ return t.replace(/<\/?th[^>]*>/g, ''); });
       heads.splice(1, 0, 'Lead ID');
       ddCols = heads;
@@ -2309,6 +2362,81 @@
       if (!q){ var qm = document.getElementById('qacMenu'); if (qm) qm.classList.remove('open'); }
     });
 
+    // ── Company filter: which companies' leads power the KPIs, the lead queue and the lists ──
+    var CO_ALL = ['Exeed', 'Lepas UAE', 'MHERO UAE'];
+    var coSel = { 'Exeed': true, 'Lepas UAE': true, 'MHERO UAE': true };
+    function toggleCo(e){ if(e) e.stopPropagation(); var m = document.getElementById('coMenu'); m.classList.toggle('open'); var b = m.parentNode.querySelector('.scope-dd'); if (b) b.setAttribute('aria-expanded', m.classList.contains('open')); }
+    function setCo(box){
+      var on = CO_ALL.filter(function(c){ return c === box.value ? box.checked : coSel[c]; });
+      if (!on.length) { box.checked = true; ccShowToast('Select at least one company'); return; }
+      coSel = {}; on.forEach(function(c){ coSel[c] = true; });
+      document.getElementById('coVal').textContent = on.join(', ');
+      applyCo();
+    }
+    document.addEventListener('click', function(e){
+      var w = e.target.closest ? e.target.closest('.co-wrap') : null;
+      if (!w){ var m = document.getElementById('coMenu'); if (m) m.classList.remove('open'); }
+    });
+    function ddRows(d){ return d.rows.filter(function(r){ var m = String(r[0]).match(/class="dd-nm">([^<]+)</); return !m || coSel[coOf(m[1])]; }); }
+    function ddCountText(d){
+      var n = ddRows(d).length, c = String(d.c);
+      if (/^\d+ records?$/.test(c)) return n + (n === 1 ? ' record' : ' records');
+      if (/^\d+ callbacks?$/.test(c)) return n + (n === 1 ? ' callback' : ' callbacks');
+      return c.replace(/^\d+/, n);
+    }
+    // Gauges per company; null = no leads for that company yet (shows 0% with an empty arc)
+    var CO_GAUGE = {
+      c1c:        { 'Exeed': 92, 'Lepas UAE': 89, 'MHERO UAE': null },
+      c1cAll:     { 'Exeed': 88, 'Lepas UAE': 85, 'MHERO UAE': null },
+      showroom:   { 'Exeed': 91, 'Lepas UAE': 94, 'MHERO UAE': null },
+      returnRate: { 'Exeed': 50, 'Lepas UAE': 40, 'MHERO UAE': null },
+      aht:        { 'Exeed': 76, 'Lepas UAE': 81, 'MHERO UAE': null }
+    };
+    var coOrig = null;
+    function applyCo(){
+      var all = CO_ALL.every(function(c){ return coSel[c]; });
+      // KPI gauges
+      document.querySelectorAll('.dial-card[onclick]').forEach(function(card){
+        var k = (card.getAttribute('onclick').match(/openKpi\('([^']+)'\)/) || [])[1], g = CO_GAUGE[k]; if (!g) return;
+        var val = card.querySelector('.dial-value'), arc = card.querySelector('.dial-fill');
+        if (card.__orig == null) card.__orig = { v: parseFloat(I18N.text(val)), o: arc.getAttribute('stroke-dashoffset') };
+        var vals = CO_ALL.filter(function(c){ return coSel[c] && g[c] != null; }).map(function(c){ return g[c]; });
+        var v = all ? card.__orig.v : (vals.length ? Math.round(vals.reduce(function(a, b){ return a + b; }, 0) / vals.length) : 0);
+        val.textContent = v + '%';
+        arc.setAttribute('stroke-dashoffset', all ? card.__orig.o : (157 * (1 - v / 100)).toFixed(2));
+        card.classList.toggle('co-nodata', !all && !vals.length);
+      });
+      // Count cards follow the leads in their drawer
+      document.querySelectorAll('.metric-card[onclick]').forEach(function(card){
+        var k = (card.getAttribute('onclick').match(/openKpi\('([^']+)'\)/) || [])[1], v = card.querySelector('.mc-val');
+        if (!KPI[k] || !v || !/^\d+$/.test(I18N.text(v).trim())) return;
+        v.textContent = ddRows(KPI[k]).length;
+      });
+      var od = ddRows(KPI.callbacks).filter(function(r){ return /overdue/.test(r[2]); }).length, cbSub = document.getElementById('mcCbSub');
+      if (cbSub) cbSub.textContent = od + ' overdue';
+      var nCon = ddRows(KPI.contact).length, sub = document.getElementById('mcContactSub');
+      if (sub) sub.innerHTML = nCon ? 'In contact stage &middot; 100% qualified' : 'In contact stage';
+      // Lists below: callbacks, contact, returned by sales
+      function panel(cntId, emptyText, fmt){
+        var cnt = document.getElementById(cntId); if (!cnt) return;
+        var sc = cnt.closest('.sc'), rows = sc.querySelectorAll('.sc-row'), shown = 0;
+        if (cnt.__orig == null) cnt.__orig = parseInt(I18N.text(cnt), 10);
+        rows.forEach(function(r){ var on = !!coSel[coOf(I18N.text(r.querySelector('.r-name')).trim())]; r.style.display = on ? '' : 'none'; if (on) shown++; });
+        var em = sc.querySelector('.sc-empty');
+        if (!shown && emptyText) { if (!em) { em = document.createElement('div'); em.className = 'sc-empty'; em.textContent = emptyText; sc.appendChild(em); } em.style.display = ''; }
+        else if (em) em.style.display = 'none';
+        cnt.innerHTML = fmt(shown, rows.length - shown, cnt.__orig);
+      }
+      panel('scCbCnt', 'No callbacks due.', function(n, hidden, orig){ return String(hidden ? n : orig); });
+      panel('scConCnt', 'No leads in contact stage.', function(n){ return n ? n + ' &middot; 100% qualified' : '0'; });
+      panel('scRetCnt', 'No leads returned by sales.', function(n){ return String(n); });
+      // Lead queue, keeping the status filter that is on
+      var on = document.querySelector('.q-filters .qt.on'); if (on) filterLeadQueue(on);
+      if (ddCurrent && document.getElementById('ddPanel').classList.contains('open')) { document.getElementById('ddCount').textContent = ddCountText(ddCurrent); ddRender(); }
+    }
+
+    document.addEventListener('DOMContentLoaded', applyCo);
+
     // ── Lead queue: status filter ──
     function filterLeadQueue(btn){
       var bar = btn.parentNode;
@@ -2318,8 +2446,11 @@
       var tbl = document.getElementById('qtTableEl');
       var tbody = tbl.querySelector('tbody');
       var rows = tbody.querySelectorAll('tr:not(.lq-empty)');
-      var shown = 0, total = rows.length;
+      var shown = 0, total = 0;
       rows.forEach(function(r){
+        var nmEl = r.querySelector('.c-name'), inCo = !nmEl || !!coSel[coOf(I18N.text(nmEl).trim())];
+        if (!inCo) { r.style.display = 'none'; return; }
+        total++;
         var badge = r.querySelector('.st-badge');
         var status = badge ? I18N.text(badge).trim() : '';
         var breached = !!r.querySelector('.sla-tag.brch');
@@ -2339,15 +2470,16 @@
       } else if(empty){ empty.style.display = 'none'; }
       var cnt = tbl.closest('.q-panel').querySelector('.q-cnt');
       if(cnt) cnt.innerHTML = shown + ' of ' + total + ' &middot; sorted by urgency';
+      var allBtn = bar.querySelector('.qt[data-f="all"]'); if (allBtn) allBtn.innerHTML = 'All &middot; ' + total;
     }
 
     // ── Lead queue: add column ──
     var QCOLS = {
-      channel:     ['WhatsApp &middot; EN','Phone &middot; EN','WhatsApp &middot; AR','Phone &middot; AR','WhatsApp &middot; EN'],
+      channel:     ['WhatsApp &middot; EN','Phone &middot; EN','WhatsApp &middot; AR','Phone &middot; AR','WhatsApp &middot; EN','Website &middot; EN'],
       temperature: ['<span style="color:var(--red);font-weight:600">Hot</span>','<span style="color:var(--amber);font-weight:600">Warm</span>','<span style="color:var(--amber);font-weight:600">Warm</span>','<span style="color:var(--blue);font-weight:600">Cold</span>','<span style="color:var(--amber);font-weight:600">Warm</span>'],
-      created:     ['30.06.2026 09:20','30.06.2026 09:05','30.06.2026 08:48','30.06.2026 08:30','30.06.2026 08:12'],
-      routing:     ['Direct','Direct','Rerouted from Showroom','Manual CC queue','Direct'],
-      language:    ['English','English','Arabic','Arabic','English']
+      created:     ['30.06.2026 09:20','30.06.2026 09:05','30.06.2026 08:48','30.06.2026 08:30','30.06.2026 08:12','30.06.2026 07:55','30.06.2026 07:40'],
+      routing:     ['Direct','Direct','Rerouted from Showroom','Manual CC queue','Direct','Direct'],
+      language:    ['English','English','Arabic','Arabic','English','English']
     };
     function qacToggle(e){ if(e) e.stopPropagation(); document.getElementById('qacMenu').classList.toggle('open'); }
     function qToggleCol(key,label,btn){

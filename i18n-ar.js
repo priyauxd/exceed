@@ -3041,8 +3041,8 @@
     ['#cloneModal', 'Retry', 'إعادة المحاولة'],
     // cc-agent
     ['[data-role="cc-agent"]', /^Company$/i, 'الشركة'],
-    ['[data-role="cc-agent"]', /^Company controls which company['’]s leads power the KPIs, the lead queue and lists below\.$/i, 'اختيار الشركة يحدد العملاء المحتملين الذين تُحتسب مؤشرات الأداء الرئيسية بناءً على بياناتهم، وقائمة انتظار العملاء المحتملين والقوائم أدناه.'],
-    ['[data-role="cc-agent"]', /^Customer 1st contact - Owned$/i, 'التواصل الأول مع العميل – العملاء المسندون إليّ'],
+    ['[data-role="cc-agent"]', /^Company controls which company['’]s leads power the KPIs, the lead queue and (?:the )?lists below\.$/i, 'اختيار الشركة يحدد العملاء المحتملين الذين تُحتسب مؤشرات الأداء الرئيسية بناءً على بياناتهم، وقائمة انتظار العملاء المحتملين والقوائم أدناه.'],
+    ['[data-role="cc-agent"]', /^Customer 1st contact - Owned$/i, 'التواصل الأول مع العميل – العملاء التابعون لمركز الاتصال'],
     ['[data-role="cc-agent"]', /^Customer 1st contact - All$/i, 'التواصل الأول مع العميل – الكل'],
     ['[data-role="cc-agent"]', /^Customer 1st contact$/i, 'التواصل الأول مع العميل'],
     ['[data-role="cc-agent"]', /^SLA Status$/i, 'حالة المهلة (SLA)'],
@@ -5658,6 +5658,25 @@
     Object.keys(cols).forEach(function (k) { S[k] = cols[k]; });
     C = C.filter(function (c) { return !cols[c[1]]; });
   })();
+
+  // CCA dashboard additions (Dec 2026): my wording for the new texts, CCA page only; translators to review.
+  C.push(
+    ['[data-role="cc-agent"]', "In contact stage", "في مرحلة التواصل"],
+    ['[data-role="cc-agent"]', "Book a demo", "حجز عرض توضيحي"],
+    ['[data-role="cc-agent"]', "Branded Merchandise", "المنتجات الترويجية للعلامة التجارية"],
+    ['[data-role="cc-agent"]', "TBD", "يُحدَّد لاحقًا"],
+    ['[data-role="cc-agent"]', "Followup", "متابعة"],
+    ['[data-role="cc-agent"]', "Reem Al Hashimi", "ريم الهاشمي"],
+    ['[data-role="cc-agent"]', "Leads moved off the default UAE business unit", "العملاء المحتملون الذين نُقلوا من وحدة الأعمال الافتراضية في الإمارات"],
+    ['[data-role="cc-agent"]', "Auto-created from Test Drive", "أُنشئت تلقائيًا من تجربة القيادة"],
+    ['[data-role="cc-agent"]', "Owned leads currently in contact stage", "العملاء المحتملون المسندون إليك والموجودون حاليًا في مرحلة التواصل"],
+    ['[data-role="cc-agent"]', "Owned or CCA-tagged leads returned to the call center", "العملاء المحتملون المسندون إليك أو الموسومون لموظف مركز الاتصال الذين أُعيدوا إلى مركز الاتصال"],
+    ['[data-role="cc-agent"]', "No leads in contact stage.", "لا يوجد عملاء محتملون في مرحلة التواصل."],
+    ['[data-role="cc-agent"]', "No leads returned by sales.", "لا يوجد عملاء محتملون أعادهم فريق المبيعات."],
+    ['[data-role="cc-agent"]', "No callbacks due.", "لا توجد مكالمات متابعة مستحقة."],
+    ['[data-role="cc-agent"]', "Select at least one company", "اختر شركة واحدة على الأقل"],
+    ['[data-role="cc-agent"]', "Devices list is not in this prototype yet", "قائمة الأجهزة غير متوفرة في هذا النموذج الأولي بعد"]
+  );
 
   // One name for the channel everywhere, as in the review ("محادثة واتساب").
   function wa(t) { return typeof t === 'string' ? t.replace(/WhatsApp/g, 'واتساب') : t; }
