@@ -5813,6 +5813,16 @@
     P.push([/^Nafath verification requested for (.+)$/, 'تم طلب التحقق عبر نفاذ لـ $1']);
   })();
 
+  // KSA test drive capacity booking: vehicle already booked. My wording; translators to review.
+  (function () {
+    var cap = {
+      'The selected vehicle is already booked during the following time slot(s):': 'المركبة المحددة محجوزة بالفعل خلال الفترة (الفترات) الزمنية التالية:',
+      'Please select a different date or time. To proceed with this slot, cancel or reschedule the existing appointment first.': 'يرجى اختيار تاريخ أو وقت مختلف. للمتابعة بهذه الفترة، ألغِ الموعد الحالي أو أعد جدولته أولاً.',
+      'The selected vehicle is already booked at this time. Please select a different date or time.': 'المركبة المحددة محجوزة بالفعل في هذا الوقت. يرجى اختيار تاريخ أو وقت مختلف.'
+    };
+    Object.keys(cap).forEach(function (k) { if (!S[k]) S[k] = cap[k]; });
+  })();
+
   // One name for the channel everywhere, as in the review ("محادثة واتساب").
   function wa(t) { return typeof t === 'string' ? t.replace(/WhatsApp/g, 'واتساب') : t; }
   Object.keys(S).forEach(function (k) { S[k] = wa(S[k]); });

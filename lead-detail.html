@@ -15,7 +15,7 @@
   <script src="companies.js?v=3"></script>
 <script src="trade-in-cars.js?v=1"></script>
   <script src="brand-models.js?v=6"></script>
-  <script src="i18n-ar.js?v=88"></script>
+  <script src="i18n-ar.js?v=89"></script>
   <script src="i18n.js?v=19"></script>
   <script src="select-menu.js?v=1"></script>
   <script src="duplicates.js?v=9"></script>
@@ -912,6 +912,20 @@
     .sw-range-f.bad { border-color: var(--red); }
     .sw-err { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12px; color: var(--red); }
     .sw-err .material-symbols-outlined { font-size: 15px; }
+    /* KSA: the chosen vehicle is already booked in the chosen time */
+    .sw-clash { margin-top: 12px; border: 1px solid #f1c9c9; border-inline-start: 3px solid var(--red); border-radius: 10px; background: var(--surface); overflow: hidden; }
+    .sw-clash-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--red-soft); font-size: 13px; font-weight: 700; color: var(--ink); }
+    .sw-clash-ic { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--red); flex-shrink: 0; }
+    .sw-clash-ic .material-symbols-outlined { font-size: 17px; }
+    .sw-clash-b { padding: 12px 14px 12px 52px; }
+    [dir="rtl"] .sw-clash-b { padding: 12px 52px 12px 14px; }
+    .sw-clash-slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+    .sw-clash-slot { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid #f1c9c9; border-radius: var(--borderRadiusCircular); background: var(--red-soft); font-size: 12px; color: var(--ink); white-space: nowrap; }
+    .sw-clash-slot .material-symbols-outlined { font-size: 14px; color: var(--red); }
+    .sw-clash-slot b { font-weight: 700; }
+    .sw-clash-slot i { width: 1px; height: 12px; background: #e3b4b4; }
+    .sw-clash-tip { display: flex; gap: 6px; align-items: flex-start; margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-secondary); }
+    .sw-clash-tip .material-symbols-outlined { font-size: 15px; color: var(--ink-muted); margin-top: 1px; }
     .td-kind { margin-bottom: 14px; }
     .td-noact { color: var(--ink-muted); }
     .sw-cal-day.sel { background: var(--blue); color: #fff; font-weight: 700; border-color: var(--blue); }
@@ -924,6 +938,9 @@
     .sw-slot:hover { background: var(--green-soft); border-color: #9fd6b4; }
     .sw-slot.booked { color: var(--ink-muted); cursor: not-allowed; text-decoration: line-through; background: var(--bg); border-color: var(--border-soft); }
     .sw-slot.booked:hover { background: var(--bg); border-color: var(--border-soft); }
+    /* Days and times already gone can't be picked */
+    .sw-cal-day:disabled { color: var(--ink-muted); opacity: .45; cursor: not-allowed; background: none; }
+    .sw-slot.past { color: var(--ink-muted); cursor: not-allowed; background: var(--bg); border-color: var(--border-soft); opacity: .55; }
     .sw-slot.sel { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(38,109,211,.25); }
     .sw-confirm p { font-size: 13px; color: var(--ink); line-height: 1.6; margin-bottom: 16px; }
     .sw-contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
@@ -2578,7 +2595,9 @@
     var TD_TODAY = tdFromStamp(Date.now()).date;
     function tdSlotTaken(i){ return (i * 3) % 7 === 0; }   // demo availability; i counts half hours from 8:00
     // A new booking starts today at the current time, i.e. the next free half-hour slot (next morning once the day's slots are over).
+    var tdKindAuto = true;   // a new booking picks its type from the lead (KSA: start & end) until the user picks one
     function tdSchedNow(model){
+      tdKindAuto = true;
       var now = new Date(), i = Math.max(0, Math.ceil((now.getHours() * 60 + now.getMinutes() - 480) / 30));
       TD_TODAY = tdFromStamp(now.getTime()).date;
       while (i < 24 && tdSlotTaken(i)) i++;
@@ -2604,6 +2623,7 @@
     function tdAfter(t){ var m = tdMins(t) + (tdKind === 'slot' ? 30 : 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2,'0'); }
     function tdSchedFull(){ return !!(tdSched.date && tdSched.time && tdSched.endDate && tdSched.endTime); }
     function tdSetKind(k, rerender){
+      tdKindAuto = false;
       tdKind = k; tdSetPick('start');
       if (tdSched.date && tdSched.time && (k === 'slot' || !tdSchedOk())) { tdSched.endDate = tdSched.date; tdSched.endTime = tdAfter(tdSched.time); }
       window[rerender]();
@@ -2611,6 +2631,48 @@
     function tdSchedOk(){
       return !!(tdSched.date && tdSched.time && tdSched.endDate && tdSched.endTime) &&
         tdStamp(tdSched.endDate, tdSched.endTime) > tdStamp(tdSched.date, tdSched.time);
+    }
+    // KSA capacity booking: a vehicle can't be booked twice at overlapping times. The lead being booked is
+    // set by tdKindHtml, which every booking picker draws first.
+    var tdCtxLead = null;
+    function tdDayIso(n){ var d = new Date(); return tdFromStamp(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime()).date; }
+    // Demo: drives other customers already have on each vehicle (today and tomorrow).
+    function tdVehBusy(model){
+      var h = 0; String(model || '').split('').forEach(function(c){ h = (h + c.charCodeAt(0)) % 3; });
+      var t0 = tdDayIso(0), t1 = tdDayIso(1);
+      return [{ date:t0, time:(17 + h) + ':00', endDate:t0, endTime:(18 + h) + ':00' },
+              { date:t1, time:(10 + h) + ':00', endDate:t1, endTime:(11 + h) + ':30' },
+              { date:t1, time:'15:00', endDate:t1, endTime:'16:00' }];
+    }
+    function tdClashes(l){
+      l = l || tdCtxLead || leads[selectedIdx];
+      if (!l || !isKsa(l) || !tdSchedOk()) return [];
+      var model = tdSched.model || l.model, a = tdStamp(tdSched.date, tdSched.time), z = tdStamp(tdSched.endDate, tdSched.endTime);
+      var mine = tdBookings.filter(function(b, i){ return i !== tdEditIdx && b.model === model && b.status !== 'Complete'; });
+      return tdVehBusy(model).concat(mine).filter(function(b){
+        return tdStamp(b.date, b.time) < z && a < tdStamp(b.endDate, b.endTime);
+      }).sort(function(x, y){ return tdStamp(x.date, x.time) - tdStamp(y.date, y.time); });
+    }
+    // KSA: is this vehicle booked at any time in the half hour starting at t on date?
+    function tdVehTaken(l, date, t){
+      var model = tdSched.model || l.model, a = tdStamp(date, t), z = a + 1800000;
+      var mine = tdBookings.filter(function(b, i){ return i !== tdEditIdx && b.model === model && b.status !== 'Complete'; });
+      return tdVehBusy(model).concat(mine).some(function(b){ return tdStamp(b.date, b.time) < z && a < tdStamp(b.endDate, b.endTime); });
+    }
+    function tdBookOk(l){ return tdSchedOk() && !tdClashes(l).length; }
+    function tdDmy(iso){ var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function tdClashHtml(){
+      var c = tdClashes(); if (!c.length) return '';
+      // Header says what is wrong, each clashing booking is a chip (date | time), the tip says what to do.
+      return '<div class="sw-clash" role="alert">' +
+        '<div class="sw-clash-h"><span class="sw-clash-ic"><span class="material-symbols-outlined">event_busy</span></span>' +
+          '<span>The selected vehicle is already booked during the following time slot(s):</span></div>' +
+        '<div class="sw-clash-b"><ul class="sw-clash-slots">' +
+          c.map(function(b){
+            var t = b.time + ' – ' + (b.endDate !== b.date ? tdDmy(b.endDate) + ', ' : '') + b.endTime;
+            return '<li class="sw-clash-slot"><span class="material-symbols-outlined">calendar_today</span><b>' + tdDmy(b.date) + '</b><i></i><span class="material-symbols-outlined">schedule</span><span dir="ltr">' + t + '</span></li>';
+          }).join('') +
+        '</ul><p class="sw-clash-tip"><span class="material-symbols-outlined">info</span><span>Please select a different date or time. To proceed with this slot, cancel or reschedule the existing appointment first.</span></p></div></div>';
     }
     // Moving the start keeps the length of the drive; an end outside opening hours falls back to one hour.
     // An end the user has put before the start is left as it is, with the error showing.
@@ -2628,9 +2690,18 @@
     function tdPickDay(iso){
       if (tdPick !== 'end') tdMoveStart(iso, tdSched.time); else tdSched.endDate = iso;
     }
+    // Start & end: once the start time is picked, the end dropdown opens on its own.
     function tdPickSlot(t){
-      if (tdPick === 'end') tdSched.endTime = t; else tdMoveStart(tdSched.date, t);
+      if (tdPick === 'end'){ tdSched.endTime = t; tdOpen = ''; return; }
+      tdMoveStart(tdSched.date, t);
       tdOpen = '';
+      if (tdKind !== 'range') return;
+      tdSetPick('end'); tdOpen = 'end';
+      setTimeout(function(){
+        var f = document.querySelector('.sw-range-f.end'), pop = document.querySelector('.sw-pop');
+        if (f) f.focus({ preventScroll:true });
+        if (pop && pop.scrollIntoView) pop.scrollIntoView({ block:'nearest' });
+      }, 0);
     }
     function tdSetPick(w){
       tdPick = w; tdOpen = '';
@@ -2661,6 +2732,11 @@
     // Start & end date booking (with the end-after-start check) is for KSA leads only; UAE leads book a 30-min slot.
     function tdRangeOk(l){ return !!l && isKsa(l); }
     function tdKindHtml(rerender, l){
+      tdCtxLead = l || leads[selectedIdx];
+      if (tdKindAuto && tdRangeOk(tdCtxLead)){
+        tdKindAuto = false;
+        if (tdKind !== 'range'){ tdKind = 'range'; if (tdSched.date && tdSched.time){ tdSched.endDate = tdSched.date; tdSched.endTime = tdAfter(tdSched.time); } }
+      }
       if (!tdRangeOk(l || leads[selectedIdx])){
         if (tdKind !== 'slot'){ tdKind = 'slot'; if (tdSched.date && tdSched.time){ tdSched.endDate = tdSched.date; tdSched.endTime = tdAfter(tdSched.time); } }
         return '';
@@ -2672,7 +2748,7 @@
     }
     // Slot: calendar and time grid. Range: start and end as two dropdowns; the open one shows its calendar and times.
     function schedPickerHtml(rerender, navFn, dayFn, slotFn){
-      if (tdKind === 'slot') return '<div class="sw-dt sw-picker"><div class="sw-cal">' + schedCalendarHtml(navFn, dayFn) + '</div><div class="sw-slots">' + schedSlotsHtml(slotFn) + '</div></div>';
+      if (tdKind === 'slot') return '<div class="sw-dt sw-picker"><div class="sw-cal">' + schedCalendarHtml(navFn, dayFn) + '</div><div class="sw-slots">' + schedSlotsHtml(slotFn) + '</div></div>' + tdClashHtml();
       var bad = tdSchedFull() && !tdSchedOk();
       return '<div class="sw-picker"><div class="sw-range">' + [['start','Scheduled start date &amp; time',tdSched.date,tdSched.time],['end','Scheduled end date &amp; time',tdSched.endDate,tdSched.endTime]].map(function(f){
         return '<button type="button" class="sw-range-f '+f[0]+(tdOpen===f[0]?' on':'')+(bad&&f[0]==='end'?' bad':'')+'" aria-haspopup="dialog" aria-expanded="'+(tdOpen===f[0])+'" onclick="tdPickTab(\''+f[0]+'\',\''+rerender+'\')">' +
@@ -2682,7 +2758,7 @@
           '<span class="material-symbols-outlined sw-range-car">expand_more</span></button>';
       }).join('') + '</div>' +
       (tdOpen ? '<div class="sw-pop"><div class="sw-dt"><div class="sw-cal">' + schedCalendarHtml(navFn, dayFn) + '</div><div class="sw-slots">' + schedSlotsHtml(slotFn) + '</div></div></div>' : '') +
-      (bad ? '<div class="sw-err" role="alert"><span class="material-symbols-outlined">error</span><span>End date and time must be after the start.</span></div>' : '') + '</div>';
+      (bad ? '<div class="sw-err" role="alert"><span class="material-symbols-outlined">error</span><span>End date and time must be after the start.</span></div>' : tdClashHtml()) + '</div>';
     }
     // "July 9, 2026 10:00 – 11:00", or both dates when the drive ends on another day.
     function tdWhen(b){
@@ -2700,7 +2776,7 @@
     function calNav(d){ tdCalM += d; if (tdCalM < 0){ tdCalM = 11; tdCalY--; } if (tdCalM > 11){ tdCalM = 0; tdCalY++; } schedRerender(); }
     function selectCalDay(iso){ tdPickDay(iso); schedRerender(); }
     function selectTimeSlot(t){ tdPickSlot(t); schedRerender(); }
-    function reschedule(i){ tdEditIdx = i; var b = tdBookings[i]; tdKind = tdKindOf(b); tdSched = tdNewSched(b.model, b.date, b.time, b.endDate, b.endTime); tdSetPick('start'); tdBookView = 'wizard'; schedRerender(); }
+    function reschedule(i){ tdEditIdx = i; var b = tdBookings[i]; tdKindAuto = false; tdKind = tdKindOf(b); tdSched = tdNewSched(b.model, b.date, b.time, b.endDate, b.endTime); tdSetPick('start'); tdBookView = 'wizard'; schedRerender(); }
     function completeTestDrive(i){
       if (!tdBookings[i]) return;
       // Text inputs rather than number ones so the reading can carry thousands
@@ -2887,7 +2963,7 @@
       waiverIdx = -1; waiverSigCtx = { cust:null, exec:null };
     }
     function schedDone(){
-      if (!tdSchedOk()){ schedRerender(); return; }
+      if (!tdBookOk(leads[selectedIdx])){ schedRerender(); return; }
       var l = leads[selectedIdx];
       var booking = { model:tdSched.model || l.model, date:tdSched.date, time:tdSched.time, endDate:tdSched.endDate, endTime:tdSched.endTime, location:l.showroom, status:'Booked' };
       if (tdEditIdx >= 0){ tdBookings[tdEditIdx] = booking; showToast('Test drive rescheduled'); }
@@ -2920,7 +2996,9 @@
         var iso = tdCalY+'-'+String(tdCalM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
         var sel = iso === (tdPick === 'end' ? tdSched.endDate : tdSched.date);
         var inRange = tdKind === 'range' && !sel && tdSched.date && tdSched.endDate && iso >= tdSched.date && iso <= tdSched.endDate;
-        h += '<button class="sw-cal-day'+(sel?' sel':'')+(inRange?' range':'')+'"'+' onclick="'+dayFn+'(\''+iso+'\')">'+d+'</button>';
+        // No day before today; the end can't be before the start day either.
+        var past = iso < tdDayIso(0) || (tdPick === 'end' && tdSched.date && iso < tdSched.date);
+        h += '<button class="sw-cal-day'+(sel?' sel':'')+(inRange?' range':'')+'"'+(past?' disabled':' onclick="'+dayFn+'(\''+iso+'\')"')+'>'+d+'</button>';
       }
       return h + '</div>';
     }
@@ -2931,8 +3009,11 @@
       if (end) slots.push('20:00', '20:30');   // a drive may end after the last start slot
       var title = date ? new Date(+date.split('-')[0], +date.split('-')[1]-1, +date.split('-')[2]).toLocaleDateString('en-US',{month:'long',day:'numeric'}) : 'Select a date';
       return '<div class="sw-slots-title">'+title+'</div><div class="sw-slots-grid">' + slots.map(function(t,i){
-        var off = !end && tdSlotTaken(i);   // slots already taken can't start a drive
-        return '<button class="sw-slot'+(off?' booked':'')+(cur===t?' sel':'')+'"'+(off?' disabled':' onclick="'+slotFn+'(\''+t+'\')"')+'>'+t+'</button>';
+        var kl = tdCtxLead || leads[selectedIdx], ksa = kl && isKsa(kl);
+        // Slots already taken can't start a drive. KSA: the chosen vehicle's own bookings; UAE: demo availability.
+        var off = !end && (ksa ? !!date && tdVehTaken(kl, date, t) : tdSlotTaken(i));
+        var past = !!date && tdStamp(date, t) <= Date.now();   // times already gone today
+        return '<button class="sw-slot'+(off?' booked':past?' past':'')+(cur===t?' sel':'')+'"'+(off||past?' disabled':' onclick="'+slotFn+'(\''+t+'\')"')+'>'+t+'</button>';
       }).join('') + '</div>';
     }
 
@@ -3002,11 +3083,11 @@
     }
     function bookingWizard(l){
       if (!tdSched.model) tdSched.model = l.model;
-      var canBook = tdSchedOk();
+      var canBook = tdBookOk(l);
       var body = '<div class="td-wiz-body">' +
         tdKindHtml('schedRerender') +
         '<label class="cp-label">Vehicle</label>' +
-        '<select class="cp-select" onchange="tdSched.model=this.value">'+tdCarOpts(l)+'</select>' +
+        '<select class="cp-select" onchange="tdSched.model=this.value;schedRerender()">'+tdCarOpts(l)+'</select>' +
         '<label class="cp-label" style="margin-top:14px">Preferred date &amp; time</label>' +
         schedPickerHtml('schedRerender') +
         '<div class="sw-nav"><button class="cp-btn" onclick="bookCancel()">Cancel</button>' +
@@ -4923,7 +5004,7 @@
       return '<div class="la-booking">' +
         tdKindHtml('renderLaFields') +
         '<label class="cp-label">Vehicle</label>' +
-        '<select class="cp-select" onchange="tdSched.model=this.value">'+tdCarOpts(l)+'</select>' +
+        '<select class="cp-select" onchange="tdSched.model=this.value;renderLaFields()">'+tdCarOpts(l)+'</select>' +
         '<div class="la-dt-group"><label class="cp-label">Preferred date &amp; time</label>' +
           schedPickerHtml('renderLaFields', 'laCalNav', 'laSelectCalDay', 'laSelectTimeSlot') +
         '</div>' +
@@ -5188,6 +5269,7 @@
           var bkWhen = when;
           if (laOutcome === 'Book test drive') {
             if (!tdSchedOk()) { e.textContent = tdSchedFull() ? 'End date and time must be after the start.' : 'Please pick a start and end date and time for the test drive.'; e.style.display = 'block'; return; }
+            if (tdClashes(l).length) { e.textContent = 'The selected vehicle is already booked at this time. Please select a different date or time.'; e.style.display = 'block'; return; }
             var bmodel = tdSched.model || l.model;
             bkWhen = tdWhen(tdSched);
             tdBookings.push({ model: bmodel, date: tdSched.date, time: tdSched.time, endDate: tdSched.endDate, endTime: tdSched.endTime, location: loc, status: 'Booked' });
@@ -9756,7 +9838,7 @@
     }
     function scBkNav(d){ tdCalM += d; if (tdCalM < 0){ tdCalM = 11; tdCalY--; } if (tdCalM > 11){ tdCalM = 0; tdCalY++; } scBookRender(); }
     function scBkDay(iso){ tdPickDay(iso); scBookRender(); }
-    function scBkSlot(t){ var last = tdKind === 'slot' || tdPick === 'end'; tdPickSlot(t); scBookStep(last && tdSchedOk() ? 2 : 1); }
+    function scBkSlot(t){ var last = tdKind === 'slot' || tdPick === 'end'; tdPickSlot(t); scBookStep(last && tdBookOk(scBkLead()) ? 2 : 1); }
     function scBkPickLead(i){ SC_BK_LEAD = i; scBookGoto(i); }
     function scBkSearch(el){ SC_BK_Q = el.value; scBookRender(); var q = document.getElementById('scBkQ'); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
 
@@ -9798,7 +9880,7 @@
             '<button class="sc-bk-change" onclick="scBookStep(0)">Change</button></div>' : '') +
           '<div class="la-booking">' + tdKindHtml('scBookRender', l) +
             '<label class="cp-label">Vehicle</label>' +
-            '<select class="cp-select" onchange="tdSched.model=this.value">' +
+            '<select class="cp-select" onchange="tdSched.model=this.value;scBookRender()">' +
               SC_VEH.map(function(v){
                 return '<option' + (tdSched.model === v.name ? ' selected' : '') + '>' + scEsc(v.name) + '</option>';
               }).join('') +
@@ -9829,7 +9911,7 @@
         '<button class="cp-btn primary" onclick="scBookConfirm()">Confirm booking</button>';
     }
     function scBookConfirm(){
-      var l = scBkLead(); if (!l || !tdSchedOk()) return;
+      var l = scBkLead(); if (!l || !tdBookOk(l)) return;
       var booking = { model: tdSched.model || SC_BK_VEH, date: tdSched.date, time: tdSched.time, endDate: tdSched.endDate, endTime: tdSched.endTime, location: l.showroom, status: 'Booked' };
       tdBookings.push(booking);
       l.activities = l.activities || [];
