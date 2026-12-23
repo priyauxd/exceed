@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
-  <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=86"></script>
+  <script src="region.js?v=5"></script>
+  <script src="i18n-ar.js?v=88"></script>
   <script src="i18n.js?v=19"></script>
   <script src="date-ar.js?v=1"></script>
   <style>
@@ -846,6 +846,7 @@
         <a href="lead-detail.html" class="sb-item enabled"><span class="material-symbols-outlined">leaderboard</span>Leads</a>
         <a href="customer-360.html?view=accounts" class="sb-item enabled" id="navAccounts"><span class="material-symbols-outlined">business</span>Accounts</a>
         <a href="customer-360.html?view=contacts" class="sb-item enabled" id="navContacts"><span class="material-symbols-outlined">person</span>Contacts</a>
+        <a href="#" class="sb-item enabled" id="navDevices" onclick="showToast('Devices list is not in this prototype yet');return false"><span class="material-symbols-outlined">directions_car</span>Devices</a>
       </nav>
     </aside>
 
@@ -1035,7 +1036,7 @@
           <div class="kpi-grid g3 kpi-group">
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxCSI')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxCSI');}"><div class="mc-lbl">CSI</div><div class="mc-val txt-green">91</div><div class="mc-sub">Target 90</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxNPS')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxNPS');}"><div class="mc-lbl">NPS</div><div class="mc-val txt-green">62</div><div class="mc-sub">Target 60</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxOpenLeads');}"><div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">7</div><div class="mc-sub">Target 0</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxOpenLeads');}"><div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-green">0</div><div class="mc-sub">Target 0</div></div>
           </div>
         </div>
 
@@ -1063,6 +1064,11 @@
             .mt-lbl { line-height:1.3; }
             .mt-pct { position:absolute; top:12px; inset-inline-end:12px; }
             .mt-bar { width:100%; align-self:stretch; }
+            /* "No target" state: no target set for this KPI. Not shown by default (preview with ?targets=none). */
+            .mt-card.mt-none .mt-nums { color:var(--ink); }
+            .mt-card.mt-none .mt-pct { color:var(--ink-muted); background:#eceef1; }
+            .mt-card.mt-none .mt-bar > i { width:0 !important; }
+            .mt-card.mt-none .mt-note { color:var(--ink-muted); }
           </style>
           <div class="mt-grid kpi-group">
             <div class="mt-card mt-behind"><div class="mt-top"><span class="mt-lbl">Leads Handed Over</span><span class="mt-pct">10%</span></div><div class="mt-nums">2 <span>/ 20</span></div><div class="mt-bar"><i style="width:10%"></i></div><div class="mt-note">Below target &middot; -18</div></div>
@@ -1071,6 +1077,18 @@
             <div class="mt-card mt-behind"><div class="mt-top"><span class="mt-lbl">Quotes Issued</span><span class="mt-pct">0%</span></div><div class="mt-nums">0 <span>/ 20</span></div><div class="mt-bar"><i style="width:0%"></i></div><div class="mt-note">Below target &middot; -20</div></div>
             <div class="mt-card mt-behind"><div class="mt-top"><span class="mt-lbl">Bookings</span><span class="mt-pct">0%</span></div><div class="mt-nums">0 <span>/ 20</span></div><div class="mt-bar"><i style="width:0%"></i></div><div class="mt-note">Below target &middot; -20</div></div>
           </div>
+          <script>
+            // Switch a monthly-target card to its "no target" state: — in the chip, no "/ target", empty bar, — as the note.
+            function mtNoTarget(card){
+              if(!card) return;
+              card.classList.remove('mt-behind'); card.classList.add('mt-none');
+              var p=card.querySelector('.mt-pct'); if(p) p.innerHTML='&mdash;';
+              var t=card.querySelector('.mt-nums span'); if(t) t.remove();
+              var b=card.querySelector('.mt-bar > i'); if(b) b.style.width='0%';
+              var n=card.querySelector('.mt-note'); if(n) n.innerHTML='&mdash;';
+            }
+            if(/[?&]targets=none\b/.test(location.search)) document.querySelectorAll('.mt-card').forEach(mtNoTarget);
+          </script>
         </div>
 
         <!-- SECTION — My Pipeline -->
@@ -1122,7 +1140,7 @@
         <!-- SECTION — Team Diary -->
         <div class="kpi-section">
           <div class="cal-block">
-          <div class="kpi-sec-head" style="margin-bottom:12px"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">My diary — Today</span><span class="kpi-sec-sub">&middot; Your appointments, follow-ups &amp; test drives</span></div>
+          <div class="kpi-sec-head" style="margin-bottom:12px"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title" id="diaryTitle">My diary — Today</span><span class="kpi-sec-sub">&middot; Your appointments, follow-ups &amp; test drives</span></div>
           <div class="diary-legend">
             <span class="dl-item"><span class="dl-dot" style="background:var(--blue)"></span> Appointment</span>
             <span class="dl-item"><span class="dl-dot" style="background:var(--amber)"></span> Follow-up</span>
@@ -1131,7 +1149,7 @@
             <span class="dl-item"><span class="dl-dot" style="background:var(--teal)"></span> Delivery</span>
           </div>
           <div class="stream-bar">
-            <div class="stream-seg" id="diaryBranch">
+            <div class="stream-seg" id="diaryBranch" style="display:none">
               <button class="seg-tab on" onclick="setDiaryBranch(this)">SZR</button>
               <button class="seg-tab" onclick="setDiaryBranch(this)">Deira</button>
               <button class="seg-tab" onclick="setDiaryBranch(this)">Abu Dhabi</button>
@@ -1141,6 +1159,15 @@
             <div class="stream-seg" id="diaryRange">
               <button class="seg-tab on" onclick="setDiaryRange(this)">Today</button>
               <button class="seg-tab" onclick="setDiaryRange(this)">Week</button>
+            </div>
+            <div class="dy-nav">
+              <button class="dy-arrow" id="diaryPrev" onclick="diaryStep(-1)" aria-label="Previous" title="Previous"><span class="material-symbols-outlined i18n-flip">chevron_left</span></button>
+              <button class="dy-arrow" id="diaryNext" onclick="diaryStep(1)" aria-label="Next" title="Next"><span class="material-symbols-outlined i18n-flip">chevron_right</span></button>
+              <span class="dy-date" id="diaryDate">30 Jun</span>
+            </div>
+            <div class="stream-seg" id="diaryShow" style="margin-inline-start:auto">
+              <button class="seg-tab on" data-f="all" onclick="setDiaryShow(this)">All</button>
+              <button class="seg-tab" data-f="open" onclick="setDiaryShow(this)">Open</button>
             </div>
           </div>
           <style>
@@ -1162,53 +1189,20 @@
             .wk-dhead.today, .wk-dhead.today span { color:var(--blue); }
             .wk-chip { font-size:10px; font-weight:600; color:#fff; border-radius:5px; padding:3px 6px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
             .wk-empty { font-size:10.5px; color:var(--ink-muted); text-align:center; padding-top:24px; }
+            .dy-nav { display:inline-flex; align-items:center; gap:4px; }
+            .dy-arrow { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--surface); border-radius:7px; cursor:pointer; color:var(--ink-secondary); padding:0; }
+            .dy-arrow:hover { background:var(--bg); color:var(--ink); }
+            .dy-arrow .material-symbols-outlined { font-size:18px; }
+            .dy-date { font-size:12px; font-weight:700; color:var(--ink); margin-inline-start:6px; white-space:nowrap; }
+            .cal-hdate { padding:9px 6px; font-size:11px; font-weight:700; color:var(--ink); text-align:center; white-space:nowrap; }
+            .cal-none { padding:38px 12px; text-align:center; font-size:12px; color:var(--ink-muted); }
+            .cal-event.done { opacity:.55; }
+            .wk-chip.done { opacity:.55; }
             @media (max-width:900px){ .wk-grid { grid-template-columns:repeat(4,1fr); } }
           </style>
-          <div class="cal-wrap" id="calDay">
-            <div class="cal-header">
-              <div></div>
-              <div class="cal-hname">Rania Khoury</div>
-              <div class="cal-hname">Mariam Saeed</div>
-              <div class="cal-hname">Ahmad Nasr</div>
-              <div class="cal-hname">Layla Habib</div>
-              <div class="cal-hname">Karim Mostafa</div>
-            </div>
-            <div class="cal-body">
-              <div class="cal-timecol">
-                <div class="cal-hr">09:00</div><div class="cal-hr">10:00</div><div class="cal-hr">11:00</div><div class="cal-hr">12:00</div><div class="cal-hr">13:00</div><div class="cal-hr">14:00</div><div class="cal-hr">15:00</div><div class="cal-hr">16:00</div><div class="cal-hr">17:00</div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:28px;height:42px;background:#5cb97f"><span class="ce-n">Hiren Patel</span><span class="ce-t">09:30 · Test Drive</span></div>
-                <div class="cal-event" style="top:280px;height:84px;background:#4fb8a8"><span class="ce-n">Linda George</span><span class="ce-t">14:00 · Delivery</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event over" style="top:84px;height:18px;background:#8b7bdf"><span class="ce-n">Sara Khalid · Call</span></div>
-                <div class="cal-event" style="top:434px;height:28px;background:#4a7fb5"><span class="ce-n">Maya Hassan</span><span class="ce-t">16:45 · Appt</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:112px;height:56px;background:#4a7fb5"><span class="ce-n">Fatima Al Ali</span><span class="ce-t">11:00 · Appointment</span></div>
-                <div class="cal-event" style="top:378px;height:42px;background:#5cb97f"><span class="ce-n">Ahmed Mansoor</span><span class="ce-t">15:45 · Test Drive</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:182px;height:42px;background:#d99a3c"><span class="ce-n">Karim Saleh</span><span class="ce-t">12:15 · Follow-up</span></div>
-                <div class="cal-event" style="top:476px;height:28px;background:#d99a3c"><span class="ce-n">Rita Sami</span><span class="ce-t">17:30 · Follow-up</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:56px;height:56px;background:#4a7fb5"><span class="ce-n">Tariq Ahmad</span><span class="ce-t">10:00 · Appointment</span></div>
-                <div class="cal-event" style="top:252px;height:42px;background:#5cb97f"><span class="ce-n">Salma Idris</span><span class="ce-t">13:30 · Test Drive</span></div>
-              </div>
-            </div>
-          </div>
+          <div class="cal-wrap" id="calDay"></div>
           <div id="calWeek" style="display:none">
-            <div class="wk-grid">
-              <div class="wk-day"><div class="wk-dhead">Mon <span>29</span></div><div class="wk-chip" style="background:#4a7fb5">10:00 Tariq Ahmad</div><div class="wk-chip" style="background:#5cb97f">14:30 Salma Idris</div></div>
-              <div class="wk-day"><div class="wk-dhead today">Tue <span>30</span></div><div class="wk-chip" style="background:#5cb97f">09:30 Hiren Patel</div><div class="wk-chip" style="background:#4a7fb5">11:00 Fatima Al Ali</div><div class="wk-chip" style="background:#4fb8a8">14:00 Linda George</div><div class="wk-chip" style="background:#4a7fb5">16:45 Maya Hassan</div></div>
-              <div class="wk-day"><div class="wk-dhead">Wed <span>01</span></div><div class="wk-chip" style="background:#8b7bdf">10:30 Sara Khalid</div><div class="wk-chip" style="background:#5cb97f">15:45 Ahmed Mansoor</div></div>
-              <div class="wk-day"><div class="wk-dhead">Thu <span>02</span></div><div class="wk-chip" style="background:#d99a3c">12:15 Karim Saleh</div><div class="wk-chip" style="background:#d99a3c">17:30 Rita Sami</div></div>
-              <div class="wk-day"><div class="wk-dhead">Fri <span>03</span></div><div class="wk-chip" style="background:#4fb8a8">09:00 Grace Onu</div><div class="wk-chip" style="background:#4a7fb5">13:00 Amir Zaki</div></div>
-              <div class="wk-day"><div class="wk-dhead">Sat <span>04</span></div><div class="wk-chip" style="background:#5cb97f">11:00 Nour Jaber</div></div>
-              <div class="wk-day"><div class="wk-dhead">Sun <span>05</span></div><div class="wk-empty">No events</div></div>
-            </div>
+            <div class="wk-grid"></div>
           </div>
           </div>
         </div>
@@ -1251,6 +1245,7 @@
             .ap-actions a:hover { text-decoration:underline; }
             .ap-st { font-size:10px; font-weight:700; border-radius:10px; padding:2px 8px; white-space:nowrap; }
             .ap-st.ok { background:#eaf6ee; color:#3d8a5b; } .ap-st.due { background:#fdeede; color:#b5731f; }
+            .tp-empty { padding:28px 16px; text-align:center; font-size:12.5px; font-weight:600; color:var(--ink-muted); }
           </style>
           <div class="tp-wrap">
             <div class="tp-panel">
@@ -1283,12 +1278,14 @@
                 </tbody>
               </table>
               </div>
+              <div class="tp-empty" id="tpEmpty" style="display:none">Nothing needs attention right now.</div>
             </div>
-            <div class="tp-panel">
+            <div class="tp-panel" id="apPanel">
               <div class="tp-phead">
                 <div><h3>Appointments today</h3></div>
                 <a href="#" class="tp-link" onclick="openMetric('seAppointmentsToday');return false">Open all &rarr;</a>
               </div>
+              <div class="tp-empty" id="apEmpty" style="display:none">No appointments today.</div>
               <div class="ap-item">
                 <div class="ap-top"><span class="ap-name">11:00 &middot; Hiren Patel</span><span class="ap-st ok">On Track</span></div>
                 <div class="ap-meta">Test drive &middot; EXEED LX &middot; SZR</div>
@@ -1414,6 +1411,11 @@
     .ml-temp.hot{background:#fdeaea;color:#d1544f;}
     .ml-temp.warm{background:#fdf3e3;color:#b26a1a;}
     .ml-temp.cold{background:#eaf1fb;color:#3b6fb5;}
+    .ml-none{color:var(--ink-muted);}
+    .ml-visit-y{color:#3d8a5b;font-weight:700;}
+    .ml-visit-n{color:var(--ink-muted);font-weight:600;}
+    /* Drawer with no records: one message, no table header, no column picker, no mock-data note */
+    .mdr-empty{text-align:center;padding:40px 16px;font-size:13.5px;font-weight:600;color:var(--ink-muted);border:1px dashed var(--border);border-radius:12px;margin:4px 20px 20px;}
     .ml-sla-u{color:#d97a2b;font-weight:700;}
     .ml-sla-red{color:#d1544f;font-weight:700;}
     .ml-sla-amber{color:#d97a2b;font-weight:700;}
@@ -1583,7 +1585,85 @@
     function changeLocation(sel){ showToast('Switched to ' + sel.value); }
     function exportQueue(){ showToast('Queue exported to CSV'); }
     function setDiaryBranch(btn){ btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); showToast('Diary — ' + I18N.text(btn)); }
-    function setDiaryRange(btn){ btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); var wk=/week/i.test(I18N.text(btn)); var d=document.getElementById('calDay'), w=document.getElementById('calWeek'); if(d) d.style.display=wk?'none':''; if(w) w.style.display=wk?'':'none'; }
+    // ── My diary: the signed-in executive only, drawn from data (same approach as brand-host.html diaryState) ──
+    var DIARY_ME = 'Mariam Saeed';
+    var DIARY_TODAY = new Date(2026, 5, 30);   // page header date: Tue, 30 Jun 2026
+    // done:true = completed activity (hidden by the "Open" switch). st:'over' = overdue.
+    var DIARY_EVENTS = {
+      '2026-06-25': [ { n:'Linda George', t:'14:00', e:'14:45', type:'Test Drive', done:true } ],
+      '2026-06-26': [ { n:'Linda George', t:'11:30', e:'12:15', type:'Appointment', done:true } ],
+      '2026-06-29': [ { n:'Linda George', t:'10:00', e:'10:30', type:'Follow-up', done:true },
+                      { n:'Rita Sami',    t:'15:00', e:'15:45', type:'Appointment', done:true } ],
+      '2026-06-30': [ { n:'Sara Khalid',  t:'09:30', e:'09:45', type:'Customer Call', st:'over' },
+                      { n:'Rita Sami',    t:'10:00', e:'10:30', type:'Follow-up', done:true },
+                      { n:'Hiren Patel',  t:'11:00', e:'11:45', type:'Test Drive' },
+                      { n:'Fatima Al Ali',t:'14:30', e:'15:15', type:'Test Drive' },
+                      { n:'Linda George', t:'16:00', e:'17:00', type:'Delivery' },
+                      { n:'Maya Hassan',  t:'17:15', e:'17:45', type:'Appointment' } ],
+      '2026-07-01': [ { n:'Sara Khalid',  t:'10:30', e:'11:15', type:'Appointment' },
+                      { n:'Hiren Patel',  t:'15:45', e:'16:15', type:'Follow-up' } ],
+      '2026-07-02': [ { n:'Rita Sami',    t:'12:15', e:'13:00', type:'Test Drive' } ],
+      '2026-07-03': [ { n:'Linda George', t:'11:00', e:'11:15', type:'Customer Call' } ],
+      '2026-07-04': [ { n:'Maya Hassan',  t:'10:00', e:'10:30', type:'Follow-up' } ]
+    };
+    var DIARY_COLORS = { 'Appointment':'#4a7fb5', 'Follow-up':'#d99a3c', 'Test Drive':'#5cb97f', 'Customer Call':'#8b7bdf', 'Delivery':'#4fb8a8' };
+    var DIARY_STATUS = { 'Test Drive':'Confirmed', 'Appointment':'Scheduled', 'Delivery':'Scheduled', 'Follow-up':'Pending', 'Customer Call':'Due' };
+    var DIARY_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var DIARY_WD = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    var diaryState = { range:'today', show:'all', date:new Date(DIARY_TODAY.getTime()) };
+
+    function diaryPad(n){ return (n<10?'0':'')+n; }
+    function diaryKey(d){ return d.getFullYear()+'-'+diaryPad(d.getMonth()+1)+'-'+diaryPad(d.getDate()); }
+    function diaryFmt(d){ return diaryPad(d.getDate())+' '+DIARY_MON[d.getMonth()]; }
+    function diaryAdd(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+    function diaryMonday(d){ return diaryAdd(d, -((d.getDay()+6)%7)); }
+    function diaryMin(t){ var p=t.split(':'); return (+p[0])*60 + (+p[1]); }
+    function diaryTop(t){ return (diaryMin(t) - 540) / 60 * 56; }
+    function diaryEventsOn(d){
+      return (DIARY_EVENTS[diaryKey(d)]||[]).filter(function(ev){ return diaryState.show==='all' || !ev.done; })
+        .sort(function(a,b){ return diaryMin(a.t)-diaryMin(b.t); });
+    }
+    function renderDiaryDay(){
+      var d=diaryState.date, evs=diaryEventsOn(d), gt='56px 1fr';
+      var hrs=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+      var head='<div class="cal-header" style="grid-template-columns:'+gt+'"><div class="cal-hdate">'+diaryFmt(d)+'</div><div class="cal-hname">'+DIARY_ME+'</div></div>';
+      if(!evs.length){ document.getElementById('calDay').innerHTML=head+'<div class="cal-none">No events</div>'; return; }
+      var body='<div class="cal-body" style="grid-template-columns:'+gt+'">'+
+        '<div class="cal-timecol">'+hrs.map(function(x){ return '<div class="cal-hr">'+x+'</div>'; }).join('')+'</div>'+
+        '<div class="cal-col">'+evs.map(function(ev){
+          var top=diaryTop(ev.t), hgt=Math.max(18,(diaryMin(ev.e)-diaryMin(ev.t))/60*56);
+          var lbl=ev.done?'Completed':DIARY_STATUS[ev.type];
+          var cls='cal-event'+(ev.st==='over'?' over':'')+(ev.done?' done':'')+(hgt<46?' tight':'');
+          var inner = hgt>=26
+            ? '<span class="ce-n">'+ev.n+'</span><span class="ce-t">'+ev.t+' &middot; '+ev.type+'</span>'
+            : '<span class="ce-n">'+ev.n+' &middot; '+ev.type+'</span>';
+          return '<div class="'+cls+'" style="top:'+top+'px;height:'+hgt+'px;background:'+DIARY_COLORS[ev.type]+'" title="'+ev.n+' &middot; '+ev.t+'–'+ev.e+' &middot; '+ev.type+' &middot; '+lbl+'">'+inner+'<span class="ce-s">'+lbl+'</span></div>';
+        }).join('')+'</div></div>';
+      document.getElementById('calDay').innerHTML=head+body;
+    }
+    function renderDiaryWeek(){
+      var mon=diaryMonday(diaryState.date), today=diaryKey(DIARY_TODAY), html='';
+      for(var i=0;i<7;i++){
+        var d=diaryAdd(mon,i), evs=diaryEventsOn(d);
+        var chips=evs.length ? evs.map(function(ev){ return '<div class="wk-chip'+(ev.done?' done':'')+'" style="background:'+DIARY_COLORS[ev.type]+'" title="'+ev.n+' &middot; '+ev.type+(ev.done?' &middot; Completed':'')+'">'+ev.t+' '+ev.n+'</div>'; }).join('')
+          : '<div class="wk-empty">No events</div>';
+        html+='<div class="wk-day"><div class="wk-dhead'+(diaryKey(d)===today?' today':'')+'">'+DIARY_WD[i]+' <span>'+diaryPad(d.getDate())+'</span></div>'+chips+'</div>';
+      }
+      document.querySelector('#calWeek .wk-grid').innerHTML=html;
+    }
+    function renderDiary(){
+      var wk=diaryState.range==='week';
+      var t=document.getElementById('diaryTitle'); if(t) t.textContent=wk?'My diary — Week':'My diary — Today';
+      var dl=document.getElementById('diaryDate');
+      if(dl){ if(wk){ var m=diaryMonday(diaryState.date); dl.textContent=diaryFmt(m)+' – '+diaryFmt(diaryAdd(m,6)); } else dl.textContent=diaryFmt(diaryState.date); }
+      var d=document.getElementById('calDay'), w=document.getElementById('calWeek');
+      if(d) d.style.display=wk?'none':''; if(w) w.style.display=wk?'':'none';
+      renderDiaryDay(); renderDiaryWeek();
+    }
+    function diaryStep(dir){ diaryState.date=diaryAdd(diaryState.date, dir*(diaryState.range==='week'?7:1)); renderDiary(); }
+    function setDiaryShow(btn){ btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); diaryState.show=btn.getAttribute('data-f'); renderDiary(); }
+    function setDiaryRange(btn){ btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); var wk=/week/i.test(I18N.text(btn)); diaryState.range=wk?'week':'today'; if(!wk) diaryState.date=new Date(DIARY_TODAY.getTime()); renderDiary(); }
+    if(document.readyState!=='loading') renderDiary(); else document.addEventListener('DOMContentLoaded', renderDiary);
   </script>
 
   <script>
@@ -1966,7 +2046,9 @@
 
     function mlCell(k,r,i){
       if(k==='cust') return '<td><div class="ml-name">'+r.cust+'</div>'+'</td>';
+      if((k==='temp'||k==='sla'||k==='breach'||k==='act'||k==='visited')&&(r[k]==null||r[k]==='')) return '<td><span class="ml-none">&mdash;</span></td>';
       if(k==='temp'){ var tc=r.temp==='Hot'?'hot':(r.temp==='Cold'?'cold':'warm'); return '<td><span class="ml-temp '+tc+'">'+r.temp+'</span></td>'; }
+      if(k==='visited') return '<td>'+(r.visited==='Yes'?'<span class="ml-visit-y">Yes</span>':'<span class="ml-visit-n">No</span>')+'</td>';
       if(k==='owner') return r.owner==='Unassigned' ? '<td><span class="ml-unassigned">Unassigned</span></td>' : '<td>'+(r.owner||'Mariam Saeed')+'</td>';
       if(k==='sla') return '<td class="'+(r.slaC==='red'?'ml-sla-red':(r.slaC==='amber'?'ml-sla-amber':''))+'">'+r.sla+'</td>';
       if(k==='breach') return '<td class="ml-breach">'+r.breach+'</td>';
@@ -2030,8 +2112,7 @@
         }).join('');
         txHtml='<div class="mdr-leadswrap" id="mdrTblHost"><table class="mdr-leads"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
       } else {
-        txHtml='<div class="mdr-leadswrap"><table class="mdr-leads"><thead>'+head+'</thead></table></div>'+
-          '<div class="ax-empty2"><div class="ax-empty2-t">No leads in this stage for your showroom.</div><div class="ax-empty2-s">Try adjusting the funnel period or clearing filters.</div></div>';
+        txHtml='<div class="mdr-empty" style="margin:4px 0 8px">No records match this KPI right now.</div>';
       }
       document.getElementById('mdrContent').innerHTML =
         '<div class="mdr-hd mdr-hd-list">' +
@@ -2047,7 +2128,7 @@
           '</div>' +
           '<div class="ax-sec">' +
             '<div class="ax-head"><div><div class="mdr-secl">Transactions</div><div class="ax-cap">Underlying leads in this stage</div></div>' +
-              '<div class="ml-tbar">'+ mdrColHtml(m) +
+              '<div class="ml-tbar">'+ (has?mdrColHtml(m):'<span class="ml-tcount">0 records</span>') +
               '<button class="ml-tbtn" onclick="showToast(\'Exporting as HTML\')"><span class="material-symbols-outlined">download</span> Export as HTML</button></div></div>' +
             txHtml +
           '</div>' +
@@ -2073,7 +2154,8 @@
       host.innerHTML=addonLineSVG(_addonTrendM, apenTrendData(_addonTrendM,g));
     }
     function openListMetric(m){
-      var recs=(m.records!=null)?m.records:m.rows.length;
+      var empty=!(m.rows && m.rows.length);
+      var recs=empty?0:((m.records!=null)?m.records:m.rows.length);
       document.getElementById('mdrContent').innerHTML =
         '<div class="mdr-hd mdr-hd-list">' +
           '<div class="mdr-ttl">'+m.title+'</div>' +
@@ -2082,15 +2164,13 @@
         '</div>' +
         '<div class="mdr-body">'+
           (m.noTools ? '' :
-            '<div class="ml-tbar"><span class="ml-tcount">'+recs+' record'+(recs===1?'':'s')+'</span>'+ mdrColHtml(m) +
+            '<div class="ml-tbar"><span class="ml-tcount">'+recs+' record'+(recs===1?'':'s')+'</span>'+ (empty?'':mdrColHtml(m)) +
             '<button class="ml-tbtn" onclick="showToast(\'Exporting as HTML\')"><span class="material-symbols-outlined">download</span> Export as HTML</button></div>')+
-          '<div class="mdr-leadswrap" id="mdrTblHost">'+
-          ((m.rows && m.rows.length) ? listTable(m) :
-            '<table class="mdr-leads"><thead><tr>'+m.cols.map(function(c){return '<th>'+c.l+'</th>';}).join('')+'<th></th></tr></thead></table>'+
-            '<div class="ax-empty2"><div class="ax-empty2-t">'+(m.emptyT||'No leads match this KPI right now.')+'</div><div class="ax-empty2-s">'+(m.emptyS||'Try changing the period or clearing filters.')+'</div></div>')+
-          '</div>'+
+          ((empty && m.noTools) ? '<div class="ml-tbar"><span class="ml-tcount">0 records</span></div>' : '')+
+          (empty ? '<div class="mdr-empty">No records match this KPI right now.</div>' :
+          '<div class="mdr-leadswrap" id="mdrTblHost">'+listTable(m)+'</div>'+
           '<div class="mdr-listnote">'+(m.noTools?'Data shown is mock.':'Data shown is mock. Use &ldquo;Add columns&rdquo; to bring additional fields into view.')+'</div>'+
-          '<div class="mdr-listnote mdr-listnote-2">Click any row for full transaction detail.</div>'+
+          '<div class="mdr-listnote mdr-listnote-2">Click any row for full transaction detail.</div>')+
         '</div>';
       mdrTblRender=function(){
         var h=document.getElementById('mdrTblHost'); if(!h||!m.rows||!m.rows.length) return;
@@ -2119,7 +2199,7 @@
           '<div class="mdr-ttl">'+m.title+'</div>' +
           (m.sub?'<div class="mdr-sub">'+m.sub+'</div>':'') +
           '<div class="mdr-kpi"><div class="mdr-kpi-val">'+m.value+'</div>' +
-            '<div class="mdr-kpi-tgt">Target '+m.target+'</div>' +
+            '<div class="mdr-kpi-tgt">Target '+((m.target==null||m.target==='')?'&mdash;':m.target)+'</div>' +
             '<div class="mdr-kpi-per">Period: '+m.period+'</div></div>' +
           '<button class="mdr-close" onclick="closeMetric()" aria-label="Close"><span class="material-symbols-outlined">close</span></button>' +
         '</div>' +
@@ -2224,10 +2304,11 @@
           '<div class="ax-sec"><div class="ax-head"><div><div class="mdr-secl">Trend</div><div class="ax-cap">Attach volume over time · SZR — Sheikh Zayed Road</div></div>'+
             '<div class="ax-toggle"><button onclick="apenTrendToggle(this,\'Daily\')">Daily</button><button class="on" onclick="apenTrendToggle(this,\'Weekly\')">Weekly</button><button onclick="apenTrendToggle(this,\'Monthly\')">Monthly</button></div></div>'+trendHtml+'</div>'+
           '<div class="ax-sec"><div class="ax-head"><div><div class="mdr-secl">Add-on Transactions</div><div class="ax-cap">Individual accessory / service / policy records</div></div>'+
-            '<div class="ml-tbar">'+mdrAddColHtml(m)+'<button class="ml-tbtn" onclick="showToast(\'Exporting as HTML\')"><span class="material-symbols-outlined">download</span> Export as HTML</button></div></div>'+
-            '<div class="mdr-leadswrap"><table class="mdr-leads"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
+            '<div class="ml-tbar">'+(has?mdrAddColHtml(m):'')+'<button class="ml-tbtn" onclick="showToast(\'Exporting as HTML\')"><span class="material-symbols-outlined">download</span> Export as HTML</button></div></div>'+
+            (has ? '<div class="mdr-leadswrap"><table class="mdr-leads"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
             '<div class="mdr-listnote">Data shown is mock. Use &ldquo;Add columns&rdquo; to bring additional fields into view.</div>'+
-            '<div class="mdr-listnote mdr-listnote-2">Click any row for full transaction detail.</div></div>'+
+            '<div class="mdr-listnote mdr-listnote-2">Click any row for full transaction detail.</div>'
+            : '<div class="mdr-empty" style="margin:4px 0 8px">No records match this KPI right now.</div>')+'</div>'+
         '</div>';
       document.getElementById('mdr').classList.add('open'); document.getElementById('mdrOverlay').classList.add('open'); document.getElementById('mdrContent').scrollTop=0;
     }
@@ -2571,6 +2652,8 @@
       quote:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'model',l:'Model'},{k:'quote',l:'Quote'},{k:'days',l:'Days Idle'},{k:'act',l:'Next Action'}],
       followsla:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'act',l:'Next Action'}],
       leadvisit:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+      openleads:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'lastaction',l:'Last Action'},{k:'owner',l:'Owner'},{k:'act',l:'Next Action'}],
+      leadsvisits:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'visited',l:'Visited'},{k:'act',l:'Next Action'}],
       td:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
       vbook:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'quote',l:'Quote'},{k:'act',l:'Next Action'}],
       leadbook:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'quote',l:'Quote'},{k:'act',l:'Next Action'}],
@@ -2611,21 +2694,21 @@
       seFollowOverdue: L({title:'Follow-ups overdue', sub:'Overdue or missed commitments — recover', action:'Take action', cols:C.overdue, rows:[R(B.linda,{stage:'Propose',days:'0d',act:'Follow up on quote'})], records:1}),
       seTestDrive: L({title:"Today's test drives", sub:'Confirm · reschedule · contact customer', action:'Confirm', cols:C.td, rows:tdRows, records:tdRows.length}),
       seOpenQuotes: L({title:'Quotes awaiting follow-up', sub:'Quote value · age · overdue status', action:'Follow up quote', cols:C.quote, rows:[R(B.linda,{quote:'AED 185k · 4d',days:'0d',act:'Follow up on quote'})], records:1}),
-      seOpenLeads: L({title:'Open Leads', sub:'Scope: Mariam Saeed', action:'Open lead', cols:C.leadvisit, records:4, rows:[
-        R(B.sara,{stage:'Contact',act:'Call customer — SLA breached'}), R(B.hiren,{stage:'Contact',act:'Call customer'}),
-        R(B.linda,{stage:'Propose',act:'Follow up on quote'}), R(B.rita,{stage:'Qualify',act:'Match service package'})]}),
-      seOpenTestDrives: L({title:'Open test drives', sub:'Confirmed · in progress · requested', action:'Open', cols:C.td, rows:tdRows, records:tdRows.length}),
-      seProposalApproval: L({title:'Proposals submitted for approval', sub:'Submitted · manager approved', action:'Open', cols:C.vbook, rows:[R(B.linda,{stage:'Propose',quote:'AED 185k · 4d',act:'Follow up on quote'})], records:1}),
-      seReadyDeliver: L({title:'Ready to deliver', sub:'Close · ready for delivery', action:'Open', cols:C.idel, rows:[R(B.linda,{model:'EXEED VX',stage:'Ready for delivery',act:'Schedule delivery'})], records:1}),
+      seOpenLeads: L({title:'Open Leads', sub:'Open leads and open opportunities I own', action:'Open lead', cols:C.openleads, records:4, rows:[
+        R(B.sara,{stage:'Contact',lastaction:'30 Jun, 09:12',owner:'Mariam Saeed',act:'Call customer — SLA breached'}), R(B.hiren,{stage:'Contact',lastaction:'30 Jun, 09:48',owner:'Mariam Saeed',act:'Call customer'}),
+        R(B.linda,{stage:'Propose',lastaction:'29 Jun, 16:35',owner:'Mariam Saeed',act:'Follow up on quote'}), R(B.rita,{stage:'Qualify',lastaction:'30 Jun, 11:20',owner:'Mariam Saeed',act:'Match service package'})]}),
+      seOpenTestDrives: L({title:'Open test drives', sub:'Confirmed · in progress · requested test drives on open leads', action:'Open', cols:C.td, rows:tdRows, records:tdRows.length}),
+      seProposalApproval: L({title:'Proposals submitted for approval', sub:'Proposals awaiting or past manager approval on open opportunities', action:'Open', cols:C.vbook, rows:[R(B.linda,{stage:'Propose',quote:'AED 185k · 4d',act:'Follow up on quote'})], records:1}),
+      seReadyDeliver: L({title:'Ready to deliver', sub:'Close · Ready for delivery leads on open opportunities', action:'Open', cols:C.idel, rows:[R(B.linda,{model:'EXEED VX',stage:'Ready for delivery',act:'Schedule delivery'})], records:1}),
       // ── SLA Performance ──
       seFirstContactSla: L({title:'First Contact SLA — Mariam Saeed', sub:'4 of your leads at risk or breaching first-contact SLA · target 95% · MTD', action:'Call customer', cols:C.firstc, rows:pendingRows, records:4}),
       seFollowSla: L({title:'Follow-up SLA — Mariam Saeed', sub:'1 of your leads with open or overdue follow-up commitments · target 95% · MTD', action:'Complete follow-up', cols:C.followsla, rows:[R(B.linda,{stage:'Propose',sla:'30 min left',act:'Follow up on quote'})], records:1}),
       seOpenLead90: L({title:'Open leads > 90 days (0)', sub:'My leads with no meaningful action in 90+ days', cols:C.openlead, rows:[], records:0}),
       seAddonPen: L({title:'Add-on Penetration — Mariam Saeed', sub:'0 of your leads eligible for add-ons · target 55% · MTD', cols:C.addonlead, rows:[], records:0}),
       // ── Conversion Funnel ──
-      fLeadsVisits: L({title:'Leads → Visits — Mariam Saeed', sub:'All your assigned leads (4) · MTD — click a row for the visit journey', action:'Open lead', cols:C.leadvisit, records:4, rows:[
-        R(B.sara,{stage:'Contact',act:'Call customer — SLA breached'}), R(B.hiren,{stage:'Contact',act:'Call customer'}),
-        R(B.linda,{stage:'Propose',act:'Follow up on quote'}), R(B.rita,{stage:'Qualify',act:'Match service package'})]}),
+      fLeadsVisits: L({title:'Leads → Visits — Mariam Saeed', sub:'All your assigned leads (4) · MTD — click a row for the visit journey', action:'Open lead', cols:C.leadsvisits, records:4, rows:[
+        R(B.sara,{stage:'Contact',visited:'No',act:'Call customer — SLA breached'}), R(B.hiren,{stage:'Contact',visited:'No',act:'Call customer'}),
+        R(B.linda,{stage:'Propose',visited:'Yes',act:'Follow up on quote'}), R(B.rita,{stage:'Qualify',visited:'Yes',act:'Match service package'})]}),
       fVisitsTestDrives: L({title:'(Visits + Walk-ins) → Test Drives — Mariam Saeed', sub:'Your leads that reached the showroom — test-drive stage entry & conversion · MTD', action:'Open test drive', cols:C.td, records:2, rows:[
         R(B.linda,{stage:'Propose',act:'Follow up on quote'}), R(B.rita,{stage:'Qualify',act:'Match service package'})]}),
       fVisitsBooking: L({title:'(Visits + Walk-ins) → Booking — Mariam Saeed', sub:'Your visits — booking-stage progression · MTD', action:'Open booking', cols:C.vbook, records:2, rows:[
@@ -2736,6 +2819,14 @@
       for(var i=0;i<rows.length;i++){ var td=document.createElement('td'); td.innerHTML=tpCellVal(k,rows[i],i); rows[i].insertBefore(td, rows[i].lastElementChild); }
       var mn=document.getElementById('tpAddMenu'); if(mn) mn.classList.remove('open');
     }
+    // Empty states for Today's priorities and Appointments today (shown only when the lists have nothing in them)
+    function seSyncEmpty(){
+      var tb=document.querySelector('.tp-table tbody'), tpE=document.getElementById('tpEmpty');
+      if(tb&&tpE){ var none=!tb.querySelector('tr'); tpE.style.display=none?'':'none'; var sc=tb.closest('.tp-scroll'); if(sc) sc.style.display=none?'none':''; var aw=document.querySelector('.tp-addwrap'); if(aw) aw.style.display=none?'none':''; }
+      var ap=document.getElementById('apPanel'), apE=document.getElementById('apEmpty');
+      if(ap&&apE){ apE.style.display=ap.querySelector('.ap-item')?'none':''; }
+    }
+    if(document.readyState!=='loading') seSyncEmpty(); else document.addEventListener('DOMContentLoaded',seSyncEmpty);
     document.addEventListener('click',function(e){ var w=e.target.closest?e.target.closest('.tp-addwrap'):null; if(!w){ var mn=document.getElementById('tpAddMenu'); if(mn) mn.classList.remove('open'); } });
   </script>
   <script>

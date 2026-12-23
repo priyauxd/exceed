@@ -138,7 +138,7 @@
   }
 
   document.documentElement.setAttribute('data-region', id);
-  window.REGION = { id: id, cfg: CFG[id], is: function (r) { return r === id; }, text: text, base: base, set: set, setCurrency: setCurrency };
+  window.REGION = { id: id, cfg: CFG[id], is: function (r) { return r === id; }, cfgOf: function (r) { return CFG[r] || CFG[id]; }, text: text, base: base, set: set, setCurrency: setCurrency };
   // Registered before i18n.js's own handler, which then puts the language switch in front of this one.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { inject(); symbol(); }); else { inject(); symbol(); }
   window.addEventListener('pageshow', function (e) {

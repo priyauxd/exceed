@@ -4,7 +4,7 @@
  * Prices are sample amounts until the price lists are available (shown in the company's currency). */
 (function () {
   var M = 'assets/mhero/', V = 'assets/voyah/';
-  window.COMPANY_BRANDS = { '6681': ['MHERO', 'VOYAH'], '6686': ['MHERO'], '6691': ['VOYAH', 'MHERO'] };
+  window.COMPANY_BRANDS = { '6681': ['MHERO', 'VOYAH'], '6686': ['MHERO'] };
   window.BRAND_MODELS = {
     MHERO: [
       { id:'mhero1', body:'SUV', name:'MHERO I', cls:'Range-extender off-road SUV', price:599900, priceTo:599900,

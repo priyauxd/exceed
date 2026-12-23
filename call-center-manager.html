@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
-  <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=86"></script>
+  <script src="region.js?v=5"></script>
+  <script src="i18n-ar.js?v=88"></script>
   <script src="i18n.js?v=19"></script>
   <style>
     :root {
@@ -921,6 +921,7 @@
         <a href="lead-detail.html" class="sb-item enabled"><span class="material-symbols-outlined">leaderboard</span>Leads</a>
         <a href="customer-360.html?view=accounts" class="sb-item enabled" id="navAccounts"><span class="material-symbols-outlined">business</span>Accounts</a>
         <a href="customer-360.html?view=contacts" class="sb-item enabled" id="navContacts"><span class="material-symbols-outlined">person</span>Contacts</a>
+        <a href="#" class="sb-item enabled" id="navDevices" onclick="ccToast('Devices list is not in this prototype yet');return false"><span class="material-symbols-outlined">directions_car</span>Devices</a>
       </nav>
     </aside>
 
@@ -958,6 +959,15 @@
                 <button onclick="setScope('All inbound leads')">All inbound leads</button>
               </div>
               <span class="scope-info-wrap" tabindex="0"><span class="material-symbols-outlined scope-info">info</span><span class="scope-tip">Scope controls which of your leads power the KPIs. <strong>Call Centre-owned leads</strong> shows only leads currently owned by the call centre and assigned to you. <strong>All inbound leads</strong> also includes direct-to-showroom sources (Website / WhatsApp / Social / Walk-in) assigned to you.</span></span>
+            </div>
+            <div class="scope-wrap co-wrap">
+              <button class="scope-dd" onclick="toggleCo(event)" aria-haspopup="true" aria-expanded="false"><span class="material-symbols-outlined">business</span> Company: <strong id="coVal">Exeed, Lepas UAE, MHERO UAE</strong> <span class="material-symbols-outlined" style="font-size:18px;margin-inline-start:-2px">expand_more</span></button>
+              <div class="scope-menu co-menu" id="coMenu">
+                <label class="co-opt"><input type="checkbox" value="Exeed" checked onchange="setCo(this)">Exeed</label>
+                <label class="co-opt"><input type="checkbox" value="Lepas UAE" checked onchange="setCo(this)">Lepas UAE</label>
+                <label class="co-opt"><input type="checkbox" value="MHERO UAE" checked onchange="setCo(this)">MHERO UAE</label>
+              </div>
+              <span class="scope-info-wrap" tabindex="0"><span class="material-symbols-outlined scope-info">info</span><span class="scope-tip">Company controls which company's leads power the KPIs, the Agents tab, the Lead Queue, and the lists below.</span></span>
             </div>
             <button class="btn-soft" onclick="openKpiDefs()"><span class="material-symbols-outlined">menu_book</span> KPI definitions</button>
             <div class="date-filter-wrap">
@@ -1005,7 +1015,7 @@
         <!-- Stream filter -->
         <div class="stream-bar">
           <div class="stream-seg">
-            <button class="seg-tab on" id="tabSales" onclick="setStream('sales')">Sales <span class="seg-n">21</span></button>
+            <button class="seg-tab on" id="tabSales" onclick="setStream('sales')">Sales <span class="seg-n" id="salesN">21</span></button>
             <button class="seg-tab" id="tabAfter" onclick="setStream('aftersales')">Aftersales <span class="seg-n">4</span></button>
           </div>
         </div>
@@ -1088,11 +1098,11 @@
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccPool')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccPool');}"><div class="mc-lbl">Unassigned Lead Pool <span class="mc-i material-symbols-outlined" data-kpi="Unassigned Lead Pool" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">5</div><div class="mc-sub">Team-owned, not yet assigned</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccAllLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccAllLeads');}"><div class="mc-lbl">Leads Assigned <span class="mc-i material-symbols-outlined" data-kpi="Leads Assigned" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">21</div><div class="mc-sub">Call Centre-owned</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccNotActioned')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccNotActioned');}"><div class="mc-lbl">Not Actioned <span class="mc-i material-symbols-outlined" data-kpi="Not Actioned" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val txt-red">18</div><div class="mc-sub">Sorted by SLA</div></div>
-            <div class="metric-card"><div class="mc-lbl">Callbacks Due <span class="mc-i material-symbols-outlined" data-kpi="Callbacks Due" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()">info</span></div><div class="mc-val txt-amber">12</div><div class="mc-sub">7 overdue</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccCallbacksDue')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccCallbacksDue');}"><div class="mc-lbl">Callbacks Due <span class="mc-i material-symbols-outlined" data-kpi="Callbacks Due" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val txt-amber">12</div><div class="mc-sub" id="mcCbSub">7 overdue</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('contactList')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('contactList');}"><div class="mc-lbl">Contact <span class="mc-i material-symbols-outlined" data-kpi="Contact" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val txt-green">4</div><div class="mc-sub">100% qualified</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('returnRate')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('returnRate');}"><div class="mc-lbl">Returned by Sales <span class="mc-i material-symbols-outlined" data-kpi="Returned by Sales" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">4</div><div class="mc-sub">Coach &amp; fix</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('returnedBySales')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('returnedBySales');}"><div class="mc-lbl">Returned by Sales <span class="mc-i material-symbols-outlined" data-kpi="Returned by Sales" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">4</div><div class="mc-sub">Coach &amp; fix</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccAHT')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccAHT');}"><div class="mc-lbl">Avg Handle Time <span class="mc-i material-symbols-outlined" data-kpi="Avg Handle Time" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val" style="font-size:19px">4m 32s</div><div class="mc-sub">Across all agents</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccAgentsShift')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccAgentsShift');}"><div class="mc-lbl">Agents on Shift <span class="mc-i material-symbols-outlined" data-kpi="Agents on Shift" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">8</div><div class="mc-sub">4 on track</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccAgentsShift')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccAgentsShift');}"><div class="mc-lbl">Agents on Shift <span class="mc-i material-symbols-outlined" data-kpi="Agents on Shift" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">8</div><div class="mc-sub" id="mcShiftSub">4 on track</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('ccLostLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('ccLostLeads');}"><div class="mc-lbl">Lost CC Leads <span class="mc-i material-symbols-outlined" data-kpi="Lost CC Leads" onmouseenter="kpiTip(this)" onmouseleave="kpiTipHide()" onclick="event.stopPropagation()">info</span></div><div class="mc-val">2</div><div class="mc-sub">Separate view</div></div>
           </div>
         </div>
@@ -1125,23 +1135,17 @@
         <!-- Lead source mix -->
         <div class="card">
           <div class="card-head">
-            <h3>Lead source mix &middot; 21 leads in scope</h3>
+            <h3 id="lsmHead">Lead source mix &middot; 21 leads in scope</h3>
             <div class="cap">Scope follows selected lead ownership / source filter. Direct-to-showroom sources included only when All inbound is selected.</div>
           </div>
-          <div class="lsm-body">
-            <div class="lsm-row"><div class="lsm-lbl">Website</div><div class="lsm-track"><div class="lsm-fill blue" style="width:5%"></div></div><div class="lsm-val">1 &middot; 5%</div></div>
-            <div class="lsm-row"><div class="lsm-lbl">Toll-free</div><div class="lsm-track"><div class="lsm-fill green" style="width:71%"></div></div><div class="lsm-val">15 &middot; 71%</div></div>
-            <div class="lsm-row"><div class="lsm-lbl">WhatsApp</div><div class="lsm-track"><div class="lsm-fill green" style="width:2%"></div></div><div class="lsm-val">0 &middot; 0%</div></div>
-            <div class="lsm-row"><div class="lsm-lbl">Social</div><div class="lsm-track"><div class="lsm-fill purple" style="width:24%"></div></div><div class="lsm-val">5 &middot; 24%</div></div>
-            <div class="lsm-row"><div class="lsm-lbl">Walk-in / Other</div><div class="lsm-track"><div class="lsm-fill orange" style="width:2%"></div></div><div class="lsm-val">0 &middot; 0%</div></div>
-          </div>
+          <div class="lsm-body" id="lsmBody"></div>
         </div>
 
         <!-- Bottom tabs + agents table -->
         <div class="tbl-tabs">
-          <button class="tbl-tab on" onclick="switchCcTab('agents',this)">Agents (8)</button>
+          <button class="tbl-tab on" id="tabAgentsBtn" onclick="switchCcTab('agents',this)">Agents (8)</button>
           <button class="tbl-tab" onclick="switchCcTab('workload',this)">Workload</button>
-          <button class="tbl-tab" onclick="switchCcTab('queue',this)">Lead queue (21)</button>
+          <button class="tbl-tab" id="tabQueueBtn" onclick="switchCcTab('queue',this)">Lead queue (21)</button>
         </div>
         <div id="ccTabAgents">
         <div class="expand-note" onclick="toggleStatusLogic()"><span class="material-symbols-outlined">info</span> Agent status logic &mdash; how each status is triggered &mdash; <span id="slogToggleTxt">click to expand</span></div>
@@ -1159,11 +1163,11 @@
 
         <div class="q-panel">
           <div class="q-head">
-            <div class="q-head-left"><h3>Agents</h3><span class="q-cnt">8 on shift &middot; sorted by SLA risk</span></div>
+            <div class="q-head-left"><h3>Agents</h3><span class="q-cnt" id="agCnt">8 on shift &middot; sorted by SLA risk</span></div>
           </div>
-          <table class="qt-table">
+          <table class="qt-table" id="agTable">
             <thead><tr>
-              <th>Agent</th><th>Assigned</th><th>Not Act.</th><th>Callback</th><th>Contact</th><th>Returned</th><th>SLA Brk</th><th>AHT</th><th>Quality</th><th>Status</th><th>Next Manager Action</th><th>Actions</th>
+              <th>Agent</th><th>Assigned</th><th>Not Act.</th><th>Callbacks Due</th><th>Contact</th><th>Returned</th><th>SLA Brk</th><th>AHT</th><th>Quality</th><th>Status</th><th>Next Manager Action</th><th>Actions</th>
             </tr></thead>
             <tbody>
               <tr class="urg">
@@ -1246,14 +1250,14 @@
         <!-- Lead queue tab -->
         <div id="ccTabQueue" style="display:none">
           <div class="q-panel">
+            <div class="q-head"><div class="q-head-left"><h3>Lead queue</h3><span class="q-cnt" id="lqCount">21 of 21</span></div></div>
             <div class="lq-bar">
               <span class="lq-filter-lbl"><span class="material-symbols-outlined" style="font-size:15px;vertical-align:-2px">filter_list</span> Filter</span>
               <div class="lq-chips" id="lqChips"></div>
-              <span class="lq-count" id="lqCount"></span>
               <a href="#" class="lq-addcol" onclick="return false"><span class="material-symbols-outlined" style="font-size:15px;vertical-align:-2px">view_column</span> Add column</a>
             </div>
             <div class="q-scroll"><table class="qt-table lq-table"><thead><tr>
-              <th>Lead</th><th>Agent</th><th>Source</th><th>Status</th><th>SLA</th><th>Qual %</th><th>Next Action</th><th>Actions</th>
+              <th>Lead</th><th>Agent</th><th>Source</th><th>Status</th><th>Company</th><th>SLA</th><th>Qual %</th><th>Next Action</th><th>Actions</th>
             </tr></thead><tbody id="lqBody"></tbody></table></div>
           </div>
         </div>
@@ -1364,34 +1368,53 @@
   <script>
     // ── KPI metric drill-down drawer ──
     var SLA_COLS = [{k:'lead',l:'Lead'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}];
+    // 1st Contact drawers list every lead in the metric, breached or completed in time
+    var FC_COLS = [{k:'lead',l:'Lead'},{k:'contacted',l:'Contacted'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'slares',l:'SLA'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}];
+    var FC_DONE = [
+      {lead:'Sam Fadi', id:'L-2026-06006', contacted:'Yes', temp:'Hot', source:'800 Number', slares:'Completed in Time', slatype:'Customer 1st Contact', due:'09:20', breach:'', owner:'Nadia Al Suwaidi'},
+      {lead:'Iman Sabri', id:'L-2026-06009', contacted:'Yes', temp:'Warm', source:'Call Center Inbound', slares:'Completed in Time', slatype:'Customer 1st Contact', due:'09:50', breach:'', owner:'Farhan Aslam'},
+      {lead:'Dana Alwan', id:'L-2026-06013', contacted:'Yes', temp:'Warm', source:'Call Center Inbound', slares:'Completed in Time', slatype:'Customer 1st Contact', due:'10:00', breach:'', owner:'Nadia Al Suwaidi'}
+    ];
+    // Company of each sample lead (same map as the agent dashboard). Leads not listed belong to Exeed.
+    var LEAD_CO = { 'Diego Alvarez':'Lepas UAE', 'Ranya Al Amir':'Lepas UAE', 'Huda Baker':'Lepas UAE', 'Anita Wong':'Lepas UAE', 'Karam Halabi':'Lepas UAE', 'Reem Al Hashimi':'Lepas UAE',
+      'Hana Barakat':'MHERO UAE', 'Omar Zaki':'MHERO UAE', 'Naif Alavi':'MHERO UAE', 'Layan Otaibi':'MHERO UAE', 'Yousef Rahman':'MHERO UAE' };
+    function coOf(n){ return LEAD_CO[n] || 'Exeed'; }
+    var CO_ALL = ['Exeed', 'Lepas UAE', 'MHERO UAE'];
+    var coSel = { 'Exeed': true, 'Lepas UAE': true, 'MHERO UAE': true };
+    function coRows(m){ return (m.rows || []).filter(function(r){ return !r.lead || !!coSel[coOf(r.lead)]; }); }
+    var RETURNED = [
+        {lead:'Sara Ali', id:'L-2026-06101', temp:'Warm', owner:'Nadia Al Suwaidi', reason:'Missing preferred showroom', qual:'90%', next:'Complete missing field'},
+        {lead:'Mira Khaled', id:'L-2026-06102', temp:'Warm', owner:'Nadia Al Suwaidi', reason:'Wrong contact number', qual:'70%', next:'Verify number'},
+        {lead:'Anil Krishnan', id:'L-2026-06103', temp:'Warm', owner:'Aisha Hussein', reason:'Enquiry reason unclear', qual:'80%', next:'Re-qualify enquiry'},
+        {lead:'Rasha Nabhan', id:'L-2026-06104', temp:'Warm', owner:'Lina Osman', reason:'Language mismatch — Arabic requested', qual:'85%', next:'Reassign to Arabic agent'}
+    ];
     var METRICS = {
-      firstContact: { list:true, title:'Customer 1st Contact — SLA breaches', sub:'', action:'Open', cols:SLA_COLS, records:3, rows:[
-        {lead:'Ali Kassem', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
-        {lead:'Farida Zohra', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
-        {lead:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'}
+      firstContact: { list:true, title:'Customer 1st Contact - CC Owned', sub:'', action:'Open', cols:FC_COLS, rows:[
+        {lead:'Ali Kassem', id:'L-2026-06001', contacted:'Yes', temp:'Warm', source:'Call Center Inbound', slares:'Breached', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
+        {lead:'Farida Zohra', id:'L-2026-06007', contacted:'No', temp:'Warm', source:'Campaign Callback', slares:'Breached', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
+        {lead:'Diego Alvarez', id:'L-2026-05017', contacted:'Yes', temp:'Cold', source:'Website', slares:'Breached', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'},
+        FC_DONE[0], FC_DONE[1], FC_DONE[2]
       ] },
-      firstContactAll: { list:true, title:'Customer 1st Contact — SLA breaches', sub:'All Call Center leads, including the unassigned pool', action:'Open', cols:SLA_COLS, records:4, rows:[
-        {lead:'Ali Kassem', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
-        {lead:'Farida Zohra', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
-        {lead:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'},
-        {lead:'Zayed Al Nuaimi', slatype:'Customer 1st Contact', due:'09:10', breach:'5 min', owner:'Unassigned'}
+      firstContactAll: { list:true, title:'Customer 1st Contact - All', sub:'All Call Center leads, including the unassigned pool', action:'Open', cols:FC_COLS, rows:[
+        {lead:'Ali Kassem', id:'L-2026-06001', contacted:'Yes', temp:'Warm', source:'Call Center Inbound', slares:'Breached', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
+        {lead:'Farida Zohra', id:'L-2026-06007', contacted:'No', temp:'Warm', source:'Campaign Callback', slares:'Breached', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
+        {lead:'Diego Alvarez', id:'L-2026-05017', contacted:'Yes', temp:'Cold', source:'Website', slares:'Breached', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'},
+        {lead:'Zayed Al Nuaimi', id:'L-2026-06015', contacted:'No', temp:'Hot', source:'Call Center Inbound', slares:'Breached', slatype:'Customer 1st Contact', due:'09:10', breach:'5 min', owner:'Unassigned'},
+        FC_DONE[0], FC_DONE[1], FC_DONE[2]
       ] },
       assignSA: { list:true, title:'Assigned to Showroom — SLA breaches', sub:'', action:'Open', cols:SLA_COLS, records:2, rows:[
         {lead:'Sara Ali', slatype:'Assigned to Showroom', due:'09:30', breach:'1h', owner:'Nadia Al Suwaidi'},
         {lead:'Mira Khaled', slatype:'Assigned to Showroom', due:'10:05', breach:'25m', owner:'Nadia Al Suwaidi'}
       ] },
-      openLeads3d: { list:true, title:'Open leads > 3 days', sub:'', cols:SLA_COLS, records:3, rows:[
-        {lead:'Talal Baig', slatype:'Lead Assignment → CA', due:'3d ago', breach:'4d', owner:'Karim Mostafa'},
-        {lead:'Huda Baker', slatype:'Lead Assignment → CA', due:'4d ago', breach:'11d', owner:'Talal Baig'},
-        {lead:'Naif Alavi', slatype:'Customer 1st Contact', due:'3d ago', breach:'6d', owner:'Omar Al Khoury'}
+      openLeads3d: { list:true, title:'Open Leads > 3 Days', sub:'', cols:[{k:'lead',l:'Lead'},{k:'created',l:'Created Date'},{k:'temp',l:'Temp'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}], rows:[
+        {lead:'Talal Baig', id:'L-2026-05091', created:'2026-06-23', temp:'Warm', slatype:'Lead Assignment → CA', due:'3d ago', breach:'4d', owner:'Karim Mostafa'},
+        {lead:'Huda Baker', id:'L-2026-05018', created:'2026-06-15', temp:'Warm', slatype:'Lead Assignment → CA', due:'4d ago', breach:'11d', owner:'Talal Baig'},
+        {lead:'Naif Alavi', id:'L-2026-05031', created:'2026-06-21', temp:'Cold', slatype:'Customer 1st Contact', due:'3d ago', breach:'6d', owner:'Omar Al Khoury'}
       ] },
-      returnRate: { list:true, title:'Returned by sales', sub:'Track return reasons and repeat rate by agent', action:'Review', records:4,
-        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'reason',l:'Return Reason'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'}], rows:[
-        {lead:'Sara Ali', id:'L-2026-06101', temp:'Warm', owner:'Nadia Al Suwaidi', reason:'Missing preferred showroom', qual:'90%', next:'Complete missing field'},
-        {lead:'Mira Khaled', id:'L-2026-06102', temp:'Warm', owner:'Nadia Al Suwaidi', reason:'Wrong contact number', qual:'70%', next:'Verify number'},
-        {lead:'Anil Krishnan', id:'L-2026-06103', temp:'Warm', owner:'Aisha Hussein', reason:'Enquiry reason unclear', qual:'80%', next:'Re-qualify enquiry'},
-        {lead:'Rasha Nabhan', id:'L-2026-06104', temp:'Warm', owner:'Lina Osman', reason:'Language mismatch — Arabic requested', qual:'85%', next:'Reassign to Arabic agent'}
-      ] },
+      returnRate: { list:true, title:'Return Rate', sub:'Numerator only — leads returned to the call center', action:'Review',
+        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'reason',l:'Return Reason'},{k:'owner',l:'Owner'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'}], rows:RETURNED },
+      returnedBySales: { list:true, title:'Returned by Sales', sub:'Track return reasons and repeat rate by agent', action:'Review',
+        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'reason',l:'Return Reason'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'}], rows:RETURNED },
       contactList: { list:true, title:'Contact', action:'Approve handover', records:4,
         cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'owner',l:'Owner'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'},{k:'routing',l:'Routing'}], rows:[
         {lead:'Sam Fadi', id:'L-2026-06006', temp:'Hot', source:'800 Number', owner:'Nadia Al Suwaidi', qual:'100%', next:'Hand over to Sales', routing:'Call center'},
@@ -1409,8 +1432,14 @@
       ] }
     };
     function mlCell(k,r){
+      var DASH='<span style="color:var(--ink-muted)">&mdash;</span>';
       if(k==='lead') return '<td><div class="ml-name">'+r.lead+'</div>'+'</td>';
-      if(k==='temp'){ var t=(r.temp||'').toLowerCase(); return '<td><span class="ml-temp '+t+'">'+r.temp+'</span></td>'; }
+      if(k==='temp'){ if(!r.temp) return '<td>'+DASH+'</td>'; var t=(r.temp||'').toLowerCase(); return '<td><span class="ml-temp '+t+'">'+r.temp+'</span></td>'; }
+      if(k==='contacted') return '<td>'+(!r.contacted?DASH:'<span class="'+(r.contacted==='Yes'?'ml-yes':'ml-no')+'">'+r.contacted+'</span>')+'</td>';
+      if(k==='slares') return '<td>'+(!r.slares?DASH:'<span class="'+(r.slares==='Breached'?'ml-res-brch':'ml-res-ok')+'">'+r.slares+'</span>')+'</td>';
+      if(k==='company') return '<td>'+coOf(r.lead)+'</td>';
+      if(k==='desc') return '<td class="ml-desc">'+(r.desc||DASH)+'</td>';
+      if((k==='breach'||k==='sla'||k==='qual'||k==='next'||k==='source') && !r[k]) return '<td>'+DASH+'</td>';
       if(k==='owner') return '<td>'+((!r.owner||r.owner==='Unassigned')?'<span style="font-style:italic;color:var(--ink-muted)">Unassigned</span>':r.owner)+'</td>';
       if(k==='breach') return '<td class="ml-breach">'+r.breach+'</td>';
       if(k==='sla') return '<td class="'+(r.slaC==='red'?'ml-breach':(r.slaC==='amber'?'ml-sla-amber':''))+'">'+r.sla+'</td>';
@@ -1434,10 +1463,15 @@
     }
     function mlListTable(m){
       var head='<tr>'+mlVisibleCols(m).map(function(c){return '<th'+(c.l.length>14?' class="wrap"':'')+'>'+c.l+'</th>'+((c.k==='lead')?'<th>Lead ID</th>':'');}).join('')+(m.action?'<th></th>':'')+'</tr>';
-      var body=m.rows.map(function(r){
+      var rows=coRows(m);
+      var body=rows.map(function(r){
         var act=m.action?'<td><a href="lead-detail.html?lead='+encodeURIComponent(r.lead)+'" class="ml-assign">'+m.action+' &rsaquo;</a></td>':'';
         return '<tr>'+mlVisibleCols(m).map(function(c){return mlCell(c.k,r)+((c.k==='lead')?mlIdCell(r.id):'');}).join('')+act+'</tr>';
       }).join('');
+      if(!rows.length){
+        var span=mlVisibleCols(m).length+(mlVisibleCols(m).some(function(c){return c.k==='lead';})?1:0)+(m.action?1:0);
+        body='<tr><td class="ml-empty" colspan="'+span+'">No leads for this company</td></tr>';
+      }
       return '<table class="mdr-leads"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>';
     }
     // ── Column picker: hide/show the columns a modal table already carries ──
@@ -1466,8 +1500,9 @@
       if(!w){ var mn=document.getElementById('mlColMenu'); if(mn) mn.classList.remove('open'); }
     });
     function openListMetric(m){
+      if(m !== mlMetric) mlHidden = {};
       mlMetric = m;
-      var recs=(m.records!=null)?m.records:m.rows.length;
+      var recs=coRows(m).length;
       document.getElementById('mdrContent').innerHTML =
         '<div class="mdr-hd mdr-hd-list"><div class="mdr-ttl">'+m.title+'</div>'+(m.sub?'<div class="mdr-sub">'+m.sub+'</div>':'')+
           
@@ -1672,16 +1707,19 @@
       {lead:'Omar Zaki',      id:'L-2026-06019',temp:'Cold',source:'Website',            stage:'New',owner:'Unassigned',      sla:'1h 20m left',   slaC:'',     qual:'0%',  next:'Assign to agent',                routing:'Call center',  status:'New'}
     ];
     CC.forEach(function(l){ l.channel='WhatsApp · English'; });
+    // How each pool lead came in (same as the agent dashboard)
+    var INCH = { 'Zayed Al Nuaimi':'Phone', 'Hana Barakat':'Phone', 'Ranya Al Amir':'Phone', 'Bassel Nasr':'Phone', 'Omar Zaki':'Website' };
+    CC.forEach(function(l){ if(INCH[l.lead]) l.inch=INCH[l.lead]; });
 
     var POOL = CC.filter(function(l){ return l.owner==='Unassigned'; });
     Object.assign(METRICS, {
-      ccPool: { list:true, title:'Unassigned lead pool', sub:'Team-owned, not yet assigned', action:'Open lead', records:POOL.length,
-        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'}],
+      ccPool: { list:true, title:'Unassigned Lead Pool', sub:'Team-owned, not yet assigned', action:'Transfer ownership', records:POOL.length,
+        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'inch',l:'Channel'},{k:'company',l:'Company'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'}],
         rows: POOL },
-      ccAllLeads: { list:true, title:'All CC assigned leads', action:'Open lead', records:21,
-        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'owner',l:'Owner'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'},{k:'routing',l:'Routing'}],
+      ccAllLeads: { list:true, title:'Leads Assigned', action:'Open lead', records:21,
+        cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'owner',l:'Owner'},{k:'company',l:'Company'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'},{k:'routing',l:'Routing'}],
         rows: CC },
-      ccNotActioned: { list:true, title:'Not actioned', action:'Start call', records:18,
+      ccNotActioned: { list:true, title:'Not Actioned', action:'Start call', records:18,
         cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'owner',l:'Owner'},{k:'sla',l:'SLA'},{k:'channel',l:'Channel'},{k:'next',l:'Next Action'},{k:'routing',l:'Routing'}],
         rows: CC.slice(0,18) },
       slaOverdue: { list:true, title:'SLA overdue', sub:'Escalate to agent or reassign', action:'Reassign', records:3,
@@ -1692,20 +1730,20 @@
           {lead:'Ali Kassem',     id:'L-2026-06001',temp:'Warm',owner:'Rahul Krishnan', source:'Call Center Inbound',sla:'12 min overdue',slaC:'red',channel:'WhatsApp · English',next:'Start call — SLA breached'}
         ] },
       ccCallbacksDue: { list:true, title:'Callbacks Due', sub:'Scheduled callbacks with a due time in the current period', action:'Open', records:12,
-        cols:[{k:'lead',l:'Lead'},{k:'owner',l:'Owner'},{k:'due',l:'Due'},{k:'status',l:'Status'}],
+        cols:[{k:'lead',l:'Lead'},{k:'type',l:'Type'},{k:'desc',l:'Description'},{k:'due',l:'Due'},{k:'status',l:'Status'},{k:'owner',l:'Owner'}],
         rows:[
-          {lead:'Meera Shah',    id:'L-2026-06002', owner:'Nadia Al Suwaidi', due:'20 min overdue', status:'Overdue'},
-          {lead:'Layan Otaibi',  id:'L-2026-06011', owner:'Ivan Petrov',      due:'15 min overdue', status:'Overdue'},
-          {lead:'Karim Mansour', id:'L-2026-06008', owner:'Priya Nair',       due:'12 min overdue', status:'Overdue'},
-          {lead:'Noor Fahad',    id:'L-2026-06010', owner:'Ivan Petrov',      due:'8 min overdue',  status:'Overdue'},
-          {lead:'Hana Barakat',  id:'L-2026-06016', owner:'Lina Osman',       due:'6 min overdue',  status:'Overdue'},
-          {lead:'Ranya Al Amir', id:'L-2026-06017', owner:'Rahul Krishnan',   due:'3 min overdue',  status:'Overdue'},
-          {lead:'Sami Doss',     id:'L-2026-07003', owner:'Aisha Hussein',    due:'1 min overdue',  status:'Overdue'},
-          {lead:'Nabil Farha',   id:'L-2026-07006', owner:'Nadia Al Suwaidi', due:'in 5 min',       status:'Due soon'},
-          {lead:'Mira Khaled',   id:'L-2026-06102', owner:'Nadia Al Suwaidi', due:'in 12 min',      status:'Due soon'},
-          {lead:'Anil Krishnan', id:'L-2026-06103', owner:'Aisha Hussein',    due:'in 25 min',      status:'Scheduled'},
-          {lead:'Rasha Nabhan',  id:'L-2026-06104', owner:'Lina Osman',       due:'in 40 min',      status:'Scheduled'},
-          {lead:'Adel Rahim',    id:'L-2026-06009', owner:'Priya Nair',       due:'in 1 h',         status:'Scheduled'}
+          {lead:'Meera Shah',    id:'L-2026-06002', type:'Task', desc:'Call back after 3 pm',owner:'Nadia Al Suwaidi', due:'20 min overdue', status:'Overdue'},
+          {lead:'Layan Otaibi',  id:'L-2026-06011', type:'Task', desc:'Needs Arabic speaker',owner:'Ivan Petrov',      due:'15 min overdue', status:'Overdue'},
+          {lead:'Karim Mansour', id:'L-2026-06008', type:'Task', desc:'Asked for a price list',owner:'Priya Nair',       due:'12 min overdue', status:'Overdue'},
+          {lead:'Noor Fahad',    id:'L-2026-06010', type:'Task', desc:'No answer, retry',owner:'Ivan Petrov',      due:'8 min overdue',  status:'Overdue'},
+          {lead:'Hana Barakat',  id:'L-2026-06016', type:'Task', desc:'Needs Arabic speaker',owner:'Lina Osman',       due:'6 min overdue',  status:'Overdue'},
+          {lead:'Ranya Al Amir', id:'L-2026-06017', type:'Task', desc:'Call back after 3 pm',owner:'Rahul Krishnan',   due:'3 min overdue',  status:'Overdue'},
+          {lead:'Sami Doss',     id:'L-2026-07003', type:'Task', desc:'No answer, retry',owner:'Aisha Hussein',    due:'1 min overdue',  status:'Overdue'},
+          {lead:'Nabil Farha',   id:'L-2026-07006', type:'Task', desc:'Asked for a price list',owner:'Nadia Al Suwaidi', due:'in 5 min',       status:'Due soon'},
+          {lead:'Mira Khaled',   id:'L-2026-06102', type:'Task', desc:'',owner:'Nadia Al Suwaidi', due:'in 12 min',      status:'Due soon'},
+          {lead:'Anil Krishnan', id:'L-2026-06103', type:'Task', desc:'No answer, retry',owner:'Aisha Hussein',    due:'in 25 min',      status:'Scheduled'},
+          {lead:'Rasha Nabhan',  id:'L-2026-06104', type:'Task', desc:'Needs Arabic speaker',owner:'Lina Osman',       due:'in 40 min',      status:'Scheduled'},
+          {lead:'Adel Rahim',    id:'L-2026-06009', type:'Task', desc:'Asked for a price list',owner:'Priya Nair',       due:'in 1 h',         status:'Scheduled'}
         ] },
       ccAHT: { list:true, title:'Avg Handle Time \u2014 leads handled', action:'Open lead',
         sub:'Leads behind the 4m 32s average \u00b7 call centre owned', records:21,
@@ -1715,7 +1753,7 @@
         sub:'8 agents rostered \u00b7 4 on track \u00b7 leads currently in their hands', records:21,
         cols:[{k:'lead',l:'Lead'},{k:'temp',l:'Temp'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'owner',l:'Owner'},{k:'sla',l:'SLA'},{k:'qual',l:'Qual %'},{k:'next',l:'Next Action'},{k:'routing',l:'Routing'}],
         rows: CC },
-      ccLostLeads: { list:true, title:'Lost CC leads', action:'Open', records:2,
+      ccLostLeads: { list:true, title:'Lost CC Leads', action:'Open', records:2,
         cols:[{k:'lead',l:'Lead'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'owner',l:'Owner'},{k:'lostreason',l:'Lost Reason'},{k:'days',l:'Days Idle'}],
         rows:[
           {lead:'Sami Doss',  id:'L-2026-07003', source:'Call Center Inbound', stage:'Contact', owner:'Rahul Krishnan',   lostreason:'No response', days:'12d'},
@@ -1734,9 +1772,12 @@
       {n:'Aisha Hussein',cap:17,pend:5,sla:2,cl:'amber',st:'Needs support',sc:''},
       {n:'Ivan Petrov',cap:13,pend:2,sla:0,cl:'green',st:'On track',    sc:''}
     ];
+    window.ccRenderWorkload=function(){ renderWorkload(); };
     function renderWorkload(){
       var host=document.getElementById('wlGrid'); if(!host) return;
-      host.innerHTML=WL.map(function(a){
+      var list=WL.filter(function(a){ return window.agentOn ? agentOn(a.n) : true; });
+      if(!list.length){ host.innerHTML='<div class="wl-empty">No agents for this company</div>'; return; }
+      host.innerHTML=list.map(function(a){
         var w=Math.min(100,Math.round(a.cap/20*100));
         return '<div class="wl-card"><div class="wl-top"><span class="wl-name">'+a.n+'</span><span class="wl-cap'+(a.sc==='over'?' over':'')+'">'+a.cap+'/20</span></div>'+
           '<div class="wl-bar"><i class="'+a.cl+'" style="width:'+w+'%"></i></div>'+
@@ -1748,27 +1789,38 @@
     var LQ_FILTERS=[['all','All'],['New','New'],['Not Actioned','Not Actioned'],['Callback','Callback'],['Contact','Contact'],['SLA Breached','SLA Breached'],['Returned','Returned by Sales']];
     var STCLS={'SLA Breached':'brch','Not Actioned':'na','Contact':'con','Returned':'ret','Callback':'cb','New':'new'};
     var lqFilter='all';
+    // A breached lead shows its stage and the breach together
+    function lqBadges(l){ return l.status==='SLA Breached' ? [l.stage, 'SLA Breached'] : [l.status]; }
     function renderQueue(){
       var body=document.getElementById('lqBody'); if(!body) return;
-      var rows=CC.filter(function(l){ return lqFilter==='all' || l.status===lqFilter; });
+      var inCo=CC.filter(function(l){ return !!coSel[coOf(l.lead)]; });
+      var rows=inCo.filter(function(l){ return lqFilter==='all' || lqBadges(l).indexOf(lqFilter)>=0; });
       body.innerHTML=rows.map(function(l){
+        var od=/^(\d+) min overdue$/.exec(l.sla);
         var slaTxt=l.sla.replace(' min','m');
         var slaCls=l.slaC==='red'?'ml-breach':(l.slaC==='amber'?'ml-sla-amber':'');
+        var slaCell=od ? '<td><span class="sla-tag brch">Overdue by '+od[1]+'m</span></td>' : '<td class="'+slaCls+'">'+slaTxt+'</td>';
         var qn=parseInt(l.qual,10), qcls=(l.qual==='100%')?'ml-qual g':((qn<60)?'ml-qual r':'ml-qual');
+        var badges=lqBadges(l).map(function(b){ return '<span class="lq-st '+(STCLS[b]||'')+'">'+b+'</span>'; }).join('');
         return '<tr><td><div class="c-name">'+l.lead+'</div><div class="c-id">'+l.id+'</div></td>'+
           '<td>'+((!l.owner||l.owner==='Unassigned')?'<span style="font-style:italic;color:var(--ink-muted)">—</span>':l.owner)+'</td>'+
-          '<td>'+l.source+'</td>'+
-          '<td><span class="lq-st '+(STCLS[l.status]||'')+'">'+l.status+'</span></td>'+
-          '<td class="'+slaCls+'">'+slaTxt+'</td>'+
+          '<td>'+(l.source||'<span style="color:var(--ink-muted)">&mdash;</span>')+'</td>'+
+          '<td><span class="lq-stk">'+badges+'</span></td>'+
+          '<td>'+coOf(l.lead)+'</td>'+
+          slaCell+
           '<td class="'+qcls+'" style="font-weight:700">'+l.qual+'</td>'+
           '<td class="ml-next">'+l.next+'</td>'+
           '<td><span class="lq-act"><a href="#" class="lq-reassign" onclick="return false">Reassign</a><a href="#" class="lq-escalate" onclick="return false">Escalate</a><a href="lead-detail.html?lead='+encodeURIComponent(l.lead)+'" class="lq-open">Open &rarr;</a></span></td></tr>';
       }).join('');
-      var cnt=document.getElementById('lqCount'); if(cnt) cnt.textContent=rows.length+' of '+CC.length;
+      if(!inCo.length) body.innerHTML='<tr><td class="ml-empty" colspan="9">No leads for this company</td></tr>';
+      var cnt=document.getElementById('lqCount'); if(cnt) cnt.textContent=rows.length+' of '+inCo.length;
+      var tb=document.getElementById('tabQueueBtn'); if(tb) tb.textContent='Lead queue ('+inCo.length+')';
+      var sn=document.getElementById('salesN'); if(sn) sn.textContent=inCo.length;
       var chips=document.getElementById('lqChips'); if(chips){
-        chips.innerHTML=LQ_FILTERS.map(function(f){ var label=f[0]==='all'?('All &middot; '+CC.length):f[1]; return '<span class="lq-chip'+(lqFilter===f[0]?' on':'')+'" onclick="lqSetFilter(\''+f[0]+'\')">'+label+'</span>'; }).join('');
+        chips.innerHTML=LQ_FILTERS.map(function(f){ var label=f[0]==='all'?('All &middot; '+inCo.length):f[1]; return '<span class="lq-chip'+(lqFilter===f[0]?' on':'')+'" onclick="lqSetFilter(\''+f[0]+'\')">'+label+'</span>'; }).join('');
       }
     }
+    window.ccRenderQueue=function(){ renderQueue(); };
     window.lqSetFilter=function(f){ lqFilter=f; renderQueue(); };
 
     window.switchCcTab=function(tab, btn){
@@ -2324,7 +2376,7 @@
       var top=r.bottom+8, bh=box.offsetHeight; if(top+bh>window.innerHeight) top=Math.max(8, r.top-bh-8); box.style.top=top+'px';
     };
     window.kpiTipHide=function(){ var b=document.getElementById('kpiTipBox'); if(b) b.classList.remove('show'); };
-    window.toggleScopeMenu=function(e){ if(e){ e.preventDefault(); e.stopPropagation(); } var m=document.getElementById('scopeMenu'); if(m) m.classList.toggle('open'); };
+    window.toggleScopeMenu=function(e){ if(e){ e.preventDefault(); e.stopPropagation(); } var c=document.getElementById('coMenu'); if(c) c.classList.remove('open'); var m=document.getElementById('scopeMenu'); if(m) m.classList.toggle('open'); };
     window.setScope=function(s){ var l=document.getElementById('scopeLabel'); if(l) l.textContent=s; var m=document.getElementById('scopeMenu'); if(m) m.classList.remove('open'); if(window.ccToast) ccToast('Scope set to '+s); };
     document.addEventListener('click', function(e){ if(!(e.target.closest && e.target.closest('.scope-wrap'))){ var m=document.getElementById('scopeMenu'); if(m) m.classList.remove('open'); } });
     window.openKpiDefs=function(){
@@ -2343,6 +2395,118 @@
       openMdr();
     };
     paintReviewCounts();
+  })();
+  </script>
+  <script>
+  // ── Company filter: which companies' leads power the KPIs, the Agents tab, the Lead Queue and the lists ──
+  (function(){
+    function EN(el){ return (window.I18N && I18N.text) ? I18N.text(el) : el.textContent; }
+    // Agents and the companies they serve. Agents not listed serve Exeed only.
+    var AGENT_CO = {
+      'Lina Osman':       ['Exeed', 'Lepas UAE'],
+      'Nadia Al Suwaidi': ['Exeed', 'Lepas UAE'],
+      'Ivan Petrov':      ['Exeed', 'MHERO UAE'],
+      'Aisha Hussein':    ['Exeed', 'MHERO UAE']
+    };
+    window.agentOn = function(n){ return (AGENT_CO[n] || ['Exeed']).some(function(c){ return coSel[c]; }); };
+    // Gauges per company. All companies = today's values; some = their average; null = no data (0%, empty arc).
+    var CO_GAUGE = {
+      firstContact:    { 'Exeed': 90, 'Lepas UAE': 86, 'MHERO UAE': 84 },
+      firstContactAll: { 'Exeed': 89, 'Lepas UAE': 86, 'MHERO UAE': 82 },
+      assignSA:        { 'Exeed': 91, 'Lepas UAE': 94, 'MHERO UAE': null },
+      returnRate:      { 'Exeed': 8,  'Lepas UAE': 6,  'MHERO UAE': null },
+      qualCompletion:  { 'Exeed': 82, 'Lepas UAE': 79, 'MHERO UAE': null }
+    };
+    // Lead source mix: leads per channel and company (21 in all)
+    var LSM = [
+      ['Facebook',     { 'Exeed': 4, 'Lepas UAE': 0, 'MHERO UAE': 1 }, 'var(--blue)'],
+      ['Instagram',    { 'Exeed': 3, 'Lepas UAE': 0, 'MHERO UAE': 1 }, 'var(--purple)'],
+      ['Meta',         { 'Exeed': 3, 'Lepas UAE': 0, 'MHERO UAE': 0 }, 'var(--teal)'],
+      ['Google',       { 'Exeed': 2, 'Lepas UAE': 0, 'MHERO UAE': 0 }, 'var(--green)'],
+      ['Snapchat',     { 'Exeed': 1, 'Lepas UAE': 1, 'MHERO UAE': 0 }, 'var(--amber)'],
+      ['TikTok',       { 'Exeed': 1, 'Lepas UAE': 0, 'MHERO UAE': 1 }, 'var(--red)'],
+      ['Contact Form', { 'Exeed': 1, 'Lepas UAE': 0, 'MHERO UAE': 0 }, 'var(--blue-muted)'],
+      ['Voice call',   { 'Exeed': 1, 'Lepas UAE': 0, 'MHERO UAE': 0 }, '#3b6fb5'],
+      ['Call',         { 'Exeed': 1, 'Lepas UAE': 0, 'MHERO UAE': 0 }, 'var(--ink-muted)']
+    ];
+    function renderLsm(){
+      var body = document.getElementById('lsmBody'); if (!body) return;
+      var rows = LSM.map(function(s){
+        return { n: s[0], c: s[2], v: CO_ALL.reduce(function(a, c){ return a + (coSel[c] ? s[1][c] : 0); }, 0) };
+      }).filter(function(r){ return r.v > 0; }).sort(function(a, b){ return b.v - a.v; });
+      var total = rows.reduce(function(a, r){ return a + r.v; }, 0);
+      body.innerHTML = rows.map(function(r){
+        var p = Math.round(r.v / total * 100);
+        return '<div class="lsm-row"><div class="lsm-lbl">' + r.n + '</div><div class="lsm-track"><div class="lsm-fill" style="background:' + r.c + ';width:' + Math.max(p, 2) + '%"></div></div><div class="lsm-val">' + r.v + ' &middot; ' + p + '%</div></div>';
+      }).join('') || '<div class="lsm-row" style="justify-content:center;color:var(--ink-muted);font-size:12px">No leads for this company</div>';
+      var h = document.getElementById('lsmHead'); if (h) h.innerHTML = 'Lead source mix &middot; ' + total + (total === 1 ? ' lead in scope' : ' leads in scope');
+    }
+
+    window.toggleCo = function(e){
+      if (e){ e.preventDefault(); e.stopPropagation(); }
+      var s = document.getElementById('scopeMenu'); if (s) s.classList.remove('open');
+      var m = document.getElementById('coMenu'); m.classList.toggle('open');
+      var b = m.parentNode.querySelector('.scope-dd'); if (b) b.setAttribute('aria-expanded', m.classList.contains('open'));
+    };
+    window.setCo = function(box){
+      var on = CO_ALL.filter(function(c){ return c === box.value ? box.checked : coSel[c]; });
+      if (!on.length){ box.checked = true; if (window.ccToast) ccToast('Select at least one company'); return; }
+      coSel = {}; on.forEach(function(c){ coSel[c] = true; });
+      document.getElementById('coVal').textContent = on.join(', ');
+      applyCo();
+    };
+    function closeCo(){ var m = document.getElementById('coMenu'); if (m && m.classList.contains('open')){ m.classList.remove('open'); var b = m.parentNode.querySelector('.scope-dd'); if (b) b.setAttribute('aria-expanded', 'false'); } }
+    document.addEventListener('click', function(e){ if (!(e.target.closest && e.target.closest('.co-wrap'))) closeCo(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ closeCo(); var s = document.getElementById('scopeMenu'); if (s) s.classList.remove('open'); } });
+
+    // Count cards that follow the rows of their drawer
+    var COUNT_KEYS = ['ccPool', 'ccAllLeads', 'ccNotActioned', 'ccCallbacksDue', 'contactList', 'returnedBySales', 'ccLostLeads', 'openLeads3d'];
+    function keyOf(card){ return ((card.getAttribute('onclick') || '').match(/openMetric\('([^']+)'\)/) || [])[1]; }
+
+    function applyCo(){
+      var all = CO_ALL.every(function(c){ return coSel[c]; });
+      // Gauges
+      document.querySelectorAll('#streamSales .dial-card[onclick]').forEach(function(card){
+        var k = keyOf(card), g = CO_GAUGE[k]; if (!g) return;
+        var val = card.querySelector('.dial-value'), arc = card.querySelector('.dial-fill');
+        if (card.__orig == null) card.__orig = { v: parseFloat(EN(val)), o: arc.getAttribute('stroke-dashoffset') };
+        var vals = CO_ALL.filter(function(c){ return coSel[c] && g[c] != null; }).map(function(c){ return g[c]; });
+        var v = all ? card.__orig.v : (vals.length ? Math.round(vals.reduce(function(a, b){ return a + b; }, 0) / vals.length) : 0);
+        val.textContent = v + '%';
+        arc.setAttribute('stroke-dashoffset', all ? card.__orig.o : (157 * (1 - v / 100)).toFixed(2));
+        card.classList.toggle('co-nodata', !all && !vals.length);
+      });
+      // Count cards
+      document.querySelectorAll('#streamSales .metric-card[onclick]').forEach(function(card){
+        var k = keyOf(card); if (COUNT_KEYS.indexOf(k) < 0 || !METRICS[k]) return;
+        var v = card.querySelector('.mc-val'); if (v) v.textContent = coRows(METRICS[k]).length;
+      });
+      var od = coRows(METRICS.ccCallbacksDue).filter(function(r){ return r.status === 'Overdue'; }).length;
+      var cbSub = document.getElementById('mcCbSub'); if (cbSub) cbSub.textContent = od + ' overdue';
+      // Agents tab, Agents on Shift
+      var shown = 0, onTrack = 0;
+      document.querySelectorAll('#agTable tbody tr').forEach(function(tr){
+        var nm = tr.querySelector('.c-name'); var on = !nm || agentOn(EN(nm).trim());
+        tr.style.display = on ? '' : 'none';
+        if (on){ shown++; if (tr.querySelector('.st-badge.ok')) onTrack++; }
+      });
+      var tab = document.getElementById('tabAgentsBtn'); if (tab) tab.textContent = 'Agents (' + shown + ')';
+      var ac = document.getElementById('agCnt'); if (ac) ac.innerHTML = shown + ' on shift &middot; sorted by SLA risk';
+      document.querySelectorAll('#streamSales .metric-card[onclick]').forEach(function(card){
+        if (keyOf(card) === 'ccAgentsShift'){ var v = card.querySelector('.mc-val'); if (v) v.textContent = shown; }
+      });
+      var ss = document.getElementById('mcShiftSub'); if (ss) ss.textContent = onTrack + ' on track';
+      if (METRICS.ccAgentsShift) METRICS.ccAgentsShift.sub = shown + ' agents rostered \u00b7 ' + onTrack + ' on track \u00b7 leads currently in their hands';
+      // Workload, Lead queue, Lead source mix
+      if (window.ccRenderWorkload) ccRenderWorkload();
+      if (window.ccRenderQueue) ccRenderQueue();
+      renderLsm();
+      // An open list drawer follows the filter
+      var mdr = document.getElementById('mdr');
+      if (mdr && mdr.classList.contains('open') && document.querySelector('#mdrContent .ml-tbar') && mlMetric) openListMetric(mlMetric);
+    }
+    window.applyCo = applyCo;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyCo); else applyCo();
   })();
   </script>
   <!-- Ported Training Coach modal (from call-center-agent) -->
@@ -2370,6 +2534,30 @@
     .scope-menu.open { display:block; }
     .scope-menu button { display:block; width:100%; text-align:start; background:none; border:none; font-family:inherit; font-size:12.5px; color:var(--ink-secondary); padding:8px 10px; border-radius:7px; cursor:pointer; }
     .scope-menu button:hover { background:var(--blue-soft); color:var(--blue); }
+    /* Company filter (same as the agent dashboard) */
+    .co-menu { min-width:190px; }
+    .co-menu .co-opt { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:6px; font-size:12.5px; color:var(--ink-secondary); cursor:pointer; }
+    .co-menu .co-opt:hover { background:var(--blue-soft); color:var(--blue); }
+    .co-menu .co-opt input { accent-color:var(--blue); margin:0; }
+    .dial-card.co-nodata .dial-value { color:var(--ink-muted) !important; }
+    .dial-card.co-nodata .dial-fill { opacity:0; }
+    /* Drawer cells */
+    .ml-yes, .ml-res-ok { color:#3d8a5b; font-weight:600; }
+    .ml-no { color:var(--ink-muted); }
+    .ml-res-brch { color:#d1544f; font-weight:600; }
+    .mdr-leads td.ml-desc { white-space:normal; min-width:160px; max-width:240px; line-height:1.4; }
+    .mdr-leads td.ml-empty, .lq-table td.ml-empty { text-align:center; color:var(--ink-muted); padding:22px 16px; white-space:normal; }
+    .wl-empty { padding:18px 4px; font-size:12px; color:var(--ink-muted); text-align:center; grid-column:1/-1; }
+    /* Lead queue: stacked status badges, overdue pill */
+    .lq-stk { display:inline-flex; gap:5px; flex-wrap:nowrap; }
+    .lq-addcol { margin-inline-start:auto; }
+    /* Lead source mix: data-driven, scrolls inside the card */
+    .lsm-body { max-height:335px; overflow-y:auto; }
+    /* KPI grid: 3 per row when the content is about 900-1100px wide */
+    .kpi-section { container-type:inline-size; }
+    @container (min-width:870px) and (max-width:1100px) {
+      .kpi-grid.g5, .kpi-grid.g8 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+    }
     /* Simulated incoming call */
     .inc-overlay { position:fixed; inset:0; background:rgba(15,20,28,.4); opacity:0; visibility:hidden; transition:.2s; z-index:210; }
     .inc-overlay.open { opacity:1; visibility:visible; }

@@ -11,11 +11,11 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
-  <script src="region.js?v=4"></script>
-  <script src="companies.js?v=1"></script>
+  <script src="region.js?v=5"></script>
+  <script src="companies.js?v=2"></script>
 <script src="trade-in-cars.js?v=1"></script>
-  <script src="brand-models.js?v=5"></script>
-  <script src="i18n-ar.js?v=86"></script>
+  <script src="brand-models.js?v=6"></script>
+  <script src="i18n-ar.js?v=88"></script>
   <script src="i18n.js?v=19"></script>
   <script src="select-menu.js?v=1"></script>
   <script src="duplicates.js?v=9"></script>
@@ -2312,6 +2312,12 @@
     function orgOf(l){ return (l && orgByCode(l.companyCode)) || orgByCode(COMPANY_DEFAULT); }
     function curQ(){ var o = orgOf(leads[selectedIdx]); return '&cur=' + o.currency + '&co=' + o.code; }   // pop-up windows follow the lead's company
     function isKsa(l){ return orgOf(l).currency === 'SAR'; }
+    // A lead follows its company's country: KSA companies get KSA dial code, ID, provinces, banks and identity check.
+    function regOf(l){ return REGION.cfgOf(isKsa(l) ? 'ksa' : 'uae'); }
+    function regIdLbl(l){ return isKsa(l) ? 'National ID / Iqama' : 'Emirates ID'; }
+    function regProvLbl(l){ return isKsa(l) ? 'Province' : 'Emirates'; }
+    function regNat(l){ return isKsa(l) ? 'Saudi Arabia' : 'UAE'; }
+    function regPass(l){ return isKsa(l) ? 'Nafath' : 'UAE Pass'; }
     function orgLabel(c){ return c ? c.code + ' - ' + c.name : ''; }
     function orgSetCompany(l, code){
       l.companyCode = code;
@@ -2430,6 +2436,23 @@
       document.getElementById('clCompanyHost').innerHTML = orgLkHtml('c', 'co', 'cp-input');
       document.getElementById('clShowroomHost').innerHTML = orgLkHtml('c', 'sr', 'cp-input');
       clCarRender();
+      clRegionSync();
+    }
+    // Mobile prefix, Emirates / Province list and the identity check follow the company picked in the form.
+    function clFormLead(){ return { companyCode: orgForm.co || COMPANY_DEFAULT }; }
+    function clRegionSync(){
+      var fl = clFormLead(), cfg = regOf(fl), ksa = isKsa(fl);
+      var mob = document.getElementById('clMobile');
+      if (mob && /^\s*\+?(971|966)?\s*$/.test(mob.value)) mob.value = '+' + cfg.dial + ' ';
+      var em = document.getElementById('clEmirate');
+      if (em && em._reg !== cfg.name) {
+        em._reg = cfg.name;
+        em.innerHTML = '<option value="">Select…</option>' + cfg.provinces.map(function(x){ return '<option>' + x + '</option>'; }).join('');
+        var lb = em.closest('.cp-field').querySelector('.cp-label'); if (lb) lb.innerHTML = regProvLbl(fl) + ' <span class="req">*</span>';
+      }
+      var btn = document.getElementById('clUaePass');
+      if (btn && !btn.classList.contains('verified')) btn.innerHTML = (ksa ? '<span class="material-symbols-outlined" style="font-size:17px">verified_user</span>' : '<span class="cp-uaepass-badge"><img src="assets/uae-pass.svg" alt=""></span>') + 'Verify with ' + regPass(fl);
+      var email = document.getElementById('clEmail'); if (email) email.placeholder = ksa ? 'name@email.sa' : 'name@email.ae';
     }
     // Brand and Model of the create / edit form offer what the picked company sells.
     var clCarHtml = null, clCarCo = '';
@@ -2608,7 +2631,13 @@
       e.stopPropagation();
       var f = document.querySelector('.sw-range-f.' + tdOpen); tdCloseDrop(); if (f) f.focus();
     }, true);
-    function tdKindHtml(rerender){
+    // Start & end date booking (with the end-after-start check) is for KSA leads only; UAE leads book a 30-min slot.
+    function tdRangeOk(l){ return !!l && isKsa(l); }
+    function tdKindHtml(rerender, l){
+      if (!tdRangeOk(l || leads[selectedIdx])){
+        if (tdKind !== 'slot'){ tdKind = 'slot'; if (tdSched.date && tdSched.time){ tdSched.endDate = tdSched.date; tdSched.endTime = tdAfter(tdSched.time); } }
+        return '';
+      }
       return '<div class="dp-if-chips td-kind" role="radiogroup" aria-label="Booking type">' + [['slot','30-min slot'],['range','Start &amp; end date']].map(function(k){
         var on = tdKind === k[0];
         return '<label class="dp-chip-radio'+(on?' on':'')+'"><input type="radio" name="tdKind" value="'+k[0]+'"'+(on?' checked':'')+' onchange="tdSetKind(this.value,\''+rerender+'\')"><span>'+k[1]+'</span></label>';
@@ -2966,8 +2995,9 @@
 
     function uaePassVerify(){
       var l = selectedIdx >= 0 ? leads[selectedIdx] : null;
-      showToast('UAE Pass verification requested' + (l ? ' for ' + l.name : ''));
-      if (l){ l.activities = l.activities || []; l.activities.unshift({ type:'visit', text:'UAE Pass identity verification requested', time:'2026-07-09 12:00' }); }
+      var pass = regPass(l);
+      showToast(pass + ' verification requested' + (l ? ' for ' + l.name : ''));
+      if (l){ l.activities = l.activities || []; l.activities.unshift({ type:'visit', text:pass + ' identity verification requested', time:'2026-07-09 12:00' }); }
     }
 
     function toggleCheck(ci, el) {
@@ -3679,7 +3709,7 @@
       html += '<div class="dp-step-header">' +
         '<span class="dp-step-hint"><span class="material-symbols-outlined">edit_note</span>'+lp.title+'</span>' +
         '<div class="dp-step-actions">' +
-          (isVisitStage ? '<button class="dp-uaepass-btn" onclick="uaePassVerify()"><span class="dp-uaepass-badge"><img src="assets/uae-pass.svg" alt="" class="dp-uaepass-ic"></span>UAE Pass</button>' : '') +
+          (isVisitStage ? '<button class="dp-uaepass-btn" onclick="uaePassVerify()">' + (isKsa(l) ? '<span class="material-symbols-outlined" style="font-size:16px">verified_user</span>' : '<span class="dp-uaepass-badge"><img src="assets/uae-pass.svg" alt="" class="dp-uaepass-ic"></span>') + regPass(l) + '</button>' : '') +
           '<button class="dp-log-btn" onclick="openLogActivity()">Log Activity</button></div>' +
       '</div>';
 
@@ -3692,6 +3722,7 @@
         var isDone = (l.checks && key in l.checks) ? l.checks[key] : (stepIdx < l.bpfStage-1);
         if (isDone) doneCount++;
         var it = typeof item === 'string' ? { t: item } : item;
+        if (isKsa(l)) it = { t: it.t.replace('E-ID / UAE Pass', 'National ID / Nafath'), note: it.note };
         itemsHtml += '<div class="dp-check-item '+(isDone?'done':'pending')+'" style="cursor:pointer" onclick="toggleCheck('+ci+', this)">' +
           '<span class="material-symbols-outlined">'+(isDone?'check_box':'check_box_outline_blank')+'</span>' +
           '<span class="dp-check-txt"><span>'+it.t +
@@ -3773,14 +3804,14 @@
             {label:'Account', prop:'account', type:'lookup', val:l.account || '', req:true, b2b:true},
             {label:'Contact', prop:'contact', type:'lookup', val:l.contact || '', b2b:true},
             {label:'Industry', prop:'industry', type:'select', val:l.industry || '', opts:[''].concat(B2B_INDUSTRY), req:true, b2b:true, hint:'Classification group in F&amp;O'},
-            {label:'Emirates', prop:'emirate', type:'select', val:l.emirate || '', opts:[''].concat(UAE_EMIRATES), req:true, b2b:true}
+            {label:regProvLbl(l), prop:'emirate', type:'select', val:l.emirate || '', opts:[''].concat(regOf(l).provinces), req:true, b2b:true}
           ] : []), more: b2b ? [
             {label:'WhatsApp Number', val:l.phone},
-            {label:'Nationality', type:'lookup', val:'UAE'}
+            {label:'Nationality', type:'lookup', val:regNat(l)}
           ] : [
             {label:'WhatsApp Number', val:l.phone},
-            {label:'Emirates ID', prop:'emiratesId', val:l.emiratesId},
-            {label:'Nationality', type:'lookup', val:'UAE'},
+            {label:regIdLbl(l), prop:'emiratesId', val:l.emiratesId},
+            {label:'Nationality', type:'lookup', val:regNat(l)},
             {label:'Campaign Name', lock:true, val:'EV - Performance 2025'}
           ]},
           { title:'Vehicle', moreId:'intakeVehMore', fields:(brandTop ? [brandFld] : []).concat([
@@ -5080,8 +5111,8 @@
           {label:'Topic', val:l.model+' enquiry'},
           {label:'Middle Name', val:''},
           {label:'Email', val:l.email},
-          l.bizType === 'B2B' ? null : {label:'EID', val:l.emiratesId},
-          {label:'Nationality', type:'lookup', val:'UAE'},
+          l.bizType === 'B2B' ? null : {label:isKsa(l) ? 'National ID' : 'EID', val:l.emiratesId},
+          {label:'Nationality', type:'lookup', val:regNat(l)},
           {label:'Trade-in Interested', type:'select', val:l.existing!=='No'?'Yes':'No', opts:['No','Yes','Not sure']},
           {label:'Duplicate Lead', type:'select', val:'No', opts:['No','Yes — flagged']},
           {label:'Call Status', type:'select', val:'Answered', opts:['Not Called','No Answer 1','No Answer 2','Call Back','Follow up','Answered']}
@@ -5091,7 +5122,7 @@
           {label:'Account', type:'lookup', val:l.account || ''},
           {label:'Contact', type:'lookup', val:l.contact || ''},
           {label:'Industry', val:l.industry || ''},
-          {label:'Emirates', val:l.emirate || ''},
+          {label:regProvLbl(l), val:l.emirate || ''},
           {label:'Quantity', val:l.qty || ''},
           {label:'Location', val:l.fleetLoc || ''}
         ]} : { title:'Campaign', fields:[
@@ -5185,7 +5216,7 @@
           {label:'Contact link', type:'lookup', val:l.name}
         ]},
         { title:'Identification', fields:[
-          {label:'Identification type', type:'select', val:'Emirates ID', opts:['Emirates ID','Passport','Driving Licence']},
+          {label:'Identification type', type:'select', val:regIdLbl(l), opts:[regIdLbl(l),'Passport','Driving Licence']},
           {label:'Identification number', val:l.emiratesId},
           {label:'Identification image', type:'image', val: done ? 'eid_front.jpg' : ''},
           {label:'Identification expires', type:'date', val:'2029-05-14'}
@@ -5885,7 +5916,7 @@
       var signNote = '<div class="flow-note"><span class="material-symbols-outlined">draw</span> Requires manager signature before it is issued to the customer.</div>';
       var lead = { n: l.name || 'This lead', s: 'Lead · ' + (l.id || '—') };
       var field = financed
-        ? quoteLkInit(QUOTE_BANKS, null, 'Finance partners', 'Search bank', true)
+        ? quoteLkInit(regOf(l).banks || QUOTE_BANKS, null, 'Finance partners', 'Search bank', true)
         : quoteLkInit([lead, { n:'AGM Sales', s:'Account · 6651' }, { n:'Exeed Abu Dhabi Corniche', s:'Account · 6612' }], lead, 'Contacts and accounts', 'Search customer', true);
       var html = '<div style="text-align:start">' +
         '<label class="flow-lbl">Bill to customer</label>' + field +
@@ -7215,7 +7246,7 @@
       document.querySelector('.cp-sub').textContent = 'Capture a new EXEED enquiry';
       document.getElementById('cpSubmit').textContent = 'Create lead';
       ['clFirst','clLast','clEmail','clDesc'].forEach(function(id){ document.getElementById(id).value = ''; });
-      document.getElementById('clMobile').value = '+' + REGION.cfg.dial + ' ';
+      document.getElementById('clMobile').value = '+' + REGION.cfg.dial + ' ';   // clRegionSync() switches it when a KSA company is picked
       ['clLang','clPrefChannel','clSource','clBrand','clFleetLoc','clSalesExec','clLeadType','clStage','clTemp','clCallStatus'].forEach(function(id){ var e=document.getElementById(id); if(e) e.selectedIndex=0; });
       document.getElementById('clError').style.display = 'none';
       orgForm = { co:'', sr:'' }; orgFormRender(); clCarModels();
@@ -7232,7 +7263,7 @@
       document.querySelectorAll('#clBiz .dp-chip-radio').forEach(function(c){ c.classList.toggle('on', c.querySelector('input').checked); });
       document.getElementById('clB2B').style.display = b2b ? '' : 'none';
       var fill = function(id, list){ var e = document.getElementById(id); if (e && e.options.length < 2) list.forEach(function(x){ var o = document.createElement('option'); o.textContent = x; e.appendChild(o); }); };
-      fill('clAccount', B2B_ACCOUNTS); fill('clIndustry', B2B_INDUSTRY); fill('clEmirate', UAE_EMIRATES);
+      fill('clAccount', B2B_ACCOUNTS); fill('clIndustry', B2B_INDUSTRY); if (typeof clRegionSync === 'function') clRegionSync(); else fill('clEmirate', UAE_EMIRATES);
       document.getElementById('clFleetField').style.display = b2b ? '' : 'none';
       document.getElementById('clModelHint').style.display = b2b ? '' : 'none';
     }
@@ -7256,12 +7287,13 @@
     function uaePassPrefill() {
       document.getElementById('clFirst').value = 'Ahmed';
       document.getElementById('clLast').value = 'Al Mansoori';
-      document.getElementById('clMobile').value = REGION.text('+971 50 555 0192');
-      document.getElementById('clEmail').value = REGION.text('ahmed.almansoori@email.ae');
+      var ksa = isKsa(clFormLead());
+      document.getElementById('clMobile').value = ksa ? '+966 50 555 0192' : REGION.text('+971 50 555 0192');
+      document.getElementById('clEmail').value = ksa ? 'ahmed.almansoori@email.sa' : REGION.text('ahmed.almansoori@email.ae');
       setSelect('clLang', 'Arabic'); setSelect('clStage', 'Visit');
       var btn = document.getElementById('clUaePass');
-      if (btn) { btn.classList.add('verified'); btn.innerHTML = '<span class="cp-uaepass-badge"><img src="assets/uae-pass.svg" alt=""></span>Verified &middot; details prefilled'; }
-      showToast('UAE Pass verified — details prefilled, lead set to Visit');
+      if (btn) { btn.classList.add('verified'); btn.innerHTML = '<span class="cp-uaepass-badge"><img src="assets/uae-pass.svg" alt=""></span>Verified &middot; details prefilled'; if (ksa) btn.querySelector('.cp-uaepass-badge').outerHTML = '<span class="material-symbols-outlined" style="font-size:17px">verified_user</span>'; }
+      showToast(regPass(clFormLead()) + ' verified — details prefilled, lead set to Visit');
     }
     function openEditLead(idx) {
       if (idx == null || idx < 0 || !leads[idx]) return;
@@ -7309,7 +7341,7 @@
       if (isB2B) {
         if (!document.getElementById('clAccount').value) missing.push('Account');
         if (!document.getElementById('clIndustry').value) missing.push('Industry');
-        if (!document.getElementById('clEmirate').value) missing.push('Emirates');
+        if (!document.getElementById('clEmirate').value) missing.push(regProvLbl(clFormLead()));
         if (!(parseInt(document.getElementById('clQty').value, 10) > 0)) missing.push('Quantity');
       }
       if (missing.length) { err.textContent = 'Please complete: ' + missing.join(', ') + '.'; err.style.display = 'block'; return; }
@@ -9593,7 +9625,7 @@
           (SC_BK_PICK ? '<div class="sc-bk-for"><span class="sc-bk-av lead-av ' + l.av + '">' + scEsc(l.initials) + '</span>' +
             '<span>Booking for <b>' + scEsc(l.name) + '</b> &middot; ' + scEsc(l.id) + '</span>' +
             '<button class="sc-bk-change" onclick="scBookStep(0)">Change</button></div>' : '') +
-          '<div class="la-booking">' + tdKindHtml('scBookRender') +
+          '<div class="la-booking">' + tdKindHtml('scBookRender', l) +
             '<label class="cp-label">Vehicle</label>' +
             '<select class="cp-select" onchange="tdSched.model=this.value">' +
               SC_VEH.map(function(v){

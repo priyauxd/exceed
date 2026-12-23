@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link href="fluent-tokens.css?v=3" rel="stylesheet" />
   <link href="rtl.css?v=19" rel="stylesheet" />
-  <script src="region.js?v=4"></script>
-  <script src="i18n-ar.js?v=86"></script>
+  <script src="region.js?v=5"></script>
+  <script src="i18n-ar.js?v=88"></script>
   <script src="i18n.js?v=19"></script>
   <style>
     :root {
@@ -843,6 +843,7 @@
         <a href="lead-detail.html" class="sb-item enabled"><span class="material-symbols-outlined">leaderboard</span>Leads</a>
         <a href="customer-360.html?view=accounts" class="sb-item enabled" id="navAccounts"><span class="material-symbols-outlined">business</span>Accounts</a>
         <a href="customer-360.html?view=contacts" class="sb-item enabled" id="navContacts"><span class="material-symbols-outlined">person</span>Contacts</a>
+        <a href="#" class="sb-item enabled" id="navDevices" onclick="showToast('Devices list is not in this prototype yet');return false"><span class="material-symbols-outlined">directions_car</span>Devices</a>
       </nav>
     </aside>
 
@@ -1076,7 +1077,7 @@
           <div class="kpi-grid g3 kpi-group">
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxCSI')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxCSI');}"><div class="mc-lbl">CSI</div><div class="mc-val txt-green">91</div><div class="mc-sub">Target 90</div></div>
             <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxNPS')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxNPS');}"><div class="mc-lbl">NPS</div><div class="mc-val txt-green">62</div><div class="mc-sub">Target 60</div></div>
-            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxOpenLeads');}"><div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">7</div><div class="mc-sub">Target 0</div></div>
+            <div class="metric-card mdr-open" role="button" tabindex="0" onclick="openMetric('cxOpenLeads')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMetric('cxOpenLeads');}"><div class="mc-lbl">Open Leads &gt; 90 Days</div><div class="mc-val txt-red">3</div><div class="mc-sub">Target &lt; 3</div></div>
           </div>
         </div>
 
@@ -1242,7 +1243,7 @@
         <!-- SECTION — Team Diary -->
         <div class="kpi-section">
           <div class="cal-block">
-          <div class="kpi-sec-head" style="margin-bottom:12px"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">Team calendar</span><span class="kpi-sec-sub">&middot; Sales consultant diaries — SZR — Sheikh Zayed Road</span></div>
+          <div class="kpi-sec-head" style="margin-bottom:12px"><span class="kpi-sec-dot" style="background:var(--amber)"></span><span class="kpi-sec-title">Team calendar</span><span class="kpi-sec-sub" id="diaryTitle">&middot; Sales consultant diaries — SZR — Sheikh Zayed Road</span></div>
           <div class="diary-legend">
             <span class="dl-item"><span class="dl-dot" style="background:var(--blue)"></span> Appointment</span>
             <span class="dl-item"><span class="dl-dot" style="background:var(--amber)"></span> Follow-up</span>
@@ -1252,15 +1253,19 @@
           </div>
           <div class="stream-bar">
             <div class="stream-seg" id="diaryBranch">
-              <button class="seg-tab on" onclick="setDiaryBranch(this)">SZR</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Deira</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Abu Dhabi</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Sharjah</button>
-              <button class="seg-tab" onclick="setDiaryBranch(this)">Al Ain</button>
+              <button class="seg-tab on" data-b="SZR" onclick="setDiaryBranch(this)">SZR</button>
+              <button class="seg-tab" data-b="DEI" onclick="setDiaryBranch(this)">Deira</button>
+              <button class="seg-tab" data-b="AUH" onclick="setDiaryBranch(this)">Abu Dhabi</button>
+              <button class="seg-tab" data-b="SHJ" onclick="setDiaryBranch(this)">Sharjah</button>
+              <button class="seg-tab" data-b="AAN" onclick="setDiaryBranch(this)">Al Ain</button>
             </div>
-            <div class="stream-seg" id="diaryRange">
-              <button class="seg-tab on" onclick="setDiaryRange(this)">Today</button>
-              <button class="seg-tab" onclick="setDiaryRange(this)">Week</button>
+            <div class="cal-nav">
+              <button class="cal-arrow" id="diaryPrev" onclick="diaryStep(-1)" aria-label="Previous day" title="Previous day"><span class="material-symbols-outlined">chevron_left</span></button>
+              <div class="stream-seg" id="diaryRange">
+                <button class="seg-tab on" onclick="setDiaryRange(this)">Today</button>
+                <button class="seg-tab" onclick="setDiaryRange(this)">Week</button>
+              </div>
+              <button class="cal-arrow" id="diaryNext" onclick="diaryStep(1)" aria-label="Next day" title="Next day"><span class="material-symbols-outlined">chevron_right</span></button>
             </div>
             <label class="diary-consult" style="margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-secondary);">Sales consultant
               <select id="diaryConsultant" onchange="filterDiaryConsultant(this)" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--surface);cursor:pointer;">
@@ -1270,6 +1275,12 @@
                 <option>Ahmad Nasr</option>
                 <option>Layla Habib</option>
                 <option>Karim Mostafa</option>
+              </select>
+            </label>
+            <label class="diary-consult" style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-secondary);">Activities
+              <select id="diaryActivities" onchange="filterDiaryActivities(this)" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--surface);cursor:pointer;">
+                <option value="all">All activities</option>
+                <option value="open">Open activities</option>
               </select>
             </label>
           </div>
@@ -1293,52 +1304,18 @@
             .wk-chip { font-size:10px; font-weight:600; color:#fff; border-radius:5px; padding:3px 6px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
             .wk-empty { font-size:10.5px; color:var(--ink-muted); text-align:center; padding-top:24px; }
             @media (max-width:900px){ .wk-grid { grid-template-columns:repeat(4,1fr); } }
+            .cal-nav { display:inline-flex; align-items:center; gap:4px; }
+            .cal-arrow { width:28px; height:28px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink-secondary); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+            .cal-arrow:hover { color:var(--blue); border-color:var(--blue); }
+            .cal-arrow .material-symbols-outlined { font-size:18px; }
+            html[dir="rtl"] .cal-arrow .material-symbols-outlined { transform:scaleX(-1); }
+            .cal-hdate { padding:9px 4px; font-size:11px; font-weight:800; color:var(--ink); text-align:center; white-space:nowrap; }
+            .cal-hdate.today { color:var(--blue); }
+            .cal-none { padding:36px 16px; text-align:center; font-size:12.5px; color:var(--ink-muted); }
           </style>
-          <div class="cal-wrap" id="calDay">
-            <div class="cal-header">
-              <div></div>
-              <div class="cal-hname">Rania Khoury</div>
-              <div class="cal-hname">Mariam Saeed</div>
-              <div class="cal-hname">Ahmad Nasr</div>
-              <div class="cal-hname">Layla Habib</div>
-              <div class="cal-hname">Karim Mostafa</div>
-            </div>
-            <div class="cal-body">
-              <div class="cal-timecol">
-                <div class="cal-hr">09:00</div><div class="cal-hr">10:00</div><div class="cal-hr">11:00</div><div class="cal-hr">12:00</div><div class="cal-hr">13:00</div><div class="cal-hr">14:00</div><div class="cal-hr">15:00</div><div class="cal-hr">16:00</div><div class="cal-hr">17:00</div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:28px;height:42px;background:#5cb97f"><span class="ce-n">Hiren Patel</span><span class="ce-t">09:30 · Test Drive</span></div>
-                <div class="cal-event" style="top:280px;height:84px;background:#4fb8a8"><span class="ce-n">Linda George</span><span class="ce-t">14:00 · Delivery</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event over" style="top:84px;height:18px;background:#8b7bdf"><span class="ce-n">Sara Khalid · Call</span></div>
-                <div class="cal-event" style="top:434px;height:28px;background:#4a7fb5"><span class="ce-n">Maya Hassan</span><span class="ce-t">16:45 · Appt</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:112px;height:56px;background:#4a7fb5"><span class="ce-n">Fatima Al Ali</span><span class="ce-t">11:00 · Appointment</span></div>
-                <div class="cal-event" style="top:378px;height:42px;background:#5cb97f"><span class="ce-n">Ahmed Mansoor</span><span class="ce-t">15:45 · Test Drive</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:182px;height:42px;background:#d99a3c"><span class="ce-n">Karim Saleh</span><span class="ce-t">12:15 · Follow-up</span></div>
-                <div class="cal-event" style="top:476px;height:28px;background:#d99a3c"><span class="ce-n">Rita Sami</span><span class="ce-t">17:30 · Follow-up</span></div>
-              </div>
-              <div class="cal-col">
-                <div class="cal-event" style="top:56px;height:56px;background:#4a7fb5"><span class="ce-n">Tariq Ahmad</span><span class="ce-t">10:00 · Appointment</span></div>
-                <div class="cal-event" style="top:252px;height:42px;background:#5cb97f"><span class="ce-n">Salma Idris</span><span class="ce-t">13:30 · Test Drive</span></div>
-              </div>
-            </div>
-          </div>
+          <div class="cal-wrap" id="calDay"></div>
           <div id="calWeek" style="display:none">
-            <div class="wk-grid">
-              <div class="wk-day"><div class="wk-dhead">Mon <span>29</span></div><div class="wk-chip" style="background:#4a7fb5">10:00 Tariq Ahmad</div><div class="wk-chip" style="background:#5cb97f">14:30 Salma Idris</div></div>
-              <div class="wk-day"><div class="wk-dhead today">Tue <span>30</span></div><div class="wk-chip" style="background:#5cb97f">09:30 Hiren Patel</div><div class="wk-chip" style="background:#4a7fb5">11:00 Fatima Al Ali</div><div class="wk-chip" style="background:#4fb8a8">14:00 Linda George</div><div class="wk-chip" style="background:#4a7fb5">16:45 Maya Hassan</div></div>
-              <div class="wk-day"><div class="wk-dhead">Wed <span>01</span></div><div class="wk-chip" style="background:#8b7bdf">10:30 Sara Khalid</div><div class="wk-chip" style="background:#5cb97f">15:45 Ahmed Mansoor</div></div>
-              <div class="wk-day"><div class="wk-dhead">Thu <span>02</span></div><div class="wk-chip" style="background:#d99a3c">12:15 Karim Saleh</div><div class="wk-chip" style="background:#d99a3c">17:30 Rita Sami</div></div>
-              <div class="wk-day"><div class="wk-dhead">Fri <span>03</span></div><div class="wk-chip" style="background:#4fb8a8">09:00 Grace Onu</div><div class="wk-chip" style="background:#4a7fb5">13:00 Amir Zaki</div></div>
-              <div class="wk-day"><div class="wk-dhead">Sat <span>04</span></div><div class="wk-chip" style="background:#5cb97f">11:00 Nour Jaber</div></div>
-              <div class="wk-day"><div class="wk-dhead">Sun <span>05</span></div><div class="wk-empty">No events</div></div>
-            </div>
+            <div class="wk-grid"></div>
           </div>
           </div>
         </div>
@@ -1744,6 +1721,11 @@
     .mdr-hd-list .mdr-ttl,.mdr-hd-list .mdr-sub{padding-inline-end:150px;max-width:none;}
     .ml-assign{color:var(--blue);font-weight:700;text-decoration:none;white-space:nowrap;}
     .ml-assign:hover{text-decoration:underline;}
+    .ml-yes{color:#3d8a5b;font-weight:600;}
+    .ml-no{color:var(--ink-muted);}
+    .mdr-leads td.ml-desc{white-space:normal;min-width:160px;max-width:240px;line-height:1.4;}
+    .ml-chartbelow{margin-top:26px;}
+    .ml-chartbelow .mdr-tools{margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;}
   </style>
   <div class="mdr-overlay" id="mdrOverlay" onclick="closeMetric()"></div>
   <aside class="mdr" id="mdr" role="dialog" aria-modal="true" aria-label="Metric detail">
@@ -1762,26 +1744,167 @@
     function assign(e, name){ e.stopPropagation(); showToast('Assigning ' + name + ' to next available executive'); }
     function changeLocation(sel){ showToast('Switched to ' + sel.value); }
     function exportQueue(){ showToast('Queue exported to CSV'); }
-    function setDiaryBranch(btn){ btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); showToast('Diary — ' + I18N.text(btn)); }
-    function filterDiaryConsultant(sel){
-      var name = sel.value;
-      var day = document.getElementById('calDay'); if(!day) return;
-      var heads = day.querySelectorAll('.cal-hname');
-      var cols = day.querySelectorAll('.cal-body .cal-col');
-      var visible = 0;
-      heads.forEach(function(h,i){
-        var show = (name === 'all') || (I18N.text(h).trim() === name);
-        h.style.display = show ? '' : 'none';
-        if (cols[i]) cols[i].style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-      var gt = '56px repeat(' + visible + ',1fr)';
-      var header = day.querySelector('.cal-header'), body = day.querySelector('.cal-body');
-      if (header) header.style.gridTemplateColumns = gt;
-      if (body) body.style.gridTemplateColumns = gt;
-      showToast(name === 'all' ? 'Showing all consultants' : 'Diary — ' + name);
+    // ── Team calendar: drawn from data. Branch tabs, the day/week arrows, Today | Week,
+    //    the Sales consultant filter and the Activities filter all work together. ──
+    var DIARY_TODAY = new Date(2026, 5, 30);   // the date in the page header
+    var DIARY_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var DIARY_DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var DIARY_COLORS = { 'Appointment':'#4a7fb5', 'Follow-up':'#d99a3c', 'Test Drive':'#5cb97f', 'Customer Call':'#8b7bdf', 'Delivery':'#4fb8a8' };
+    // d = date, t = start, m = minutes, lbl = short label on the block, st:'over' = overdue, done = completed (not an open activity)
+    var DIARY_BRANCHES = {
+      SZR: { name:'SZR — Sheikh Zayed Road', consultants:['Rania Khoury','Mariam Saeed','Ahmad Nasr','Layla Habib','Karim Mostafa'], events:[
+        { d:'2026-06-29', by:'Karim Mostafa', n:'Tariq Ahmad',   t:'10:00', m:60, type:'Appointment', done:true },
+        { d:'2026-06-29', by:'Rania Khoury',  n:'Salma Idris',   t:'14:30', m:45, type:'Test Drive', done:true },
+        { d:'2026-06-30', by:'Rania Khoury',  n:'Hiren Patel',   t:'09:30', m:45, type:'Test Drive' },
+        { d:'2026-06-30', by:'Rania Khoury',  n:'Linda George',  t:'14:00', m:90, type:'Delivery' },
+        { d:'2026-06-30', by:'Mariam Saeed',  n:'Sara Khalid',   t:'10:30', m:19, type:'Customer Call', lbl:'Call', st:'over' },
+        { d:'2026-06-30', by:'Mariam Saeed',  n:'Maya Hassan',   t:'16:45', m:30, type:'Appointment', lbl:'Appt' },
+        { d:'2026-06-30', by:'Ahmad Nasr',    n:'Fatima Al Ali', t:'11:00', m:60, type:'Appointment' },
+        { d:'2026-06-30', by:'Ahmad Nasr',    n:'Ahmed Mansoor', t:'15:45', m:45, type:'Test Drive' },
+        { d:'2026-06-30', by:'Layla Habib',   n:'Karim Saleh',   t:'12:15', m:45, type:'Follow-up' },
+        { d:'2026-06-30', by:'Layla Habib',   n:'Rita Sami',     t:'17:30', m:30, type:'Follow-up' },
+        { d:'2026-06-30', by:'Karim Mostafa', n:'Tariq Ahmad',   t:'10:00', m:60, type:'Appointment', done:true },
+        { d:'2026-06-30', by:'Karim Mostafa', n:'Salma Idris',   t:'13:30', m:45, type:'Test Drive' },
+        { d:'2026-07-01', by:'Mariam Saeed',  n:'Sara Khalid',   t:'10:30', m:30, type:'Customer Call' },
+        { d:'2026-07-01', by:'Ahmad Nasr',    n:'Ahmed Mansoor', t:'15:45', m:45, type:'Test Drive' },
+        { d:'2026-07-02', by:'Layla Habib',   n:'Karim Saleh',   t:'12:15', m:45, type:'Follow-up' },
+        { d:'2026-07-02', by:'Layla Habib',   n:'Rita Sami',     t:'17:30', m:30, type:'Follow-up' },
+        { d:'2026-07-03', by:'Rania Khoury',  n:'Grace Onu',     t:'09:00', m:60, type:'Delivery' },
+        { d:'2026-07-03', by:'Ahmad Nasr',    n:'Amir Zaki',     t:'13:00', m:60, type:'Appointment' },
+        { d:'2026-07-04', by:'Mariam Saeed',  n:'Nour Jaber',    t:'11:00', m:45, type:'Test Drive' }
+      ]},
+      DEI: { name:'Deira', consultants:['Talal Baig','Nadia Al Suwaidi'], events:[
+        { d:'2026-06-30', by:'Talal Baig',       n:'Huda Baker',  t:'11:30', m:45, type:'Customer Call' },
+        { d:'2026-06-30', by:'Talal Baig',       n:'Meera Shah',  t:'16:00', m:45, type:'Appointment' },
+        { d:'2026-06-30', by:'Nadia Al Suwaidi', n:'Mira Khaled', t:'09:15', m:30, type:'Customer Call', done:true },
+        { d:'2026-06-30', by:'Nadia Al Suwaidi', n:'Nabil Farha', t:'14:00', m:30, type:'Customer Call' }
+      ]},
+      AUH: { name:'Abu Dhabi', consultants:['Omar Al Khoury','Nour Jaber'], events:[
+        { d:'2026-06-30', by:'Omar Al Khoury', n:'Yousef Rahman', t:'09:45', m:45, type:'Test Drive', done:true },
+        { d:'2026-06-30', by:'Omar Al Khoury', n:'Naif Alavi',    t:'12:00', m:30, type:'Follow-up' },
+        { d:'2026-06-30', by:'Omar Al Khoury', n:'Peter John',    t:'14:15', m:45, type:'Appointment' },
+        { d:'2026-06-30', by:'Nour Jaber',     n:'Faisal Doha',   t:'11:00', m:30, type:'Customer Call' },
+        { d:'2026-06-30', by:'Nour Jaber',     n:'Amir Zaki',     t:'16:30', m:30, type:'Follow-up', st:'over' }
+      ]},
+      SHJ: { name:'Sharjah', consultants:['Sara Ali','Yousef Rahman'], events:[
+        { d:'2026-06-30', by:'Sara Ali',      n:'Yara Zein',     t:'10:00', m:45, type:'Test Drive' },
+        { d:'2026-06-30', by:'Sara Ali',      n:'Vera Kim',      t:'15:15', m:45, type:'Appointment' },
+        { d:'2026-06-30', by:'Yousef Rahman', n:'Bilal Qureshi', t:'12:00', m:45, type:'Follow-up' },
+        { d:'2026-06-30', by:'Yousef Rahman', n:'Ziad Baroudi',  t:'14:30', m:30, type:'Customer Call' }
+      ]},
+      AAN: { name:'Al Ain', consultants:['Fadi Haddad','Zahra Iqbal'], events:[
+        { d:'2026-06-30', by:'Fadi Haddad', n:'Diego Alvarez', t:'09:30', m:20, type:'Customer Call', lbl:'Call', st:'over' },
+        { d:'2026-06-30', by:'Zahra Iqbal', n:'Rasha Kamal',   t:'11:15', m:45, type:'Appointment' },
+        { d:'2026-06-30', by:'Zahra Iqbal', n:'Elena Costa',   t:'16:00', m:45, type:'Test Drive' }
+      ]}
+    };
+    var diaryState = { branch:'SZR', consultant:'all', activities:'all', range:'today', date:new Date(DIARY_TODAY.getTime()) };
+
+    function diaryPad(n){ return (n < 10 ? '0' : '') + n; }
+    function diaryKey(dt){ return dt.getFullYear() + '-' + diaryPad(dt.getMonth() + 1) + '-' + diaryPad(dt.getDate()); }
+    function diarySameDay(a, b){ return diaryKey(a) === diaryKey(b); }
+    function diaryAddDays(dt, n){ return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+    function diaryMonday(dt){ var dow = (dt.getDay() + 6) % 7; return diaryAddDays(dt, -dow); }
+    function diaryMin(t){ var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+    function diaryColumns(){
+      var list = DIARY_BRANCHES[diaryState.branch].consultants;
+      return diaryState.consultant === 'all' ? list : list.filter(function(c){ return c === diaryState.consultant; });
     }
-    function setDiaryRange(btn){ btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); var wk=/week/i.test(I18N.text(btn)); var d=document.getElementById('calDay'), w=document.getElementById('calWeek'); if(d) d.style.display=wk?'none':''; if(w) w.style.display=wk?'':'none'; }
+    function diaryEvents(key){
+      return DIARY_BRANCHES[diaryState.branch].events.filter(function(ev){
+        if(key && ev.d !== key) return false;
+        if(diaryState.consultant !== 'all' && ev.by !== diaryState.consultant) return false;
+        if(diaryState.activities === 'open' && ev.done) return false;
+        return true;
+      });
+    }
+    function renderDiaryDay(){
+      var host = document.getElementById('calDay'); if(!host) return;
+      var dt = diaryState.date, cols = diaryColumns(), evs = diaryEvents(diaryKey(dt));
+      var dateCell = '<div class="cal-hdate' + (diarySameDay(dt, DIARY_TODAY) ? ' today' : '') + '">' + DIARY_MON[dt.getMonth()] + ' ' + dt.getDate() + '</div>';
+      if(!cols.length){
+        host.innerHTML = '<div class="cal-header" style="grid-template-columns:56px 1fr">' + dateCell + '<div></div></div>' +
+          '<div class="cal-none">No sales consultants found for this business unit.</div>';
+        return;
+      }
+      var gt = '56px repeat(' + cols.length + ',1fr)';
+      var hrs = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+      host.innerHTML =
+        '<div class="cal-header" style="grid-template-columns:' + gt + '">' + dateCell +
+          cols.map(function(c){ return '<div class="cal-hname">' + c + '</div>'; }).join('') + '</div>' +
+        '<div class="cal-body" style="grid-template-columns:' + gt + '">' +
+          '<div class="cal-timecol">' + hrs.map(function(h){ return '<div class="cal-hr">' + h + '</div>'; }).join('') + '</div>' +
+          cols.map(function(c){
+            return '<div class="cal-col">' + evs.filter(function(ev){ return ev.by === c; }).map(function(ev){
+              var top = Math.round((diaryMin(ev.t) - 540) / 60 * 56), hgt = Math.round(ev.m / 60 * 56), lbl = ev.lbl || ev.type;
+              var inner = hgt < 26 ? '<span class="ce-n">' + ev.n + ' · ' + lbl + '</span>'
+                                   : '<span class="ce-n">' + ev.n + '</span><span class="ce-t">' + ev.t + ' · ' + lbl + '</span>';
+              return '<div class="cal-event' + (ev.st === 'over' ? ' over' : '') + '"' + (ev.done ? ' data-done="1"' : '') +
+                ' style="top:' + top + 'px;height:' + hgt + 'px;background:' + DIARY_COLORS[ev.type] + '">' + inner + '</div>';
+            }).join('') + '</div>';
+          }).join('') +
+        '</div>';
+    }
+    function renderDiaryWeek(){
+      var grid = document.querySelector('#calWeek .wk-grid'); if(!grid) return;
+      var mon = diaryMonday(diaryState.date), html = '';
+      for(var i = 0; i < 7; i++){
+        var dt = diaryAddDays(mon, i);
+        var list = diaryEvents(diaryKey(dt)).slice().sort(function(a, b){ return diaryMin(a.t) - diaryMin(b.t); });
+        html += '<div class="wk-day"><div class="wk-dhead' + (diarySameDay(dt, DIARY_TODAY) ? ' today' : '') + '">' + DIARY_DOW[dt.getDay()] + ' <span>' + diaryPad(dt.getDate()) + '</span></div>' +
+          (list.length ? list.map(function(ev){ return '<div class="wk-chip" style="background:' + DIARY_COLORS[ev.type] + '">' + ev.t + ' ' + ev.n + '</div>'; }).join('')
+                       : '<div class="wk-empty">No events</div>') + '</div>';
+      }
+      grid.innerHTML = html;
+    }
+    function syncDiaryConsultants(){
+      var sel = document.getElementById('diaryConsultant'); if(!sel) return;
+      var list = DIARY_BRANCHES[diaryState.branch].consultants;
+      if(list.indexOf(diaryState.consultant) === -1) diaryState.consultant = 'all';
+      sel.innerHTML = '<option value="all">All consultants</option>' +
+        list.map(function(n){ return '<option' + (n === diaryState.consultant ? ' selected' : '') + '>' + n + '</option>'; }).join('');
+    }
+    function renderDiaryChrome(){
+      var t = document.getElementById('diaryTitle');
+      if(t) t.innerHTML = '&middot; Sales consultant diaries — ' + DIARY_BRANCHES[diaryState.branch].name;
+      var wk = diaryState.range === 'week';
+      var p = document.getElementById('diaryPrev'), n = document.getElementById('diaryNext');
+      if(p){ p.title = wk ? 'Previous week' : 'Previous day'; p.setAttribute('aria-label', p.title); }
+      if(n){ n.title = wk ? 'Next week' : 'Next day'; n.setAttribute('aria-label', n.title); }
+      var d = document.getElementById('calDay'), w = document.getElementById('calWeek');
+      if(d) d.style.display = wk ? 'none' : '';
+      if(w) w.style.display = wk ? '' : 'none';
+    }
+    function renderDiary(){ syncDiaryConsultants(); renderDiaryChrome(); renderDiaryDay(); renderDiaryWeek(); if(window.__decorateCalEvents) window.__decorateCalEvents(); }
+    function setDiaryBranch(btn){
+      btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      diaryState.branch = btn.getAttribute('data-b') || 'SZR';
+      renderDiary();
+      showToast('Diary — ' + I18N.text(btn));
+    }
+    function filterDiaryConsultant(sel){
+      diaryState.consultant = sel.value;
+      renderDiary();
+      showToast(sel.value === 'all' ? 'Showing all consultants' : 'Diary — ' + sel.value);
+    }
+    function filterDiaryActivities(sel){
+      diaryState.activities = sel.value;
+      renderDiary();
+    }
+    function setDiaryRange(btn){
+      btn.parentNode.querySelectorAll('.seg-tab').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      var wk = /week/i.test(I18N.text(btn));
+      diaryState.range = wk ? 'week' : 'today';
+      if(!wk) diaryState.date = new Date(DIARY_TODAY.getTime());   // "Today" always comes back to today
+      renderDiary();
+    }
+    function diaryStep(dir){
+      diaryState.date = diaryAddDays(diaryState.date, dir * (diaryState.range === 'week' ? 7 : 1));
+      renderDiary();
+    }
+    if(document.readyState !== 'loading') renderDiary(); else document.addEventListener('DOMContentLoaded', renderDiary);
   </script>
 
   <script>
@@ -1856,18 +1979,18 @@
       apInsurance: {"apen":true,"title":"Add-on Penetration — Insurance · SZR — Sheikh Zayed Road","sub":"Insurance penetration 78% · 13 records · scoped to SZR — Sheikh Zayed Road","records":13,"attached":7,"revenue":"AED 57,000","gp":"AED 7,520","trend":[8,3,22,22,30,38,36,57,54,68,80,85],"trendMax":100,"tx":[{"date":"2026-07-15","cust":"Hiren Patel","item":"Comprehensive — 1 year","cat":"Insurance","status":"Pending","price":"5,400"},{"date":"2026-07-15","cust":"Sara Khalid","item":"Third-party — 1 year","cat":"Insurance","status":"Declined","price":"2,100"},{"date":"2026-07-15","cust":"Sara Khalid","item":"Comprehensive — 1 year","cat":"Insurance","status":"Attached","price":"5,400"},{"date":"2026-07-15","cust":"Maya Hassan","item":"Comprehensive — 1 year","cat":"Insurance","status":"Declined","price":"5,400"},{"date":"2026-07-15","cust":"Aisha Khalifa","item":"Comprehensive — 1 year","cat":"Insurance","status":"Attached","price":"5,400"},{"date":"2026-07-12","cust":"Linda George","item":"Comprehensive — 1 year","cat":"Insurance","status":"Pending","price":"5,400"},{"date":"2026-07-15","cust":"Salma Idris","item":"Third-party — 1 year","cat":"Insurance","status":"Attached","price":"2,100"},{"date":"2026-07-15","cust":"Salma Idris","item":"Comprehensive — 1 year","cat":"Insurance","status":"Declined","price":"5,400"},{"date":"2026-07-12","cust":"Amir Zaki","item":"Third-party — 1 year","cat":"Insurance","status":"Declined","price":"2,100"},{"date":"2026-07-12","cust":"Amir Zaki","item":"Comprehensive — 1 year","cat":"Insurance","status":"Attached","price":"5,400"},{"date":"2026-07-15","cust":"Rita Sami","item":"Comprehensive — 1 year","cat":"Insurance","status":"Attached","price":"5,400"},{"date":"2026-07-15","cust":"Hamza Iqbal","item":"Third-party — 1 year","cat":"Insurance","status":"Attached","price":"2,100"},{"date":"2026-07-15","cust":"Hamza Iqbal","item":"Comprehensive — 1 year","cat":"Insurance","status":"Attached","price":"5,400"}]},
       apWarranty: {"apen":true,"title":"Add-on Penetration — Warranty · SZR — Sheikh Zayed Road","sub":"Warranty penetration 55% · 13 records · scoped to SZR — Sheikh Zayed Road","records":13,"attached":7,"revenue":"AED 59,200","gp":"AED 17,750","trend":[4,8,13,32,36,33,37,42,62,64,64,72],"trendMax":80,"tx":[{"date":"2026-07-15","cust":"Hiren Patel","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Pending","price":"3,200"},{"date":"2026-07-15","cust":"Sara Khalid","item":"Extended warranty — 5 yr","cat":"Warranty","status":"Declined","price":"7,600"},{"date":"2026-07-15","cust":"Sara Khalid","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Attached","price":"3,200"},{"date":"2026-07-15","cust":"Maya Hassan","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Declined","price":"3,200"},{"date":"2026-07-15","cust":"Aisha Khalifa","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Attached","price":"3,200"},{"date":"2026-07-12","cust":"Linda George","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Pending","price":"3,200"},{"date":"2026-07-15","cust":"Salma Idris","item":"Extended warranty — 5 yr","cat":"Warranty","status":"Attached","price":"7,600"},{"date":"2026-07-15","cust":"Salma Idris","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Declined","price":"3,200"},{"date":"2026-07-12","cust":"Amir Zaki","item":"Extended warranty — 5 yr","cat":"Warranty","status":"Declined","price":"7,600"},{"date":"2026-07-12","cust":"Amir Zaki","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Attached","price":"3,200"},{"date":"2026-07-15","cust":"Rita Sami","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Attached","price":"3,200"},{"date":"2026-07-15","cust":"Hamza Iqbal","item":"Extended warranty — 5 yr","cat":"Warranty","status":"Attached","price":"7,600"},{"date":"2026-07-15","cust":"Hamza Iqbal","item":"Extended warranty — 2 yr","cat":"Warranty","status":"Attached","price":"3,200"}]},
       apZero: {"apen":true,"title":"Add-on Penetration — Zero add-on deals · SZR — Sheikh Zayed Road","sub":"Deals delivered without any add-on attached · 4 records · scoped to SZR — Sheikh Zayed Road","records":4,"attached":0,"revenue":"AED 0","gp":"AED 0","trend":[12,17,18,17,22,25,28,32,31,35,37,39],"trendMax":40,"tx":[{"date":"2026-07-18","cust":"Karim Saleh","item":"No add-on attached","cat":"—","status":"Declined","price":"—"},{"date":"2026-07-20","cust":"Ahmed Mansoor","item":"No add-on attached","cat":"—","status":"Declined","price":"—"},{"date":"2026-06-24","cust":"Mira Nabil","item":"No add-on attached","cat":"—","status":"Declined","price":"—"},{"date":"2026-06-29","cust":"Sana Rehman","item":"No add-on attached","cat":"—","status":"Declined","price":"—"}]},
-      vBookings: {"addon":true,"title":"Bookings — SZR — Sheikh Zayed Road","records":2,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open booking","trend":[2,0,2,2,6,6,7,9,9,8,12,14],"trendMax":16,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"}]},
+      vBookings: {"addon":true,"title":"Bookings — SZR — Sheikh Zayed Road","records":2,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"quotenum","l":"Quote Number"},{"k":"act","l":"Next Action"}],"action":"Open booking","trend":[2,0,2,2,6,6,7,9,9,8,12,14],"trendMax":16,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking","source":"Walk-in","quotenum":"QT-2026-5015"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit","source":"Walk-in","quotenum":"QT-2026-5027"}]},
       vInvoices: {"addon":true,"title":"Invoices — SZR — Sheikh Zayed Road","records":2,"cols":[{"k":"cust","l":"Customer"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"idle","l":"Days Idle"},{"k":"act","l":"Next Action"}],"action":"Open invoice","trend":[8,11,11,13,13,14,14,18,18,18,18,20],"trendMax":20,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","idle":"0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","idle":"0d","act":"Collect booking deposit"}]},
       vDeliveries: {"addon":true,"title":"Deliveries — SZR — Sheikh Zayed Road","records":0,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"idle","l":"Days Idle"},{"k":"act","l":"Next Action"}],"action":"Open lead","tx":[]},
       vVisitsWalkins: {"addon":true,"title":"Visits + Walk-ins — SZR — Sheikh Zayed Road","records":7,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"channel","l":"Channel"},{"k":"stage","l":"Stage"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[32,38,31,45,49,49,52,49,62,62,68,79],"trendMax":80,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","source":"Walk-in","channel":"WhatsApp · English","stage":"Accepted","act":"Confirm booking"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","source":"Website","channel":"WhatsApp · English","stage":"Visit","act":"Position VX on comfort & safety"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","source":"Walk-in","channel":"WhatsApp · English","stage":"Accepted","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","source":"Social Form","channel":"WhatsApp · English","stage":"Propose","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","source":"Website","channel":"WhatsApp · English","stage":"Propose","act":"Follow up on quote (5d)"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","source":"Walk-in","channel":"WhatsApp · English","stage":"Qualify","act":"Greet & discovery"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","source":"WhatsApp","channel":"WhatsApp · English","stage":"Qualify","act":"Match service package"}]},
-      vFollowups: {"addon":true,"title":"Follow-ups on time — SZR — Sheikh Zayed Road","records":0,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"channel","l":"Channel"},{"k":"stage","l":"Stage"},{"k":"status","l":"Status"},{"k":"act","l":"Next Action"}],"action":"Open lead","tx":[]},
-      vCancellations: {"addon":true,"title":"Cancellations — SZR — Sheikh Zayed Road","records":3,"cols":[{"k":"cust","l":"Customer"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"lostreason","l":"Lost Reason"},{"k":"idle","l":"Days Idle"}],"action":"Open lead","trend":[0,3,5,2,9,7,8,10,13,14,13,19],"trendMax":20,"tx":[{"cust":"Ziad Baroudi","id":"L-2026-07001","owner":"Ahmad Nasr","source":"Website","model":"EXEED LX","stage":"Propose","lostreason":"Competitor selected","idle":"6d"},{"cust":"Vera Kim","id":"L-2026-07002","owner":"Rania Khoury","source":"WhatsApp","model":"EXEED LX","stage":"Qualify","lostreason":"Price","idle":"8d"},{"cust":"Nabil Farha","id":"L-2026-07006","owner":"Nadia Al Suwaidi","source":"800 Number","model":"EXEED LX","stage":"Contact","lostreason":"Duplicate","idle":"15d"}]},
-      vTradeins: {"addon":true,"title":"Trade-ins — SZR — Sheikh Zayed Road","records":4,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[15,18,22,24,24,29,31,31,33,34,40,44],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"}]},
-      vAddonsSold: {"addon":true,"title":"Add-ons sold — SZR — Sheikh Zayed Road","records":4,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[18,19,18,22,24,26,29,31,32,36,38,40],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"}]},
-      fLeadsVisits: {"addon":true,"title":"Leads → Visits — SZR — Sheikh Zayed Road","records":13,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"stage","l":"Stage"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[2,10,11,11,32,24,45,52,60,60,63,74],"trendMax":80,"tx":[{"cust":"Sara Khalid","id":"L-2026-05002","temp":"Hot","owner":"Mariam Saeed","source":"WhatsApp","stage":"Contact","act":"Call customer — SLA breached"},{"cust":"Hiren Patel","id":"L-2026-05001","temp":"Hot","owner":"Mariam Saeed","source":"Website","stage":"Contact","act":"Call customer"},{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","source":"Walk-in","stage":"Accepted","act":"Confirm booking"},{"cust":"Mira Nabil","id":"L-2026-05022","temp":"Hot","owner":"Unassigned","source":"Social Form","stage":"New","act":"Assign urgently"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","source":"Website","stage":"Visit","act":"Position VX on comfort & safety"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","source":"Walk-in","stage":"Accepted","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","source":"Social Form","stage":"Propose","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","source":"Website","stage":"Propose","act":"Follow up on quote (5d)"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","source":"Walk-in","stage":"Qualify","act":"Greet & discovery"},{"cust":"Amir Zaki","id":"L-2026-05020","temp":"Warm","owner":"Unassigned","source":"WhatsApp","stage":"New","act":"Assign to executive"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","source":"WhatsApp","stage":"Qualify","act":"Match service package"},{"cust":"Maya Hassan","id":"L-2026-05003","temp":"Warm","owner":"Unassigned","source":"Social Form","stage":"New","act":"Assign to executive"},{"cust":"Karim Saleh","id":"L-2026-05004","temp":"Warm","owner":"Ahmad Nasr","source":"Website","stage":"Contact","act":"Call customer"}]},
-      fVisitsTestDrives: {"addon":true,"title":"(Visits + Walk-ins) → Test Drives — SZR — Sheikh Zayed Road","records":7,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"act","l":"Next Action"}],"action":"Open test drive","trend":[1,1,7,13,18,18,18,30,29,29,42,38],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","model":"EXEED VX","stage":"Visit","quote":"—","act":"Position VX on comfort & safety"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","model":"EXEED RX","stage":"Qualify","quote":"—","act":"Greet & discovery"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Qualify","quote":"—","act":"Match service package"}]},
-      fVisitsBooking: {"addon":true,"title":"(Visits + Walk-ins) → Booking — SZR — Sheikh Zayed Road","records":7,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open booking","trend":[1,3,8,15,20,20,20,22,36,34,41,41],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","model":"EXEED VX","stage":"Visit","quote":"—","act":"Position VX on comfort & safety"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","model":"EXEED RX","stage":"Qualify","quote":"—","act":"Greet & discovery"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Qualify","quote":"—","act":"Match service package"}]},
-      fLeadBooking: {"addon":true,"title":"Lead → Booking — SZR — Sheikh Zayed Road","records":2,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open booking","trend":[10,8,9,13,14,17,14,16,17,16,20,20],"trendMax":20,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"}]},
+      vFollowups: {"addon":true,"title":"Follow-ups on time — SZR — Sheikh Zayed Road","records":0,"cols":[{"k":"cust","l":"Customer"},{"k":"date","l":"Date"},{"k":"type","l":"Type"},{"k":"desc","l":"Description"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"channel","l":"Channel"},{"k":"stage","l":"Stage"},{"k":"status","l":"Status"},{"k":"act","l":"Next Action"}],"action":"Open lead","tx":[]},
+      vCancellations: {"addon":true,"title":"Cancellations — SZR — Sheikh Zayed Road","sub":"Cancelled quotes — month to date","records":3,"cols":[{"k":"cust","l":"Customer"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"model","l":"Model"},{"k":"quoteid","l":"Quote ID"},{"k":"quoteamt","l":"Quote Amount"},{"k":"stage","l":"Stage"},{"k":"lostreason","l":"Lost Reason"},{"k":"idle","l":"Days Idle"}],"action":"Open lead","trend":[0,3,5,2,9,7,8,10,13,14,13,19],"trendMax":20,"tx":[{"cust":"Ziad Baroudi","id":"L-2026-07001","owner":"Ahmad Nasr","source":"Website","model":"EXEED LX","stage":"Propose","lostreason":"Competitor selected","idle":"6d","quoteid":"QT-2026-7001","quoteamt":"AED 182,000"},{"cust":"Vera Kim","id":"L-2026-07002","owner":"Rania Khoury","source":"WhatsApp","model":"EXEED LX","stage":"Qualify","lostreason":"Price","idle":"8d","quoteid":"QT-2026-7002","quoteamt":"AED 176,500"},{"cust":"Nabil Farha","id":"L-2026-07006","owner":"Nadia Al Suwaidi","source":"800 Number","model":"EXEED LX","stage":"Contact","lostreason":"Duplicate","idle":"15d","quoteid":"QT-2026-7006","quoteamt":"AED 169,000"}]},
+      vTradeins: {"addon":true,"title":"Trade-ins — SZR — Sheikh Zayed Road","sub":"Approved quotes with a trade-in — month to date","records":4,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[15,18,22,24,24,29,31,31,33,34,40,44],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"}]},
+      vAddonsSold: {"addon":true,"title":"Add-ons sold — SZR — Sheikh Zayed Road","records":4,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"addon","l":"Add-on"},{"k":"addonamt","l":"Add-on Amount"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[18,19,18,22,24,26,29,31,32,36,38,40],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking","addon":"5-year service pack","addonamt":"AED 6,800"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit","addon":"Window tint — heat 70%","addonamt":"AED 1,450"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote","addon":"Boot liner","addonamt":"AED 620"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)","addon":"All-weather floor mats","addonamt":"AED 850"}]},
+      fLeadsVisits: {"addon":true,"title":"Leads → Visits — SZR — Sheikh Zayed Road","records":13,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"stage","l":"Stage"},{"k":"visited","l":"Visited"},{"k":"act","l":"Next Action"}],"action":"Open lead","trend":[2,10,11,11,32,24,45,52,60,60,63,74],"trendMax":80,"tx":[{"cust":"Sara Khalid","id":"L-2026-05002","temp":"Hot","owner":"Mariam Saeed","source":"WhatsApp","stage":"Contact","act":"Call customer — SLA breached","visited":"No"},{"cust":"Hiren Patel","id":"L-2026-05001","temp":"Hot","owner":"Mariam Saeed","source":"Website","stage":"Contact","act":"Call customer","visited":"No"},{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","source":"Walk-in","stage":"Accepted","act":"Confirm booking","visited":"Yes"},{"cust":"Mira Nabil","id":"L-2026-05022","temp":"Hot","owner":"Unassigned","source":"Social Form","stage":"New","act":"Assign urgently","visited":"No"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","source":"Website","stage":"Visit","act":"Position VX on comfort & safety","visited":"Yes"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","source":"Walk-in","stage":"Accepted","act":"Collect booking deposit","visited":"Yes"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","source":"Social Form","stage":"Propose","act":"Follow up on quote","visited":"Yes"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","source":"Website","stage":"Propose","act":"Follow up on quote (5d)","visited":"Yes"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","source":"Walk-in","stage":"Qualify","act":"Greet & discovery","visited":"Yes"},{"cust":"Amir Zaki","id":"L-2026-05020","temp":"Warm","owner":"Unassigned","source":"WhatsApp","stage":"New","act":"Assign to executive","visited":"No"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","source":"WhatsApp","stage":"Qualify","act":"Match service package","visited":"Yes"},{"cust":"Maya Hassan","id":"L-2026-05003","temp":"Warm","owner":"Unassigned","source":"Social Form","stage":"New","act":"Assign to executive","visited":"No"},{"cust":"Karim Saleh","id":"L-2026-05004","temp":"Warm","owner":"Ahmad Nasr","source":"Website","stage":"Contact","act":"Call customer","visited":"No"}]},
+      fVisitsTestDrives: {"addon":true,"title":"(Visits + Walk-ins) → Test Drives — SZR — Sheikh Zayed Road","sub":"Visited leads with a completed test drive","records":7,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"act","l":"Next Action"}],"action":"Open test drive","trend":[1,1,7,13,18,18,18,30,29,29,42,38],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","model":"EXEED VX","stage":"Visit","quote":"—","act":"Position VX on comfort & safety"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","model":"EXEED RX","stage":"Qualify","quote":"—","act":"Greet & discovery"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Qualify","quote":"—","act":"Match service package"}]},
+      fVisitsBooking: {"addon":true,"title":"(Visits + Walk-ins) → Booking — SZR — Sheikh Zayed Road","sub":"Visited leads with a deposit on a related quote","records":7,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"act","l":"Next Action"}],"action":"Open booking","trend":[1,3,8,15,20,20,20,22,36,34,41,41],"trendMax":60,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking"},{"cust":"Ahmed Mansoor","id":"L-2026-05013","temp":"Hot","owner":"Ahmad Nasr","model":"EXEED VX","stage":"Visit","quote":"—","act":"Position VX on comfort & safety"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit"},{"cust":"Linda George","id":"L-2026-05010","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Propose","quote":"AED 185k · 4d","act":"Follow up on quote"},{"cust":"Hamza Iqbal","id":"L-2026-05026","temp":"Warm","owner":"Ahmad Nasr","model":"EXEED LX","stage":"Propose","quote":"AED 175k · 5d","act":"Follow up on quote (5d)"},{"cust":"Aisha Khalifa","id":"L-2026-05005","temp":"Warm","owner":"Rania Khoury","model":"EXEED RX","stage":"Qualify","quote":"—","act":"Greet & discovery"},{"cust":"Rita Sami","id":"L-2026-05025","temp":"Warm","owner":"Mariam Saeed","model":"EXEED LX","stage":"Qualify","quote":"—","act":"Match service package"}]},
+      fLeadBooking: {"addon":true,"title":"Lead → Booking — SZR — Sheikh Zayed Road","records":2,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"source","l":"Source"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"booking","l":"Booking"},{"k":"quotenum","l":"Quote Number"},{"k":"act","l":"Next Action"}],"action":"Open booking","trend":[10,8,9,13,14,17,14,16,17,16,20,20],"trendMax":20,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","act":"Confirm booking","source":"Walk-in","booking":"Yes","quotenum":"QT-2026-5015"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","act":"Collect booking deposit","source":"Walk-in","booking":"No","quotenum":"QT-2026-5027"}]},
       fBookingInvoice: {"addon":true,"title":"Booking → Invoice — SZR — Sheikh Zayed Road","records":2,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"quote","l":"Quote"},{"k":"idle","l":"Days Idle"},{"k":"act","l":"Next Action"}],"action":"Progress to invoice","trend":[10,8,9,13,14,17,14,16,17,16,20,20],"trendMax":20,"tx":[{"cust":"Salma Idris","id":"L-2026-05015","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"AED 199k · 0d","idle":"0d","act":"Confirm booking"},{"cust":"Sana Rehman","id":"L-2026-05027","temp":"Hot","owner":"Rania Khoury","model":"EXEED LX","stage":"Accepted","quote":"—","idle":"0d","act":"Collect booking deposit"}]},
       fInvoiceDelivery: {"addon":true,"title":"Invoice → Delivery — SZR — Sheikh Zayed Road","records":0,"cols":[{"k":"cust","l":"Customer"},{"k":"temp","l":"Temp"},{"k":"owner","l":"Owner"},{"k":"model","l":"Model"},{"k":"stage","l":"Stage"},{"k":"idle","l":"Days Idle"},{"k":"act","l":"Next Action"}],"action":"Open lead","tx":[]},
       fCancellationBooking: {"addon":true,"title":"Cancellation → Booking — SZR — Sheikh Zayed Road","records":3,"cols":[{"k":"cust","l":"Customer"},{"k":"source","l":"Source"},{"k":"owner","l":"Owner"},{"k":"stage","l":"Stage"},{"k":"lostreason","l":"Lost Reason"},{"k":"idle","l":"Days Idle"}],"action":"Recover","trend":[13,13,12,15,16,20,25,27,26,22,31,33],"trendMax":36,"tx":[{"cust":"Ziad Baroudi","id":"L-2026-07001","owner":"Ahmad Nasr","source":"Website","model":"EXEED LX","stage":"Propose","lostreason":"Competitor selected","idle":"6d"},{"cust":"Vera Kim","id":"L-2026-07002","owner":"Rania Khoury","source":"WhatsApp","model":"EXEED LX","stage":"Qualify","lostreason":"Price","idle":"8d"},{"cust":"Nabil Farha","id":"L-2026-07006","owner":"Nadia Al Suwaidi","source":"800 Number","model":"EXEED LX","stage":"Contact","lostreason":"Duplicate","idle":"15d"}]},
@@ -1875,20 +1998,20 @@
         branches:[{n:'Deira',v:93.8,vt:3.8,vol:30},{n:'Al Ain',v:92.8,vt:2.8,vol:99},{n:'SZR — Sheikh Zayed Road',v:92.7,vt:2.7,vol:28},{n:'Abu Dhabi',v:92.5,vt:2.5,vol:43},{n:'Sharjah',v:88.4,vt:-1.6,vol:56}] },
       cxNPS: { cx:true, kind:'Experience Score', title:'NPS', sub:'', value:60, target:60, period:'MTD', higherIsBetter:true, yTrendMax:80, trend:[62,61,62,60,61,62,62], xMax:80,
         branches:[{n:'SZR — Sheikh Zayed Road',v:64.7,vt:4.7,vol:30},{n:'Sharjah',v:64.6,vt:4.6,vol:70},{n:'Deira',v:61.9,vt:1.9,vol:45},{n:'Al Ain',v:60.4,vt:0.4,vol:37},{n:'Abu Dhabi',v:59.1,vt:-0.9,vol:94}] },
-      cxOpenLeads: { cx:true, kind:'Aging List', title:'Open leads > 90 days', sub:'Aged open leads with no meaningful action in 90+ days.', value:0, target:0, period:'MTD', higherIsBetter:false, noRank:true, valueRed:true, yTrendMax:8, trend:[3,4,5,5,5,3,5], xMax:4,
-        branches:[{n:'SZR — Sheikh Zayed Road',v:0,vt:0,vol:3},{n:'Deira',v:0,vt:0,vol:-14},{n:'Abu Dhabi',v:0,vt:0,vol:-24},{n:'Sharjah',v:0,vt:0,vol:-8},{n:'Al Ain',v:0,vt:0,vol:-49}] },
-      slaLeadAssign: { list:true, title:'Lead Assignment → SE → SLA breaches', sub:'', records:2, action:'Open',
-        cols:[{k:'cust',l:'Customer'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}],
+      cxOpenLeads: { cx:true, kind:'Aging List', title:'Open leads > 90 days', sub:'Aged open leads with no meaningful action in 90+ days.', value:3, target:3, targetLabel:'< 3', period:'MTD', higherIsBetter:false, noRank:true, valueRed:true, yTrendMax:8, trend:[5,4,5,5,4,4,3], xMax:4,
+        branches:[{n:'SZR — Sheikh Zayed Road',v:1,vt:0,vol:1},{n:'Deira',v:1,vt:0,vol:1},{n:'Abu Dhabi',v:1,vt:0,vol:1},{n:'Sharjah',v:0,vt:0,vol:0},{n:'Al Ain',v:0,vt:0,vol:0}] },
+      slaLeadAssign: { list:true, title:'Lead Assignment → SE → SLA breaches', sub:'SLA breached, within the selected period', records:2, action:'Open',
+        cols:[{k:'cust',l:'Customer'},{k:'slatype',l:'SLA Type'},{k:'slastatus',l:'SLA Status'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}],
         rows:[
-          {cust:'Meera Shah', slatype:'Lead Assignment → CA', due:'10:00', breach:'8m', owner:'Unassigned queue'},
-          {cust:'Amir Zaki', slatype:'Lead Assignment → CA', due:'10:20', breach:'15m', owner:'Unassigned queue'}
+          {cust:'Meera Shah', slatype:'Lead Assignment → CA', slastatus:'Breached', due:'10:00', breach:'8m', owner:'Unassigned queue'},
+          {cust:'Amir Zaki', slatype:'Lead Assignment → CA', slastatus:'Breached', due:'10:20', breach:'15m', owner:'Unassigned queue'}
         ] },
-      slaFirstContact: { list:true, title:'Customer 1st Contact → SLA breaches', sub:'', records:3, action:'Open',
-        cols:[{k:'cust',l:'Customer'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}],
+      slaFirstContact: { list:true, title:'Customer 1st Contact → SLA breaches', sub:'Assigned leads within the selected period', records:3, action:'Open',
+        cols:[{k:'cust',l:'Customer'},{k:'slatype',l:'SLA Type'},{k:'attended',l:'Lead Attended'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}],
         rows:[
-          {cust:'Ali Kassem', slatype:'Customer 1st Contact', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
-          {cust:'Farida Zohra', slatype:'Customer 1st Contact', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
-          {cust:'Diego Alvarez', slatype:'Customer 1st Contact', due:'10:30', breach:'30m', owner:'Fadi Haddad'}
+          {cust:'Ali Kassem', id:'L-2026-06001', slatype:'Customer 1st Contact', attended:'Yes', due:'10:15', breach:'12m', owner:'Rahul Krishnan'},
+          {cust:'Farida Zohra', id:'L-2026-06007', slatype:'Customer 1st Contact', attended:'No', due:'09:40', breach:'40m', owner:'Aisha Hussein'},
+          {cust:'Diego Alvarez', id:'L-2026-05017', slatype:'Customer 1st Contact', attended:'No', due:'10:30', breach:'30m', owner:'Fadi Haddad'}
         ] },
       slaAssignShow: { list:true, title:'Assigned to Showroom → SLA breaches', sub:'', records:2, action:'Open',
         cols:[{k:'cust',l:'Customer'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}],
@@ -1896,14 +2019,15 @@
           {cust:'Sara Ali', slatype:'Assigned to Showroom', due:'09:30', breach:'1h', owner:'Nadia Al Suwaidi'},
           {cust:'Mira Khaled', slatype:'Assigned to Showroom', due:'10:05', breach:'25m', owner:'Nadia Al Suwaidi'}
         ] },
-      slaOpenLeads: { list:true, title:'Open leads > 3 days', sub:'', records:3, action:'',
-        cols:[{k:'cust',l:'Customer'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'}],
+      slaOpenLeads: { list:true, title:'Open leads > 90 days', sub:'Open, created 90+ days ago', records:3, action:'',
+        cols:[{k:'cust',l:'Customer'},{k:'created',l:'Lead Created'},{k:'slatype',l:'SLA Type'},{k:'due',l:'Due Time'},{k:'breach',l:'Breach Duration'},{k:'owner',l:'Owner'},{k:'last',l:'Last Action'}],
         rows:[
-          {cust:'Talal Baig', slatype:'Lead Assignment → CA', due:'3d ago', breach:'4d', owner:'Karim Mostafa'},
-          {cust:'Huda Baker', slatype:'Lead Assignment → CA', due:'4d ago', breach:'11d', owner:'Talal Baig'},
-          {cust:'Naif Alavi', slatype:'Customer 1st Contact', due:'3d ago', breach:'6d', owner:'Omar Al Khoury'}
+          {cust:'Huda Baker', id:'L-2026-05018', created:'24 Feb 2026', slatype:'Open Leads > 90 Days', due:'25 May 2026', breach:'36d', owner:'Talal Baig', last:'WhatsApp sent · 19 Jun'},
+          {cust:'Talal Baig', id:'L-2026-05011', created:'12 Mar 2026', slatype:'Open Leads > 90 Days', due:'10 Jun 2026', breach:'20d', owner:'Karim Mostafa', last:'Call · 21 Jun'},
+          {cust:'Naif Alavi', id:'L-2026-05029', created:'18 Mar 2026', slatype:'Open Leads > 90 Days', due:'16 Jun 2026', breach:'14d', owner:'Omar Al Khoury', last:'Quote sent · 24 Jun'}
         ] },
-      addonPen: { addon:true, title:'Add-on Penetration → SZR → Sheikh Zayed Road', sub:'Penetration 68% · target 55% · scoped to your showroom', records:4,
+      addonPen: { addon:true, title:'Add-on Penetration → SZR → Sheikh Zayed Road', sub:'Penetration 68% · target 55% · scoped to your showroom', records:4, action:'Open lead',
+        cols:[{k:'cust',l:'Customer'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'quote',l:'Quote'},{k:'act',l:'Next Action'}],
         trend:[16,17,22,23,27,28,31,34,32,36,38,36], trendMax:40,
         tx:[
           {cust:'Salma Idris', id:'L-2026-05015', owner:'Rania Khoury', model:'EXEED LX', stage:'Accepted', quote:'AED 199k · 0d', act:'Confirm booking'},
@@ -1913,11 +2037,11 @@
         ] },
       newAssign:  { kind:'Assignment Queue', title:'New to Assign', sub:'Direct-to-showroom leads awaiting assignment.', value:5, unit:'', target:0, delta:1, higherIsBetter:false,
         leads:[
-          {n:'Omar Nasser', id:'L-2026-05006', temp:'Hot',  src:'WhatsApp',    model:'EXEED TXL', sla:'5 min left',  slaU:true,  ch:'WhatsApp · English', created:'Today 09:20', competitor:'BYD Seal', quote:'—',        act:'Assign — SLA due soon'},
-          {n:'Grace Onu',   id:'L-2026-05021', temp:'Warm', src:'Website',     model:'EXEED LX',  sla:'8 min left',  slaU:true,  ch:'WhatsApp · English', created:'Today 09:05', competitor:'—',        quote:'AED 172k', act:'Assign — SLA due soon'},
-          {n:'Mira Nabil',  id:'L-2026-05022', temp:'Hot',  src:'Social Form', model:'EXEED LX',  sla:'15 min left', slaU:false, ch:'WhatsApp · English', created:'Today 08:48', competitor:'Geely',    quote:'—',        act:'Assign urgently'},
-          {n:'Amir Zaki',   id:'L-2026-05020', temp:'Warm', src:'WhatsApp',    model:'EXEED LX',  sla:'30 min left', slaU:false, ch:'WhatsApp · English', created:'Today 08:30', competitor:'—',        quote:'—',        act:'Assign to executive'},
-          {n:'Maya Hassan', id:'L-2026-05003', temp:'Warm', src:'Social Form', model:'EXEED TXL', sla:'45 min left', slaU:false, ch:'WhatsApp · English', created:'Today 08:12', competitor:'Nio ET5',  quote:'AED 168k', act:'Assign to executive'}
+          {n:'Omar Nasser', id:'L-2026-05006', temp:'Hot',  src:'WhatsApp',    model:'EXEED TXL', sla:'5 min left',  slaU:true,  assigned:'Today 09:21', ch:'WhatsApp · English', created:'Today 09:20', competitor:'BYD Seal', quote:'—',        act:'Assign — SLA due soon'},
+          {n:'Grace Onu',   id:'L-2026-05021', temp:'Warm', src:'Website',     model:'EXEED LX',  sla:'8 min left',  slaU:true,  assigned:'Today 09:07', ch:'WhatsApp · English', created:'Today 09:05', competitor:'—',        quote:'AED 172k', act:'Assign — SLA due soon'},
+          {n:'Mira Nabil',  id:'L-2026-05022', temp:'Hot',  src:'Social Form', model:'EXEED LX',  sla:'15 min left', slaU:false, assigned:'Today 08:50', ch:'WhatsApp · English', created:'Today 08:48', competitor:'Geely',    quote:'—',        act:'Assign urgently'},
+          {n:'Amir Zaki',   id:'L-2026-05020', temp:'Warm', src:'WhatsApp',    model:'EXEED LX',  sla:'30 min left', slaU:false, assigned:'Today 08:31', ch:'WhatsApp · English', created:'Today 08:30', competitor:'—',        quote:'—',        act:'Assign to executive'},
+          {n:'Maya Hassan', id:'L-2026-05003', temp:'Warm', src:'Social Form', model:'EXEED TXL', sla:'45 min left', slaU:false, assigned:'Today 08:14', ch:'WhatsApp · English', created:'Today 08:12', competitor:'Nio ET5',  quote:'AED 168k', act:'Assign to executive'}
         ] },
       waiting:    { list:true, title:'Customers waiting', sub:'Live showroom queue', value:3, records:3, action:'Notify exec',
         cols:[{k:'cust',l:'Customer'},{k:'wait',l:'Wait'},{k:'purpose',l:'Purpose'},{k:'exec',l:'Executive'},{k:'bottleneck',l:'Bottleneck'}],
@@ -1926,48 +2050,62 @@
           {cust:'Bilal Qureshi', id:'L-2026-05014', wait:'11m', purpose:'Delivery',  exec:'Rania Khoury', bottleneck:'Insurance doc missing'},
           {cust:'Elena Costa',   id:'L-2026-05030', wait:'6m',  purpose:'Enquiry',   exec:'—',          bottleneck:'Awaiting assignment'}
         ] },
-      overdue:    { list:true, title:'Overdue commitments', value:2, records:2, action:'Remind exec',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'stage',l:'Stage'},{k:'idle',l:'Days Idle'},{k:'act',l:'Next Action'}],
+      overdue:    { list:true, title:'Overdue commitments', sub:'Past-due activities', value:2, records:2, action:'Remind exec',
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'stage',l:'Stage'},{k:'duedate',l:'Due Date'},{k:'type',l:'Type'},{k:'desc',l:'Description'},{k:'status',l:'Status'},{k:'idle',l:'Days Idle'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Yousef Rahman', id:'L-2026-05009', temp:'Hot',  owner:'Omar Al Khoury', stage:'Propose', idle:'0d', act:'Follow up on quote'},
-          {cust:'Linda George',  id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed',   stage:'Propose', idle:'0d', act:'Follow up on quote'}
+          {cust:'Yousef Rahman', id:'L-2026-05009', temp:'Hot',  owner:'Omar Al Khoury', stage:'Propose', duedate:'29 Jun 2026 17:00', type:'Phone Call', desc:'Call back on the revised quote', status:'Overdue', idle:'0d', act:'Follow up on quote'},
+          {cust:'Linda George',  id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed',   stage:'Propose', duedate:'30 Jun 2026 09:00', type:'Task', desc:'Send finance options for the quote', status:'Overdue', idle:'0d', act:'Follow up on quote'}
         ] },
       newLeads:   { list:true, title:'New leads today', sub:'Received today for this branch', value:30, records:30, action:'Assign',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'src',l:'Source'},{k:'model',l:'Model'},{k:'channel',l:'Channel'},{k:'act',l:'Next Action'}],
+        cols:[{k:'cust',l:'Customer'},{k:'topic',l:'Topic'},{k:'temp',l:'Temp'},{k:'src',l:'Source'},{k:'model',l:'Model'},{k:'owner',l:'Owner'},{k:'sla',l:'SLA'},{k:'channel',l:'Channel'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Sara Khalid', id:'L-2026-05002', temp:'Hot', src:'WhatsApp', model:'EXEED TXL Flagship', channel:'WhatsApp · English', act:'Call customer — SLA breached'},
-          {cust:'Diego Alvarez', id:'L-2026-05017', temp:'Cold', src:'Social Form', model:'EXEED LX', channel:'WhatsApp · English', act:'Call — SLA breached'},
-          {cust:'Omar Nasser', id:'L-2026-05006', temp:'Hot', src:'WhatsApp', model:'EXEED TXL', channel:'WhatsApp · English', act:'Assign — SLA due soon'},
-          {cust:'Hiren Patel', id:'L-2026-05001', temp:'Hot', src:'Website', model:'EXEED LX Luxury', channel:'WhatsApp · English', act:'Call customer'},
-          {cust:'Grace Onu', id:'L-2026-05021', temp:'Warm', src:'Website', model:'EXEED LX', channel:'WhatsApp · English', act:'Assign — SLA due soon'},
-          {cust:'Peter John', id:'L-2026-05019', temp:'Hot', src:'Walk-in', model:'EXEED VX', channel:'WhatsApp · English', act:'Follow up on quote'},
-          {cust:'Yousef Rahman', id:'L-2026-05009', temp:'Hot', src:'Walk-in', model:'EXEED LX', channel:'WhatsApp · English', act:'Follow up on quote'},
-          {cust:'Salma Idris', id:'L-2026-05015', temp:'Hot', src:'Walk-in', model:'EXEED LX', channel:'WhatsApp · English', act:'Confirm booking'},
-          {cust:'Mira Nabil', id:'L-2026-05022', temp:'Hot', src:'Social Form', model:'EXEED LX', channel:'WhatsApp · English', act:'Assign urgently'},
-          {cust:'Ahmed Mansoor', id:'L-2026-05013', temp:'Hot', src:'Website', model:'EXEED VX', channel:'WhatsApp · English', act:'Position VX on comfort & safety'},
-          {cust:'Sana Rehman', id:'L-2026-05027', temp:'Hot', src:'Walk-in', model:'EXEED LX', channel:'WhatsApp · English', act:'Collect booking deposit'},
-          {cust:'Bilal Qureshi', id:'L-2026-05014', temp:'Warm', src:'Referral', model:'EXEED TXL', channel:'WhatsApp · English', act:'Finance approval follow-up'}
+          {cust:'Sara Khalid', id:'L-2026-05002', topic:'Price enquiry', temp:'Hot', src:'WhatsApp', model:'EXEED TXL Flagship', owner:'Mariam Saeed', sla:'8 min overdue', slaC:'red', channel:'WhatsApp · English', act:'Call customer — SLA breached'},
+          {cust:'Diego Alvarez', id:'L-2026-05017', topic:'Brochure request', temp:'Cold', src:'Social Form', model:'EXEED LX', owner:'Fadi Haddad', sla:'30 min overdue', slaC:'red', channel:'WhatsApp · English', act:'Call — SLA breached'},
+          {cust:'Omar Nasser', id:'L-2026-05006', topic:'Test drive request', temp:'Hot', src:'WhatsApp', model:'EXEED TXL', owner:'Unassigned', sla:'5 min left', slaC:'amber', channel:'WhatsApp · English', act:'Assign — SLA due soon'},
+          {cust:'Hiren Patel', id:'L-2026-05001', topic:'Price enquiry', temp:'Hot', src:'Website', model:'EXEED LX Luxury', owner:'Mariam Saeed', sla:'12 min left', slaC:'amber', channel:'WhatsApp · English', act:'Call customer'},
+          {cust:'Grace Onu', id:'L-2026-05021', topic:'Test drive request', temp:'Warm', src:'Website', model:'EXEED LX', owner:'Unassigned', sla:'8 min left', slaC:'amber', channel:'WhatsApp · English', act:'Assign — SLA due soon'},
+          {cust:'Peter John', id:'L-2026-05019', topic:'Showroom visit', temp:'Hot', src:'Walk-in', model:'EXEED VX', owner:'Omar Al Khoury', sla:'30 min left', channel:'WhatsApp · English', act:'Follow up on quote'},
+          {cust:'Yousef Rahman', id:'L-2026-05009', topic:'Showroom visit', temp:'Hot', src:'Walk-in', model:'EXEED LX', owner:'Omar Al Khoury', sla:'30 min left', channel:'WhatsApp · English', act:'Follow up on quote'},
+          {cust:'Salma Idris', id:'L-2026-05015', topic:'Showroom visit', temp:'Hot', src:'Walk-in', model:'EXEED LX', owner:'Rania Khoury', sla:'30 min left', channel:'WhatsApp · English', act:'Confirm booking'},
+          {cust:'Mira Nabil', id:'L-2026-05022', topic:'Test drive request', temp:'Hot', src:'Social Form', model:'EXEED LX', owner:'Unassigned', sla:'15 min left', slaC:'amber', channel:'WhatsApp · English', act:'Assign urgently'},
+          {cust:'Ahmed Mansoor', id:'L-2026-05013', topic:'Test drive request', temp:'Hot', src:'Website', model:'EXEED VX', owner:'Ahmad Nasr', sla:'30 min left', channel:'WhatsApp · English', act:'Position VX on comfort & safety'},
+          {cust:'Sana Rehman', id:'L-2026-05027', topic:'Showroom visit', temp:'Hot', src:'Walk-in', model:'EXEED LX', owner:'Rania Khoury', sla:'30 min left', channel:'WhatsApp · English', act:'Collect booking deposit'},
+          {cust:'Bilal Qureshi', id:'L-2026-05014', topic:'Finance enquiry', temp:'Warm', src:'Referral', model:'EXEED TXL', owner:'Yousef Rahman', sla:'30 min left', channel:'WhatsApp · English', act:'Finance approval follow-up'}
         ] },
-      pending1c:  { kind:'First Contact', title:'Pending 1st Contact', sub:'Leads still awaiting their first contact.', value:30, unit:'', target:10, delta:2, higherIsBetter:false, yTrendMax:40, trend:[26,28,25,33,30,28,30], xMax:12,
-        branches:[{n:'SZR — Sheikh Zayed Road',v:9},{n:'Deira',v:8},{n:'Abu Dhabi',v:6},{n:'Sharjah',v:4},{n:'Al Ain',v:3}] },
+      pending1c:  { list:true, kind:'First Contact', title:'Pending 1st Contact', sub:'Sorted by shortest SLA remaining', value:30, records:30, action:'Remind exec', unit:'', target:10, delta:2, higherIsBetter:false, yTrendMax:40, trend:[26,28,25,33,30,28,30], xMax:12,
+        branches:[{n:'SZR — Sheikh Zayed Road',v:9},{n:'Deira',v:8},{n:'Abu Dhabi',v:6},{n:'Sharjah',v:4},{n:'Al Ain',v:3}],
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'sla',l:'SLA'},{k:'act',l:'Next Action'}],
+        rows:[
+          {cust:'Farida Zohra',  id:'L-2026-06007', temp:'Warm', owner:'Aisha Hussein', source:'Website',     sla:'40 min overdue', slaC:'red',   act:'Call — SLA breached'},
+          {cust:'Diego Alvarez', id:'L-2026-05017', temp:'Cold', owner:'Fadi Haddad',   source:'Social Form', sla:'30 min overdue', slaC:'red',   act:'Call — SLA breached'},
+          {cust:'Sara Khalid',   id:'L-2026-05002', temp:'Hot',  owner:'Mariam Saeed',  source:'WhatsApp',    sla:'8 min overdue',  slaC:'red',   act:'Call customer — SLA breached'},
+          {cust:'Omar Nasser',   id:'L-2026-05006', temp:'Hot',  owner:'Unassigned',    source:'WhatsApp',    sla:'5 min left',     slaC:'amber', act:'Assign — SLA due soon'},
+          {cust:'Grace Onu',     id:'L-2026-05021', temp:'Warm', owner:'Unassigned',    source:'Website',     sla:'8 min left',     slaC:'amber', act:'Assign — SLA due soon'},
+          {cust:'Hiren Patel',   id:'L-2026-05001', temp:'Hot',  owner:'Mariam Saeed',  source:'Website',     sla:'12 min left',    slaC:'amber', act:'Call customer'},
+          {cust:'Mira Nabil',    id:'L-2026-05022', temp:'Hot',  owner:'Unassigned',    source:'Social Form', sla:'15 min left',    slaC:'amber', act:'Assign urgently'},
+          {cust:'Aisha Khalifa', id:'L-2026-05005', temp:'Warm', owner:'Rania Khoury',  source:'Walk-in',     sla:'25 min left',    act:'Greet & discovery'},
+          {cust:'Amir Zaki',     id:'L-2026-05020', temp:'Warm', owner:'Unassigned',    source:'WhatsApp',    sla:'30 min left',    act:'Assign to executive'},
+          {cust:'Maya Hassan',   id:'L-2026-05003', temp:'Warm', owner:'Unassigned',    source:'Social Form', sla:'45 min left',    act:'Assign to executive'},
+          {cust:'Karim Saleh',   id:'L-2026-05004', temp:'Warm', owner:'Ahmad Nasr',    source:'Website',     sla:'1h 20m left',    act:'Call customer'}
+        ] },
       followUp:   { list:true, title:'Follow-ups due', sub:'Due today', value:1, records:1, action:'Complete',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'stage',l:'Stage'},{k:'channel',l:'Channel'},{k:'act',l:'Next Action'}],
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'stage',l:'Stage'},{k:'channel',l:'Channel'},{k:'atype',l:'Activity Type'},{k:'actid',l:'Activity ID'},{k:'desc',l:'Description'},{k:'status',l:'Status'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Yara Zein', id:'L-2026-05028', temp:'Warm', owner:'Sara Ali', stage:'Visit', channel:'WhatsApp · English', act:'Prep test drive'}
+          {cust:'Yara Zein', id:'L-2026-05028', temp:'Warm', owner:'Sara Ali', stage:'Visit', channel:'WhatsApp · English', atype:'Phone Call', actid:'ACT-2026-5028', desc:'Confirm test drive slot and driving licence', status:'Open', act:'Prep test drive'}
         ] },
-      testDrives: { list:true, title:"Today's test drives", value:2, records:2, action:'Confirm',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+      testDrives: { list:true, title:"Today's test drives", sub:'Confirm · reschedule · contact customer', value:2, records:2, action:'Confirm',
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'channel',l:'Channel'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   model:'EXEED LX', stage:'Visit', act:'Confirm test drive today'},
-          {cust:'Maya Hassan',  id:'L-2026-05003', temp:'Warm', owner:'Ahmad Nasr',    model:'EXEED TXL', stage:'Visit', act:'Vehicle prep — VIN pending'}
+          {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   model:'EXEED LX', stage:'Visit', channel:'Phone · English', act:'Confirm test drive today'},
+          {cust:'Maya Hassan',  id:'L-2026-05003', temp:'Warm', owner:'Ahmad Nasr',    model:'EXEED TXL', stage:'Visit', channel:'WhatsApp · English', act:'Vehicle prep — VIN pending'}
         ] },
       openTestDrives: { list:true, title:'Open test drives', sub:'Confirmed · in progress', value:4, records:4, action:'Open',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'channel',l:'Channel'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   model:'EXEED LX', stage:'Visit', act:'Confirm test drive today'},
-          {cust:'Maya Hassan',  id:'L-2026-05003', temp:'Warm', owner:'Ahmad Nasr',    model:'EXEED TXL', stage:'Visit', act:'Vehicle prep — VIN pending'},
-          {cust:'Yara Zein',    id:'L-2026-05028', temp:'Warm', owner:'Sara Ali',      model:'EXEED LX', stage:'Visit', act:'Prep test drive'},
-          {cust:'Fatima Al Ali', id:'L-2026-05007', temp:'Warm', owner:'Karim Mostafa', model:'EXEED VX', stage:'Visit', act:'Confirm test drive Sat 11:00'}
+          {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   model:'EXEED LX', stage:'Visit', channel:'Phone · English', act:'Confirm test drive today'},
+          {cust:'Maya Hassan',  id:'L-2026-05003', temp:'Warm', owner:'Ahmad Nasr',    model:'EXEED TXL', stage:'Visit', channel:'WhatsApp · English', act:'Vehicle prep — VIN pending'},
+          {cust:'Yara Zein',    id:'L-2026-05028', temp:'Warm', owner:'Sara Ali',      model:'EXEED LX', stage:'Visit', channel:'WhatsApp · English', act:'Prep test drive'},
+          {cust:'Fatima Al Ali', id:'L-2026-05007', temp:'Warm', owner:'Karim Mostafa', model:'EXEED VX', stage:'Visit', channel:'Phone · English', act:'Confirm test drive Sat 11:00'}
         ] },
       proposalApproval: { list:true, title:'Proposals submitted for approval', sub:'Awaiting manager approval', value:2, records:2, action:'Review',
         cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'quote',l:'Quote'},{k:'act',l:'Next Action'}],
@@ -1976,18 +2114,18 @@
           {cust:'Hamza Iqbal', id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr',     model:'EXEED LX', quote:'AED 175k · 5d', act:'Approve Proposal'}
         ] },
       readyDeliver: { list:true, title:'Ready to deliver', sub:'Ready for delivery · close', value:1, records:1, action:'Open',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Rasha Kamal', id:'L-2026-05016', temp:'Warm', owner:'Zahra Iqbal', model:'EXEED RX', stage:'Delivery', act:'Schedule delivery'}
+          {cust:'Rasha Kamal', id:'L-2026-05016', temp:'Warm', owner:'Zahra Iqbal', source:'Website', model:'EXEED RX', stage:'Delivery', act:'Schedule delivery'}
         ] },
-      openQuotes: { list:true, title:'Quotes awaiting follow-up', value:5, records:5, action:'Remind exec',
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'quote',l:'Quote'},{k:'idle',l:'Days Idle'},{k:'act',l:'Next Action'}],
+      openQuotes: { list:true, title:'Quotes awaiting follow-up', sub:'Awaiting customer decision', value:5, records:5, action:'Remind exec',
+        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'proposal',l:'Proposal'},{k:'quote',l:'Quote'},{k:'qcreated',l:'Created Date'},{k:'idle',l:'Days Idle'},{k:'act',l:'Next Action'}],
         rows:[
-          {cust:'Peter John', id:'L-2026-05019', temp:'Hot', owner:'Omar Al Khoury', quote:'AED 260k · 2d', idle:'0d', act:'Follow up on quote'},
-          {cust:'Yousef Rahman', id:'L-2026-05009', temp:'Hot', owner:'Omar Al Khoury', quote:'AED 220k · 3d', idle:'0d', act:'Follow up on quote'},
-          {cust:'Naif Alavi', id:'L-2026-05029', temp:'Warm', owner:'Omar Al Khoury', quote:'AED 210k · 6d', idle:'0d', act:'Follow up on quote (6d)'},
-          {cust:'Linda George', id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed', quote:'AED 185k · 4d', idle:'0d', act:'Follow up on quote'},
-          {cust:'Hamza Iqbal', id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr', quote:'AED 175k · 5d', idle:'0d', act:'Follow up on quote (5d)'}
+          {cust:'Peter John', id:'L-2026-05019', temp:'Hot', owner:'Omar Al Khoury', proposal:'PRP-2026-5019', quote:'AED 260k · 2d', qcreated:'28 Jun 2026', idle:'0d', act:'Follow up on quote'},
+          {cust:'Yousef Rahman', id:'L-2026-05009', temp:'Hot', owner:'Omar Al Khoury', proposal:'PRP-2026-5009', quote:'AED 220k · 3d', qcreated:'27 Jun 2026', idle:'0d', act:'Follow up on quote'},
+          {cust:'Naif Alavi', id:'L-2026-05029', temp:'Warm', owner:'Omar Al Khoury', proposal:'PRP-2026-5029', quote:'AED 210k · 6d', qcreated:'24 Jun 2026', idle:'0d', act:'Follow up on quote (6d)'},
+          {cust:'Linda George', id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed', proposal:'PRP-2026-5010', quote:'AED 185k · 4d', qcreated:'26 Jun 2026', idle:'0d', act:'Follow up on quote'},
+          {cust:'Hamza Iqbal', id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr', proposal:'PRP-2026-5026', quote:'AED 175k · 5d', qcreated:'25 Jun 2026', idle:'0d', act:'Follow up on quote (5d)'}
         ] }
     };
 
@@ -2062,7 +2200,7 @@
     function leadCell(l,c){ return c==='Channel'?l.ch : c==='Created'?l.created : c==='Competitor'?l.competitor : c==='Quote'?l.quote : ''; }
     function renderLeadsTable(){
       var extras=ML_EXTRA_COLS.filter(function(k){ return mlExtra[k]; });
-      var head='<tr><th>Customer</th><th>Temp</th><th>Source</th><th>Model</th><th>SLA</th>'+extras.map(function(c){return '<th>'+c+'</th>';}).join('')+'<th>Next Action</th><th></th></tr>';
+      var head='<tr><th>Customer</th><th>Temp</th><th>Source</th><th>Model</th><th>SLA</th><th class="wrap">Lead Assigned Date</th>'+extras.map(function(c){return '<th>'+c+'</th>';}).join('')+'<th>Next Action</th><th></th></tr>';
       var body=mlLeads.map(function(l){
         var tc=l.temp==='Hot'?'hot':'warm';
         return '<tr>'+
@@ -2070,6 +2208,7 @@
           '<td><span class="ml-temp '+tc+'">'+l.temp+'</span></td>'+
           '<td>'+l.src+'</td><td>'+l.model+'</td>'+
           '<td class="'+(l.slaU?'ml-sla-u':'ml-sla')+'">'+l.sla+'</td>'+
+          '<td>'+(l.assigned||'&mdash;')+'</td>'+
           extras.map(function(c){ return '<td>'+(leadCell(l,c)||'&mdash;')+'</td>'; }).join('')+
           '<td>'+l.act+'</td>'+
           '<td><a href="#" class="ml-assign" onclick="openAssignLead(\''+l.n.replace(/'/g,"\\'")+'\');return false">Assign &rsaquo;</a></td>'+
@@ -2082,14 +2221,19 @@
     function mlAutoAssign(){ if(window.showToast) showToast('Auto-assigning '+mlLeads.length+' leads by availability'); closeMetric(); }
     document.addEventListener('click',function(e){ var w=e.target.closest?e.target.closest('.ml-addwrap'):null; if(!w){ var mn=document.getElementById('mlAddMenu'); if(mn) mn.classList.remove('open'); } });
 
+    var ML_DASH='<span style="color:var(--ink-muted)">&mdash;</span>';
     function mlCell(k,r){
+      var v=r[k], none=(v==null||v==='');
       if(k==='cust') return '<td><div class="ml-name">'+r.cust+'</div>'+'</td>';
+      if(none) return '<td>'+ML_DASH+'</td>';   // missing values always show a dash, never "undefined" or an empty badge
       if(k==='temp'){ var tc=r.temp==='Hot'?'hot':(r.temp==='Cold'?'cold':'warm'); return '<td><span class="ml-temp '+tc+'">'+r.temp+'</span></td>'; }
       if(k==='owner') return r.owner==='Unassigned' ? '<td><span class="ml-unassigned">Unassigned</span></td>' : '<td>'+r.owner+'</td>';
       if(k==='sla') return '<td class="'+(r.slaC==='red'?'ml-sla-red':(r.slaC==='amber'?'ml-sla-amber':''))+'">'+r.sla+'</td>';
       if(k==='breach') return '<td class="ml-breach">'+r.breach+'</td>';
       if(k==='act') return '<td class="ml-act">'+r.act+'</td>';
-      return '<td>'+((r[k]!=null&&r[k]!=='')?r[k]:'&mdash;')+'</td>';
+      if(k==='desc') return '<td class="ml-desc">'+v+'</td>';
+      if(k==='attended'||k==='visited'||k==='booking') return '<td><span class="'+(v==='Yes'?'ml-yes':'ml-no')+'">'+v+'</span></td>';
+      return '<td>'+v+'</td>';
     }
     // Lead ID is its own column everywhere, copyable, matching the agent dashboard.
     function mlIdCell(id){
@@ -2291,6 +2435,7 @@
       if(!w){ var mn=document.getElementById('mlColMenu'); if(mn) mn.classList.remove('open'); }
     });
     function openListMetric(m){
+      if(mlMetric !== m){ mlHidden = {}; }   // hidden columns belong to one drawer; a different metric starts fresh
       mlMetric = m;
       var recs=(m.records!=null)?m.records:m.rows.length;
       document.getElementById('mdrContent').innerHTML =
@@ -2304,12 +2449,29 @@
           ((m.rows && m.rows.length) ? listTable(m) :
             '<table class="mdr-leads"><thead><tr>'+m.cols.map(function(c){return '<th>'+c.l+'</th>';}).join('')+'<th></th></tr></thead></table>'+
             '<div class="ax-empty2"><div class="ax-empty2-t">No leads match this KPI right now.</div><div class="ax-empty2-s">Try changing the period or clearing filters.</div></div>')+
-        '</div></div>';
+        '</div>'+mlChartBelow(m)+'</div>';
       document.getElementById('mdr').classList.add('open');
       document.getElementById('mdrOverlay').classList.add('open');
       document.getElementById('mdrContent').scrollTop=0;
     }
 
+    // A list drawer that also has a KPI chart (Pending 1st Contact) keeps the chart below the list.
+    function mlChartBelow(m){
+      if(!m.trend || !m.branches) return '';
+      var byGood=m.branches.slice().sort(function(a,b){ return m.higherIsBetter ? b.v-a.v : a.v-b.v; });
+      var top=byGood.slice(0,3), bottom=byGood.slice(-3).reverse();
+      return '<div class="ml-chartbelow">' +
+        '<div class="mdr-tools">' +
+          '<span class="bd"><span class="material-symbols-outlined">filter_list</span> Break down by</span>' +
+          '<select class="mdr-sel"><option>Branch</option><option>Executive</option><option>Source</option><option>Lead type</option></select>' +
+          '<a href="#" class="mdr-report" onclick="return false">View Full Report <span class="material-symbols-outlined">open_in_new</span></a>' +
+        '</div>' +
+        '<div class="mdr-secl">Trend</div><div class="mdr-chart">'+trendSVG(m)+'</div>' +
+        '<div class="mdr-rank"><div class="mdr-rbox top"><div class="mdr-rh">Top 3</div>'+rankRows(top,m.unit)+'</div>'+
+        '<div class="mdr-rbox bot"><div class="mdr-rh">Bottom 3</div>'+rankRows(bottom,m.unit)+'</div></div>'+
+        '<div class="mdr-secl">By Branch</div><div class="mdr-chart">'+branchSVG(m)+'</div>' +
+      '</div>';
+    }
     function cxNum(v){ return (Math.round(v*10)/10); }
     function cxRankRows(list){ return list.map(function(b){ return '<div class="mdr-rrow"><span class="nm">'+b.n+'</span><span class="vv">'+cxNum(b.v)+'</span></div>'; }).join(''); }
     function openCxMetric(m){
@@ -2319,7 +2481,7 @@
         '<div class="mdr-rank"><div class="mdr-rbox top"><div class="mdr-rh">Top 3</div>'+cxRankRows(top)+'</div>'+
         '<div class="mdr-rbox bot"><div class="mdr-rh">Bottom 3</div>'+cxRankRows(bottom)+'</div></div>';
       var tbl = byGood.map(function(b){
-        var vtc=b.vt<0?'cx-down':'cx-up', vt=(b.vt>0?'+':'')+cxNum(b.vt), valc=m.valueRed?'cx-down':'cx-up';
+        var vtc=(m.higherIsBetter===false ? b.vt>0 : b.vt<0)?'cx-down':'cx-up', vt=(b.vt>0?'+':'')+cxNum(b.vt), valc=m.valueRed?'cx-down':'cx-up';
         return '<tr><td>'+b.n+'</td><td class="'+valc+'">'+cxNum(b.v)+'</td><td class="'+vtc+'">'+vt+'</td><td>'+b.vol+'</td></tr>';
       }).join('');
       document.getElementById('mdrContent').innerHTML =
@@ -2328,7 +2490,7 @@
           '<div class="mdr-ttl">'+m.title+'</div>' +
           (m.sub?'<div class="mdr-sub">'+m.sub+'</div>':'') +
           '<div class="mdr-kpi"><div class="mdr-kpi-val">'+m.value+'</div>' +
-            '<div class="mdr-kpi-tgt">Target '+m.target+'</div>' +
+            '<div class="mdr-kpi-tgt">Target '+(m.targetLabel||m.target)+'</div>' +
             '<div class="mdr-kpi-per">Period: '+m.period+'</div></div>' +
           '<button class="mdr-close" onclick="closeMetric()" aria-label="Close"><span class="material-symbols-outlined">close</span></button>' +
         '</div>' +
@@ -2689,53 +2851,53 @@
     function S(title, rows){ return { list:true, title:title+' — leads', action:'Open', cols:COLS, records:rows.length, rows:rows }; }
     Object.assign(METRICS, {
       pipeNew: S('New Leads', [
-        {cust:'Omar Nasser', id:'L-2026-05006', temp:'Hot',  owner:'Unassigned', source:'WhatsApp',    model:'EXEED TXL', sla:'5 min left',  slaC:'amber', act:'Assign — SLA due soon'},
-        {cust:'Grace Onu',   id:'L-2026-05021', temp:'Warm', owner:'Unassigned', source:'Website',     model:'EXEED LX',  sla:'8 min left',  slaC:'amber', act:'Assign — SLA due soon'},
-        {cust:'Mira Nabil',  id:'L-2026-05022', temp:'Hot',  owner:'Unassigned', source:'Social Form', model:'EXEED LX',  sla:'15 min left', act:'Assign urgently'},
-        {cust:'Amir Zaki',   id:'L-2026-05020', temp:'Warm', owner:'Unassigned', source:'WhatsApp',    model:'EXEED LX',  sla:'30 min left', act:'Assign to executive'},
-        {cust:'Maya Hassan', id:'L-2026-05003', temp:'Warm', owner:'Unassigned', source:'Social Form', model:'EXEED TXL', sla:'45 min left', act:'Assign to executive'}
+        {cust:'Omar Nasser', id:'L-2026-05006', temp:'Hot',  owner:'Unassigned', source:'WhatsApp',    model:'EXEED TXL', sla:'5 min left',  slaC:'amber', last:'Lead created · Today 09:20', act:'Assign — SLA due soon'},
+        {cust:'Grace Onu',   id:'L-2026-05021', temp:'Warm', owner:'Unassigned', source:'Website',     model:'EXEED LX',  sla:'8 min left',  slaC:'amber', last:'Lead created · Today 09:05', act:'Assign — SLA due soon'},
+        {cust:'Mira Nabil',  id:'L-2026-05022', temp:'Hot',  owner:'Unassigned', source:'Social Form', model:'EXEED LX',  sla:'15 min left', last:'Lead created · Today 08:48', act:'Assign urgently'},
+        {cust:'Amir Zaki',   id:'L-2026-05020', temp:'Warm', owner:'Unassigned', source:'WhatsApp',    model:'EXEED LX',  sla:'30 min left', last:'Lead created · Today 08:30', act:'Assign to executive'},
+        {cust:'Maya Hassan', id:'L-2026-05003', temp:'Warm', owner:'Unassigned', source:'Social Form', model:'EXEED TXL', sla:'45 min left', last:'Lead created · Today 08:12', act:'Assign to executive'}
       ]),
       pipeAssign: S('Lead Assignment', []),
       pipeContact: S('Contact', [
         {cust:'Sara Khalid',  id:'L-2026-05002', temp:'Hot',  owner:'Mariam Saeed', source:'WhatsApp',    model:'EXEED TXL Flagship', sla:'8 min overdue',  slaC:'red',   act:'Call customer — SLA breached'},
         {cust:'Diego Alvarez',id:'L-2026-05017', temp:'Cold', owner:'Fadi Haddad',  source:'Social Form', model:'EXEED LX',           sla:'30 min overdue', slaC:'red',   act:'Call — SLA breached'},
-        {cust:'Hiren Patel',  id:'L-2026-05001', temp:'Hot',  owner:'Mariam Saeed', source:'Website',     model:'EXEED LX Luxury',    sla:'12 min left',    slaC:'amber', act:'Call customer'},
+        {cust:'Hiren Patel',  id:'L-2026-05001', temp:'Hot',  owner:'Mariam Saeed', source:'Website',     model:'EXEED LX Luxury',    sla:'12 min left',    slaC:'amber', last:'Assigned · Today 10:40', act:'Call customer'},
         {cust:'Karim Saleh',  id:'L-2026-05004', temp:'Warm', owner:'Ahmad Nasr',   source:'Website',     model:'EXEED VX',           sla:'1h 20m left',    act:'Call customer'}
       ]),
       pipeWalkin: S('Walk-in', [
-        {cust:'Aisha Khalifa',id:'L-2026-05005', temp:'Warm', owner:'Rania Khoury',  source:'Walk-in',     model:'EXEED RX', sla:'25 min left', act:'Greet & discovery'},
-        {cust:'Hassan Jaber', id:'L-2026-05031', temp:'Warm', owner:'Layla Habib',   source:'Walk-in',     model:'EXEED LX', sla:'40 min left', act:'Book test drive'}
+        {cust:'Aisha Khalifa',id:'L-2026-05005', temp:'Warm', owner:'Rania Khoury',  source:'Walk-in',     model:'EXEED RX', sla:'25 min left', last:'Showroom visit · Today 10:05', act:'Greet & discovery'},
+        {cust:'Hassan Jaber', id:'L-2026-05031', temp:'Warm', owner:'Layla Habib',   source:'Walk-in',     model:'EXEED LX', sla:'40 min left', last:'Showroom visit · Today 09:50', act:'Book test drive'}
       ]),
       pipeVisit: S('Visit', [
-        {cust:'Nadia Farouk', id:'L-2026-05012', temp:'Warm', owner:'Sara Ali',      source:'WhatsApp',    model:'EXEED LX', sla:'30 min left', act:'Send BYD comparison'},
-        {cust:'Huda Baker',   id:'L-2026-05018', temp:'Warm', owner:'Talal Baig',    source:'Website',     model:'EXEED LX', sla:'30 min left', act:'Re-engage — stalled 11 days'},
-        {cust:'Rita Sami',    id:'L-2026-05025', temp:'Warm', owner:'Mariam Saeed',  source:'WhatsApp',    model:'EXEED LX', sla:'30 min left', act:'Match service package'},
-        {cust:'Elena Costa',  id:'L-2026-05030', temp:'Warm', owner:'Zahra Iqbal',   source:'WhatsApp',    model:'EXEED LX', sla:'30 min left', act:'Complete discovery'},
-        {cust:'Reem Al Zaabi',id:'L-2026-05008', temp:'Warm', owner:'Layla Habib',   source:'Social Form', model:'EXEED RX', sla:'3h 20m left', act:'Complete discovery'},
-        {cust:'Talal Baig',   id:'L-2026-05011', temp:'Cold', owner:'Karim Mostafa', source:'Website',     model:'EXEED LX', sla:'30 min left', act:'Re-engage — stalled 9 days'},
-        {cust:'Faisal Doha',  id:'L-2026-05024', temp:'Cold', owner:'Nour Jaber',    source:'Website',     model:'EXEED LX', sla:'30 min left', act:'Re-engage'}
+        {cust:'Nadia Farouk', id:'L-2026-05012', temp:'Warm', owner:'Sara Ali',      source:'WhatsApp',    model:'EXEED LX', sla:'30 min left', last:'Showroom visit · 27 Jun', act:'Send BYD comparison'},
+        {cust:'Huda Baker',   id:'L-2026-05018', temp:'Warm', owner:'Talal Baig',    source:'Website',     model:'EXEED LX', sla:'30 min left', last:'WhatsApp sent · 19 Jun', act:'Re-engage — stalled 11 days'},
+        {cust:'Rita Sami',    id:'L-2026-05025', temp:'Warm', owner:'Mariam Saeed',  source:'WhatsApp',    model:'EXEED LX', sla:'30 min left', last:'Showroom visit · 29 Jun', act:'Match service package'},
+        {cust:'Elena Costa',  id:'L-2026-05030', temp:'Warm', owner:'Zahra Iqbal',   source:'WhatsApp',    model:'EXEED LX', sla:'30 min left', last:'Showroom visit · Today 10:40', act:'Complete discovery'},
+        {cust:'Reem Al Zaabi',id:'L-2026-05008', temp:'Warm', owner:'Layla Habib',   source:'Social Form', model:'EXEED RX', sla:'3h 20m left', last:'Call · 28 Jun', act:'Complete discovery'},
+        {cust:'Talal Baig',   id:'L-2026-05011', temp:'Cold', owner:'Karim Mostafa', source:'Website',     model:'EXEED LX', sla:'30 min left', last:'Call · 21 Jun', act:'Re-engage — stalled 9 days'},
+        {cust:'Faisal Doha',  id:'L-2026-05024', temp:'Cold', owner:'Nour Jaber',    source:'Website',     model:'EXEED LX', sla:'30 min left', last:'Call · 22 Jun', act:'Re-engage'}
       ]),
       pipeTestDrive: S('Test Drive', [
-        {cust:'Ahmed Mansoor',id:'L-2026-05013', temp:'Hot',  owner:'Ahmad Nasr',    source:'Website',     model:'EXEED VX', sla:'30 min left', act:'Position VX on comfort & safety'},
-        {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   source:'Walk-in',     model:'EXEED LX', sla:'30 min left', act:'Confirm test drive today'},
-        {cust:'Yara Zein',    id:'L-2026-05028', temp:'Warm', owner:'Sara Ali',      source:'Social Form', model:'EXEED LX', sla:'30 min left', act:'Prep test drive'},
+        {cust:'Ahmed Mansoor',id:'L-2026-05013', temp:'Hot',  owner:'Ahmad Nasr',    source:'Website',     model:'EXEED VX', sla:'30 min left', last:'Showroom visit · 29 Jun', act:'Position VX on comfort & safety'},
+        {cust:'Tariq Ahmad',  id:'L-2026-05023', temp:'Warm', owner:'Layla Habib',   source:'Walk-in',     model:'EXEED LX', sla:'30 min left', last:'Test drive booked · 29 Jun', act:'Confirm test drive today'},
+        {cust:'Yara Zein',    id:'L-2026-05028', temp:'Warm', owner:'Sara Ali',      source:'Social Form', model:'EXEED LX', sla:'30 min left', last:'Test drive booked · 28 Jun', act:'Prep test drive'},
         {cust:'Fatima Al Ali',id:'L-2026-05007', temp:'Warm', owner:'Karim Mostafa', source:'Website',     model:'EXEED VX', sla:'2h 0m left',  act:'Confirm test drive Sat 11:00'}
       ]),
       pipeOffer: S('Offer', [
-        {cust:'Peter John',   id:'L-2026-05019', temp:'Hot',  owner:'Omar Al Khoury', source:'Walk-in',     model:'EXEED VX', sla:'30 min left', act:'Follow up on quote'},
-        {cust:'Yousef Rahman',id:'L-2026-05009', temp:'Hot',  owner:'Omar Al Khoury', source:'Walk-in',     model:'EXEED LX', sla:'30 min left', act:'Follow up on quote'},
-        {cust:'Naif Alavi',   id:'L-2026-05029', temp:'Warm', owner:'Omar Al Khoury', source:'Website',     model:'EXEED LX', sla:'30 min left', act:'Follow up on quote (6d)'},
-        {cust:'Linda George', id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed',   source:'Social Form', model:'EXEED LX', sla:'30 min left', act:'Follow up on quote'},
-        {cust:'Hamza Iqbal',  id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr',     source:'Website',     model:'EXEED LX', sla:'30 min left', act:'Follow up on quote (5d)'}
+        {cust:'Peter John',   id:'L-2026-05019', temp:'Hot',  owner:'Omar Al Khoury', source:'Walk-in',     model:'EXEED VX', sla:'30 min left', last:'Quote sent · 28 Jun', act:'Follow up on quote'},
+        {cust:'Yousef Rahman',id:'L-2026-05009', temp:'Hot',  owner:'Omar Al Khoury', source:'Walk-in',     model:'EXEED LX', sla:'30 min left', last:'Quote sent · 27 Jun', act:'Follow up on quote'},
+        {cust:'Naif Alavi',   id:'L-2026-05029', temp:'Warm', owner:'Omar Al Khoury', source:'Website',     model:'EXEED LX', sla:'30 min left', last:'Quote sent · 24 Jun', act:'Follow up on quote (6d)'},
+        {cust:'Linda George', id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed',   source:'Social Form', model:'EXEED LX', sla:'30 min left', last:'Quote sent · 26 Jun', act:'Follow up on quote'},
+        {cust:'Hamza Iqbal',  id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr',     source:'Website',     model:'EXEED LX', sla:'30 min left', last:'Quote sent · 25 Jun', act:'Follow up on quote (5d)'}
       ]),
       pipeBooking: S('Booking', [
-        {cust:'Salma Idris',  id:'L-2026-05015', temp:'Hot',  owner:'Rania Khoury',   source:'Walk-in',  model:'EXEED LX',  sla:'30 min left', act:'Confirm booking'},
-        {cust:'Sana Rehman',  id:'L-2026-05027', temp:'Hot',  owner:'Rania Khoury',   source:'Walk-in',  model:'EXEED LX',  sla:'30 min left', act:'Collect booking deposit'},
-        {cust:'Bilal Qureshi',id:'L-2026-05014', temp:'Warm', owner:'Yousef Rahman',  source:'Referral', model:'EXEED TXL', sla:'30 min left', act:'Finance approval follow-up'}
+        {cust:'Salma Idris',  id:'L-2026-05015', temp:'Hot',  owner:'Rania Khoury',   source:'Walk-in',  model:'EXEED LX',  sla:'30 min left', last:'Quote accepted · 29 Jun', act:'Confirm booking'},
+        {cust:'Sana Rehman',  id:'L-2026-05027', temp:'Hot',  owner:'Rania Khoury',   source:'Walk-in',  model:'EXEED LX',  sla:'30 min left', last:'Quote accepted · 29 Jun', act:'Collect booking deposit'},
+        {cust:'Bilal Qureshi',id:'L-2026-05014', temp:'Warm', owner:'Yousef Rahman',  source:'Referral', model:'EXEED TXL', sla:'30 min left', last:'Finance application · 26 Jun', act:'Finance approval follow-up'}
       ]),
       pipeCancellation: S('Cancellation', [
-        {cust:'Ziad Baroudi', id:'L-2026-07001', temp:'Cold', owner:'Ahmad Nasr',   source:'Website',  model:'EXEED LX', sla:'—', act:'Recover — competitor selected'},
-        {cust:'Vera Kim',     id:'L-2026-07002', temp:'Cold', owner:'Rania Khoury', source:'WhatsApp', model:'EXEED LX', sla:'—', act:'Recover — price'}
+        {cust:'Ziad Baroudi', id:'L-2026-07001', temp:'Cold', owner:'Ahmad Nasr',   source:'Website',  model:'EXEED LX', sla:'—', last:'Quote cancelled · 24 Jun', act:'Recover — competitor selected'},
+        {cust:'Vera Kim',     id:'L-2026-07002', temp:'Cold', owner:'Rania Khoury', source:'WhatsApp', model:'EXEED LX', sla:'—', last:'Quote cancelled · 22 Jun', act:'Recover — price'}
       ]),
       pipeInvoicing: S('Invoicing', [
         {cust:'Salma Idris',  id:'L-2026-05015', temp:'Hot',  owner:'Rania Khoury',   source:'Walk-in',  model:'EXEED LX',  sla:'30 min left', act:'Confirm booking'},
@@ -2747,16 +2909,16 @@
       ]),
       vWalks: { addon:true, title:'Walks — SZR — Sheikh Zayed Road', sub:'7 records &middot; scoped to your showroom', records:7, action:'Open lead',
         trend:[31,32,32,45,46,50,50,50,56,64,66,74], trendMax:80,
-        cols:[{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
-        addCols:[{k:'channel',l:'Channel'},{k:'model',l:'Model'},{k:'quote',l:'Quote'},{k:'days',l:'Days idle'},{k:'status',l:'Status'}],
+        cols:[{k:'cust',l:'Customer'},{k:'date',l:'Date'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'model',l:'Model'},{k:'branch',l:'Branch'},{k:'stage',l:'Stage'},{k:'act',l:'Next Action'}],
+        addCols:[{k:'channel',l:'Channel'},{k:'quote',l:'Quote'},{k:'days',l:'Days idle'},{k:'status',l:'Status'}],
         tx:[
-          {cust:'Salma Idris',  id:'L-2026-05015', temp:'Hot',  owner:'Rania Khoury', source:'Walk-in',     stage:'Accepted',    act:'Confirm booking',                channel:'Phone · English',    model:'EXEED LX', quote:'AED 199k', days:'0d', status:'Active'},
-          {cust:'Ahmed Mansoor',id:'L-2026-05013', temp:'Hot',  owner:'Ahmad Nasr',   source:'Website',     stage:'Visit', act:'Position VX on comfort & safety', channel:'WhatsApp · English', model:'EXEED VX', quote:'—',        days:'1d', status:'Active'},
-          {cust:'Sana Rehman',  id:'L-2026-05027', temp:'Hot',  owner:'Rania Khoury', source:'Walk-in',     stage:'Accepted',    act:'Collect booking deposit',        channel:'Phone · English',    model:'EXEED LX', quote:'AED 205k', days:'0d', status:'Active'},
-          {cust:'Linda George', id:'L-2026-05010', temp:'Warm', owner:'Mariam Saeed', source:'Social Form', stage:'Propose',      act:'Follow up on quote',             channel:'WhatsApp · English', model:'EXEED LX', quote:'AED 185k', days:'2d', status:'Active'},
-          {cust:'Hamza Iqbal',  id:'L-2026-05026', temp:'Warm', owner:'Ahmad Nasr',   source:'Website',     stage:'Propose',      act:'Follow up on quote (5d)',        channel:'WhatsApp · English', model:'EXEED LX', quote:'AED 178k', days:'5d', status:'Stalled'},
-          {cust:'Aisha Khalifa',id:'L-2026-05005', temp:'Warm', owner:'Rania Khoury', source:'Walk-in',     stage:'Qualify',    act:'Greet & discovery',              channel:'Phone · English',    model:'EXEED RX', quote:'—',        days:'0d', status:'Active'},
-          {cust:'Rita Sami',    id:'L-2026-05025', temp:'Warm', owner:'Mariam Saeed', source:'WhatsApp',    stage:'Qualify',    act:'Match service package',          channel:'WhatsApp · English', model:'EXEED LX', quote:'—',        days:'1d', status:'Active'}
+          {cust:'Salma Idris',  id:'L-2026-05015', date:'30 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Hot',  owner:'Rania Khoury', source:'Walk-in',     stage:'Accepted',    act:'Confirm booking',                channel:'Phone · English',    model:'EXEED LX', quote:'AED 199k', days:'0d', status:'Active'},
+          {cust:'Ahmed Mansoor',id:'L-2026-05013', date:'29 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Hot',  owner:'Ahmad Nasr',   source:'Website',     stage:'Visit', act:'Position VX on comfort & safety', channel:'WhatsApp · English', model:'EXEED VX', quote:'—',        days:'1d', status:'Active'},
+          {cust:'Sana Rehman',  id:'L-2026-05027', date:'30 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Hot',  owner:'Rania Khoury', source:'Walk-in',     stage:'Accepted',    act:'Collect booking deposit',        channel:'Phone · English',    model:'EXEED LX', quote:'AED 205k', days:'0d', status:'Active'},
+          {cust:'Linda George', id:'L-2026-05010', date:'28 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Warm', owner:'Mariam Saeed', source:'Social Form', stage:'Propose',      act:'Follow up on quote',             channel:'WhatsApp · English', model:'EXEED LX', quote:'AED 185k', days:'2d', status:'Active'},
+          {cust:'Hamza Iqbal',  id:'L-2026-05026', date:'25 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Warm', owner:'Ahmad Nasr',   source:'Website',     stage:'Propose',      act:'Follow up on quote (5d)',        channel:'WhatsApp · English', model:'EXEED LX', quote:'AED 178k', days:'5d', status:'Stalled'},
+          {cust:'Aisha Khalifa',id:'L-2026-05005', date:'30 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Warm', owner:'Rania Khoury', source:'Walk-in',     stage:'Qualify',    act:'Greet & discovery',              channel:'Phone · English',    model:'EXEED RX', quote:'—',        days:'0d', status:'Active'},
+          {cust:'Rita Sami',    id:'L-2026-05025', date:'29 Jun 2026', branch:'SZR — Sheikh Zayed Road', temp:'Warm', owner:'Mariam Saeed', source:'WhatsApp',    stage:'Qualify',    act:'Match service package',          channel:'WhatsApp · English', model:'EXEED LX', quote:'—',        days:'1d', status:'Active'}
         ] },
       vSalesOrders: { addon:true, title:'Sales Orders — SZR — Sheikh Zayed Road', sub:'2 records &middot; scoped to your showroom', records:2, action:'Open order',
         trend:[9,11,14,9,11,16,15,17,18,16,19,19], trendMax:20,
@@ -2768,10 +2930,13 @@
         ] }
     });
     // "Open Leads & Opportunities" card: every record still in an open stage.
+    // Each record carries the pipeline stage it sits in, plus its last action.
+    var PIPE_STAGE = { pipeNew:'New', pipeAssign:'Lead Assignment', pipeContact:'Contact', pipeWalkin:'Walk-in', pipeVisit:'Visit', pipeTestDrive:'Test Drive', pipeOffer:'Offer', pipeBooking:'Booking' };
     METRICS.openPipeline = S('Open Leads & Opportunities', ['pipeNew','pipeAssign','pipeContact','pipeWalkin','pipeVisit','pipeTestDrive','pipeOffer','pipeBooking']
-      .reduce(function(all, k){ return all.concat(METRICS[k].rows); }, []));
+      .reduce(function(all, k){ return all.concat(METRICS[k].rows.map(function(r){ return Object.assign({}, r, { stage: PIPE_STAGE[k] }); })); }, []));
+    METRICS.openPipeline.cols = [{k:'cust',l:'Customer'},{k:'temp',l:'Temp'},{k:'owner',l:'Owner'},{k:'source',l:'Source'},{k:'model',l:'Model'},{k:'stage',l:'Stage'},{k:'sla',l:'SLA'},{k:'last',l:'Last Action'},{k:'act',l:'Next Action'}];
     METRICS.openPipeline.title = 'Open leads & opportunities';
-    METRICS.openPipeline.sub = 'Active pipeline';
+    METRICS.openPipeline.sub = 'Open leads, and leads with an open opportunity';
   })();
   </script>
   <script src="global-search.js?v=2" defer></script>
@@ -2786,9 +2951,10 @@
         for(var i=0;i<evs.length;i++){ var ev=evs[i]; if(ev.querySelector('.ce-s')) continue;
           var t=ev.querySelector('.ce-t'), src=t||ev.querySelector('.ce-n'); if(!src) continue;
           var parts=I18N.text(src).split('·'); var type=(parts[parts.length-1]||'').trim();
-          var s=document.createElement('span'); s.className='ce-s'; s.textContent=map[type]||'Scheduled'; ev.appendChild(s);
+          var s=document.createElement('span'); s.className='ce-s'; s.textContent=ev.getAttribute('data-done')?'Completed':(map[type]||'Scheduled'); ev.appendChild(s);
         }
       }
+      window.__decorateCalEvents=run;   // the calendar re-renders when its controls change
       if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
     })();
   </script>
